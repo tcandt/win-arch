@@ -1,0 +1,23 @@
+{
+  "baseline_commit": "8f462064acdfcf652351e32da3278811db044f91",
+  "head_commit": "df3eb0e81251efed8330c965ecf346871ae5580c",
+  "branch": "feat/win-arch-3.1",
+  "commits": [
+    {
+      "commit": "df3eb0e81251efed8330c965ecf346871ae5580c",
+      "subject": "feat(benchmarks,deps,ci,portable): add MSVC/Clang ground-truth suite, lockfiles, CI workflow, notices, and Capstone/LIEF/YARA-X frozen build"
+    },
+    {
+      "commit": "f1a24b3199347074e3e2afb29c9d8b7370933a0e",
+      "subject": "feat(native,validation,evidence): add PE64 C++ RTTI recovery, cross-validation engine, SQLite evidence DB, and MCP query tools"
+    },
+    {
+      "commit": "11637583c2ee5db7971ee9a8fa3d31b41b290995",
+      "subject": "feat(core,binary): add unified engine registry and PE/ELF/Mach-O BinaryAddressSpace normalization"
+    },
+    {
+      "commit": "aba7e3bc6e5e89186212dd642acf5673b4345c62",
+      "subject": "fix(core): integrate Ghidra Headless deep pipeline, strict result semantics, RetDec validation, and artifact manifests"
+    }
+  ]
+}

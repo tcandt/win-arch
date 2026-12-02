@@ -1,0 +1,6 @@
+engine,cold_peak_ram_mb,warm_peak_ram_mb
+pefile_die,1.494,1.457
+lief,1.271,1.258
+yara_x,1.366,1.364
+capstone,1.242,1.242
+static_strings,1.36,1.296

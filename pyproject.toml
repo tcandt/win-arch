@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "winarch_mcp"
-version = "3.0.0"
+version = "3.1.0"
 description = "AI-Powered Multi-Engine Reverse Engineering Framework & Unified MCP Server"
 readme = "README.md"
 requires-python = ">=3.11"

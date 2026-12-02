@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-02T07:36:25.404943+00:00",
+  "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+  "file_size_bytes": 116873225,
+  "file_size_mb": 111.46,
+  "sha256": "26be9b6624271466e410bc51c09b9c048060f3becb75f1d226b10588c02d9b1a",
+  "emulator_worker_exists": true,
+  "emulator_worker_sha256": "27d762052a3d03a5ece886590b3fb8863b152fd726fdf8e721a2fcd389d36a6b",
+  "version_from_temp_dir": true,
+  "check_from_temp_dir_valid_json": true,
+  "stdio_protocol_verified": true,
+  "frozen_mcp_tool_count": 30,
+  "frozen_tool_calls": {
+    "wa_get_server_info": true,
+    "wa_engine_registry": true,
+    "wa_disassemble": true,
+    "wa_inspect_binary": true,
+    "wa_yara_scan": true,
+    "wa_inspect_pe": true
+  },
+  "clean_windows_vm_tested": false,
+  "note": "Verified on development Windows 11 x64 host from external working directory; angr and triton are intentionally excluded from onefile EXE (source mode only).",
+  "status": "VERIFIED"
+}

@@ -1,0 +1,6 @@
+engine,cold_seconds,warm_seconds,ok
+pefile_die,0.8556,0.7156,True
+lief,0.0075,0.0075,True
+yara_x,0.0273,0.0132,True
+capstone,0.1698,0.1695,True
+static_strings,0.047,0.0493,True
