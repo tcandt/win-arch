@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+dist-staging/
+*.spec
+workspace/
+targets/
+.tmp_*/
+winarch.log
+
+# Portable third-party tool installations (installed via scripts/install_*.ps1)
+tools/*
+!tools/.gitkeep
+!tools/sandbox_capture.ps1
+!tools/sandbox_diagnostics.ps1
+!tools/frida_scripts/
+!tools/frida_scripts/**
+tools/**/mcp_config.json
+
+# Runtime sandbox output dumps
+sandbox/shared_out/*
+!sandbox/shared_out/.gitkeep

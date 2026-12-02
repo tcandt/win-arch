@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "WinArch-MCP": {
+      "command": "C:\\path\\to\\winarch-mcp\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "winarch_mcp",
+        "--config",
+        "C:\\path\\to\\winarch-mcp\\config.yaml",
+        "serve",
+        "--transport",
+        "stdio"
+      ]
+    }
+  }
+}

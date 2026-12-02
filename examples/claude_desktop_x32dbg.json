@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "WinArch-MCP-x32dbg": {
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-File",
+        "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\scripts\\start_debugger_bridge.ps1",
+        "-Debugger",
+        "x32dbg"
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "WinArch-MCP": {
+      "command": "C:\\path\\to\\winarch-mcp\\dist\\winarch-mcp.exe",
+      "args": ["serve", "--transport", "stdio"]
+    }
+  }
+}

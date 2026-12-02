@@ -1,0 +1,89 @@
+# Relative paths resolve beside this file, also in portable builds.
+workspace_dir: workspace
+process_timeout: 300
+headless_timeout: 600
+# Empty: use this interpreter in source mode, python on PATH in frozen mode.
+# pyinstxtractor.py may require the same Python version used to build the target.
+python_executable: ""
+
+tools:
+  diec: tools/die/diec.exe
+  ilspycmd: tools/ilspy/ilspycmd.exe
+  dnspy: tools/dnspy/dnSpy.exe
+  asar: tools/asar/node_modules/.bin/asar.cmd
+  pyinstxtractor: tools/pyinstxtractor.py
+  ghidra_headless: tools/ghidra/support/analyzeHeadless.bat
+  jdk21: tools/jdk/bin/java.exe
+  ghidra_java: tools/jdk25/bin/java.exe
+  x32dbg: tools/x64dbg/release/x32/x32dbg.exe
+  x64dbg: tools/x64dbg/release/x64/x64dbg.exe
+  x32dbg_mcp: tools/x64dbg/release/x32/plugins/x64dbg-MCP-Server.dp32
+  x64dbg_mcp: tools/x64dbg/release/x64/plugins/x64dbg-MCP-Server.dp64
+  pe_sieve32: tools/pe-sieve/pe-sieve32.exe
+  pe_sieve64: tools/pe-sieve/pe-sieve64.exe
+  tiny_tracer: tools/tiny-tracer
+  novmp: tools/novmp/NoVmp.exe
+  frida: tools/frida-cli/Scripts/frida.exe
+  emulator_worker: tools/winarch-emulator.exe
+  de4vmp: tools/de4vmp/de4vmp/bin/Release/net7.0/de4vmp.exe
+  vmpunpack: tools/vmpunpack/vmpunpack/vmpunpack.py
+  sogen: tools/vmpunpack/sogen/analyzer.exe
+  sogen_root: tools/vmpunpack/emu_root/root
+  vmpstatic: tools/vmpstatic/vmpstatic.exe
+  static_lzma: tools/vmp-unpacker-cpp/static-lzma.exe
+  vmp310_reference: tools/vmp310-dumper/vmp_emulator.py
+  vmplift_path: tools/VMPLift/vmp-lift.exe
+  mergen_path: tools/Mergen/lifter.exe
+  vmp_devirt_path: tools/vmp-devirt/target/release/devirt.exe
+  thresh_path: tools/thresh/build/Release/thresh.exe
+  capa: tools/capa/capa.exe
+  floss: tools/floss/floss.exe
+  rizin: tools/rizin/bin/rizin.exe
+  retdec: tools/retdec/bin/retdec-decompiler.exe
+  jadx: tools/jadx/bin/jadx.bat
+  apktool: tools/apktool/apktool.jar
+  resource_hacker: tools/resource_hacker/ResourceHacker.exe
+
+services:
+  ghidra:
+    backend: headless  # Ghidra 12.2 uses portable JDK 25; JDK 21 is retained separately.
+    transport: http  # Streamable HTTP; change to sse for legacy upstream servers
+    url: http://127.0.0.1:8766/mcp
+    timeout: 30
+    token_env: ""
+    # Example mapping: adjust to the tool catalog exported by your Ghidra server.
+    tools:
+      functions:
+        name: list_functions
+        arguments: {offset: "$offset", limit: "$limit", filter: "$query"}
+      strings:
+        name: list_strings
+        arguments: {offset: "$offset", limit: "$limit", filter: "$query"}
+      pseudocode:
+        name: decompile_function_by_address
+        arguments: {address: "$query"}
+  x64dbg:
+    backend: mcp
+    transport: http
+    url: http://127.0.0.1:9094/
+    timeout: 15
+    token_env: WINARCH_X64DBG_TOKEN
+    # Example mapping: tool names and argument names depend on the chosen plugin.
+    tools:
+      status: {name: GetDebugState, arguments: {}}
+      registers: {name: GetAllRegisters, arguments: {}}
+      memory:
+        name: ReadMemory
+        arguments: {address: "$address", size: "$size"}
+  x32dbg:
+    backend: mcp
+    transport: http
+    url: http://127.0.0.1:9095/
+    timeout: 15
+    token_env: WINARCH_X32DBG_TOKEN
+    tools:
+      status: {name: GetDebugState, arguments: {}}
+      registers: {name: GetAllRegisters, arguments: {}}
+      memory:
+        name: ReadMemory
+        arguments: {address: "$address", size: "$size"}
