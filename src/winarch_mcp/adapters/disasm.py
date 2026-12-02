@@ -1,21 +1,17 @@
-"""Multi-architecture disassembly and machine-code comparison powered by Capstone."""
+"""Multi-architecture disassembly powered by Capstone + Unified BinaryAddressSpace."""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
 
+from ..address_space import AddressMappingError, BinaryAddressSpace
 from .common import failure, target_file
 
 try:
     import capstone
 except ImportError:  # pragma: no cover
     capstone = None  # type: ignore[assignment]
-
-try:
-    import pefile
-except ImportError:  # pragma: no cover
-    pefile = None  # type: ignore[assignment]
 
 
 ARCH_MODES: dict[str, tuple[str, str]] = {
@@ -41,58 +37,6 @@ def _parse_int(value: str | int | None, default: int = 0) -> int:
     return int(text, 16) if text.lower().startswith("0x") else int(text, 0)
 
 
-def _auto_detect_arch_and_bytes(
-    path: Path, rva: str | None, file_offset: int | None, size: int, arch: str,
-) -> tuple[str, bytes, int]:
-    raw = path.read_bytes()
-    if raw[:2] == b"MZ" and pefile is not None:
-        try:
-            with pefile.PE(data=raw, fast_load=True) as pe:
-                detected_arch = arch
-                if arch == "auto":
-                    machine = pe.FILE_HEADER.Machine
-                    detected_arch = {
-                        0x14C: "x86",
-                        0x8664: "x64",
-                        0xAA64: "arm64",
-                        0x1C4: "thumb",
-                    }.get(machine, "x64")
-                image_base = pe.OPTIONAL_HEADER.ImageBase
-                if file_offset is not None:
-                    off = file_offset
-                    base_va = image_base + (pe.get_rva_from_offset(off) or off)
-                else:
-                    target_rva = (
-                        _parse_int(rva) if rva is not None else pe.OPTIONAL_HEADER.AddressOfEntryPoint
-                    )
-                    if target_rva >= image_base and target_rva < image_base + pe.OPTIONAL_HEADER.SizeOfImage:
-                        target_rva -= image_base
-                    off = pe.get_offset_from_rva(target_rva)
-                    base_va = image_base + target_rva
-                return detected_arch, raw[off : off + size], base_va
-        except (pefile.PEFormatError, ValueError):
-            pass
-
-    if raw[:4] == b"\x7fELF":
-        ei_class = raw[4] if len(raw) > 4 else 2
-        e_machine = int.from_bytes(raw[18:20], "little") if len(raw) >= 20 else 0x3E
-        detected_arch = arch
-        if arch == "auto":
-            detected_arch = {
-                0x03: "x86",
-                0x3E: "x64",
-                0x28: "arm",
-                0xB7: "arm64",
-                0x08: "mips",
-            }.get(e_machine, "x64" if ei_class == 2 else "x86")
-        off = file_offset if file_offset is not None else _parse_int(rva, 0)
-        return detected_arch, raw[off : off + size], off
-
-    detected_arch = "x64" if arch == "auto" else arch
-    off = file_offset if file_offset is not None else _parse_int(rva, 0)
-    return detected_arch, raw[off : off + size], off
-
-
 def disassemble(
     *,
     target: str | Path | None = None,
@@ -105,7 +49,14 @@ def disassemble(
     max_instructions: int = 200,
     syntax: str = "intel",
 ) -> dict[str, Any]:
-    """Disassemble a binary region or raw hex machine code via Capstone."""
+    """Disassemble a binary region (via BinaryAddressSpace) or raw hex bytes via Capstone.
+
+    Phase 04 rules:
+    - For binary targets (PE/ELF/Mach-O), entry points and RVAs/offsets are resolved strictly
+      through BinaryAddressSpace (e_entry + PT_LOAD for ELF, segment mapping for Mach-O,
+      section RVA/VA for PE). No silent fallback to offset 0 on malformed/unmapped binaries!
+    - Every file-backed disassembly returns complete address provenance.
+    """
     if capstone is None:
         return failure(
             "dependency_missing",
@@ -119,6 +70,9 @@ def disassemble(
     if not 1 <= max_instructions <= 5000:
         return failure("invalid_argument", "max_instructions must be between 1 and 5000.")
 
+    provenance: dict[str, Any] | None = None
+    endianness = "little"
+
     try:
         if hex_bytes is not None:
             cleaned = "".join(hex_bytes.replace("0x", "").split())
@@ -128,22 +82,36 @@ def disassemble(
             source_desc = "hex_bytes"
         else:
             path = target_file(target or "")
-            resolved_arch, code, auto_base = _auto_detect_arch_and_bytes(
-                path, rva, file_offset, size, arch.lower(),
-            )
-            resolved_base = _parse_int(base_address, auto_base) if base_address else auto_base
+            addr_space = BinaryAddressSpace.from_file(path)
+            endianness = addr_space.endianness
+            resolved_arch = addr_space.architecture if arch == "auto" else arch.lower()
+            if file_offset is not None:
+                provenance = addr_space.resolve_file_offset(file_offset)
+            elif rva is not None:
+                val = _parse_int(rva)
+                provenance = addr_space.normalize_any_address(val)
+            else:
+                provenance = addr_space.resolve_entry_point(require_executable=True)
+            code = addr_space.read_mapped_bytes(provenance, size)
+            resolved_base = _parse_int(base_address, int(provenance["va"], 16)) if base_address else int(provenance["va"], 16)
             source_desc = str(path)
+    except AddressMappingError as exc:
+        return failure("address_mapping_error", str(exc), status="FAILED")
     except (OSError, ValueError) as exc:
-        return failure("invalid_input", str(exc))
+        return failure("invalid_input", str(exc), status="FAILED")
 
     if resolved_arch not in ARCH_MODES:
         return failure(
-            "invalid_argument",
+            "unsupported_architecture",
             f"Unsupported arch '{resolved_arch}'. Choose from: {', '.join(ARCH_MODES)}.",
+            status="UNSUPPORTED",
         )
 
     arch_attr, mode_attr = ARCH_MODES[resolved_arch]
-    md = capstone.Cs(getattr(capstone, arch_attr), getattr(capstone, mode_attr))
+    mode = getattr(capstone, mode_attr)
+    if endianness == "big" and hasattr(capstone, "CS_MODE_BIG_ENDIAN"):
+        mode |= capstone.CS_MODE_BIG_ENDIAN
+    md = capstone.Cs(getattr(capstone, arch_attr), mode)
     if resolved_arch in {"x86", "x64", "x86_16"} and syntax.lower() == "att":
         md.syntax = capstone.CS_OPT_SYNTAX_ATT
 
@@ -159,15 +127,21 @@ def disassemble(
         if len(instructions) >= max_instructions:
             break
 
-    return {
+    result: dict[str, Any] = {
         "ok": True,
         "available": True,
+        "status": "SUCCESS",
         "engine": "capstone",
         "engine_version": getattr(capstone, "__version__", "unknown"),
+        "output_level": "LEVEL_A_ORIGINAL_EVIDENCE",
         "source": source_desc,
         "arch": resolved_arch,
+        "endianness": endianness,
         "base_address": hex(resolved_base),
         "bytes_read": len(code),
         "instruction_count": len(instructions),
         "instructions": instructions,
     }
+    if provenance is not None:
+        result["address_provenance"] = {k: v for k, v in provenance.items() if k != "file_offset_int"}
+    return result
