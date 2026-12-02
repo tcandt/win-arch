@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
 
 from ..address_space import AddressMappingError, BinaryAddressSpace
@@ -28,8 +30,17 @@ def _extract_ghidra_functions(phases: dict[str, Any], addr_space: BinaryAddressS
     gh = phases.get("ghidra_decompile", {})
     if not gh.get("ok"):
         return {}
+    rows = gh.get("functions", [])
+    inv_path = gh.get("full_inventory_path")
+    if inv_path and Path(inv_path).is_file():
+        try:
+            rows = json.loads(Path(inv_path).read_text(encoding="utf-8")).get("functions", rows)
+        except (OSError, ValueError):
+            pass
     out: dict[int, dict[str, Any]] = {}
-    for fn in gh.get("functions", []):
+    for fn in rows:
+        if fn.get("is_external"):
+            continue
         addr = fn.get("address") or fn.get("entry")
         if addr is None:
             continue
@@ -42,6 +53,8 @@ def _extract_ghidra_functions(phases: dict[str, Any], addr_space: BinaryAddressS
             "name": fn.get("name", f"FUN_{rva:x}"),
             "size": size,
             "end_rva": rva + size,
+            "category": fn.get("category"),
+            "decompile_status": fn.get("decompile_status"),
             "engine": "ghidra",
         }
     return out
@@ -51,8 +64,17 @@ def _extract_rizin_functions(phases: dict[str, Any], addr_space: BinaryAddressSp
     rz = phases.get("rizin_functions", {})
     if not rz.get("ok"):
         return {}
+    rows = rz.get("data", [])
+    inv_path = rz.get("full_inventory_path")
+    if inv_path and Path(inv_path).is_file():
+        try:
+            loaded = json.loads(Path(inv_path).read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                rows = loaded
+        except (OSError, ValueError):
+            pass
     out: dict[int, dict[str, Any]] = {}
-    for fn in rz.get("data", []):
+    for fn in rows:
         addr = fn.get("offset")
         if addr is None:
             continue

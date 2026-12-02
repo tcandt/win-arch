@@ -371,7 +371,32 @@ def _headless_export_c(
                                        "message": data.get("error", "Ghidra export reported failure.")}
                 result["data"] = {key: value for key, value in data.items() if key != "functions"}
                 result["functions"] = data.get("functions", [])
+                result["coverage"] = data.get("coverage", {})
                 result["index"] = str(source / "index.json")
+                full_inv_path = output / "FULL_FUNCTION_INVENTORY.json"
+                if full_inv_path.is_file():
+                    inv_art = validate_artifact(
+                        full_inv_path, artifact_type="full_function_inventory",
+                        engine_producer="ghidra", engine_version=ghidra_ver,
+                        run_id=output.name, base_dir=output, require_json=True,
+                    )
+                    artifacts.append(inv_art)
+                    inv_parsed = json.loads(full_inv_path.read_text(encoding="utf-8"))
+                    result["full_inventory_path"] = str(full_inv_path)
+                    result["total_discovered_functions"] = inv_parsed.get("total_discovered", len(inv_parsed.get("functions", [])))
+                    result["full_inventory_truncated"] = False
+                for extra_name, art_type in (
+                    ("FUNCTION_STATUS_MATRIX.json", "function_status_matrix"),
+                    ("DECOMPILATION_COVERAGE.json", "decompilation_coverage"),
+                    ("DECOMPILATION_FAILURES.json", "decompilation_failures"),
+                ):
+                    ep = output / extra_name
+                    if ep.is_file():
+                        artifacts.append(validate_artifact(
+                            ep, artifact_type=art_type, engine_producer="ghidra",
+                            engine_version=ghidra_ver, run_id=output.name, base_dir=output, require_json=True,
+                        ))
+                        result[art_type + "_path"] = str(ep)
                 if (source / "index.json").is_file():
                     artifacts.append(validate_artifact(
                         source / "index.json", artifact_type="ghidra_function_index",
@@ -412,16 +437,16 @@ def _headless_export_c(
 
 
 async def ghidra_export_c(
-    target: str, config: AppConfig, max_functions: int = 500, timeout_seconds: int = 10,
+    target: str, config: AppConfig, max_functions: int = 0, timeout_seconds: int = 10,
     output_dir: str = "reconstructed_src", functions: list[str] | None = None,
     extra_entries: list[str] | None = None,
     analysis_timeout_seconds: int | None = None, import_apis: list[str] | None = None,
     allowed_sections: list[str] | None = None, skip_high_entropy_sections: bool = False,
     seed_addresses: list[dict[str, Any] | str] | None = None,
 ) -> dict[str, Any]:
-    """Export C-like pseudocode for one bounded, non-protected PE module."""
-    if not 1 <= max_functions <= 5000 or not 1 <= timeout_seconds <= 600:
-        return failure("invalid_argument", "max_functions must be 1..5000 and timeout_seconds 1..600.")
+    """Export C-like pseudocode for one bounded or full (max_functions=0) non-protected module."""
+    if not 0 <= max_functions <= 50000 or not 1 <= timeout_seconds <= 600:
+        return failure("invalid_argument", "max_functions must be 0..50000 (0=unlimited) and timeout_seconds 1..600.")
     return await anyio.to_thread.run_sync(
         _headless_export_c, target, config, max_functions, timeout_seconds, output_dir, functions, extra_entries,
         analysis_timeout_seconds, import_apis, allowed_sections, skip_high_entropy_sections, seed_addresses)

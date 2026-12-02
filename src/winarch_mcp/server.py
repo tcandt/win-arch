@@ -230,7 +230,7 @@ def create_server(config: AppConfig | None = None) -> Any:
     async def wa_rizin_analyze(
         target: str,
         operation: Literal["info", "sections", "imports", "exports", "strings",
-                           "functions", "disasm", "xrefs", "cfg"] = "functions",
+                           "functions", "disasm", "disasm_n", "xrefs", "cfg"] = "functions",
         address: str | None = None,
         query: str = "",
         offset: int = 0,
@@ -253,14 +253,14 @@ def create_server(config: AppConfig | None = None) -> Any:
     @mcp.tool(name="wa_ghidra_export_c",
               annotations={"readOnlyHint": False, "destructiveHint": False})
     async def wa_ghidra_export_c(
-        target: str, max_functions: int = 500, timeout_seconds: int = 10,
+        target: str, max_functions: int = 0, timeout_seconds: int = 10,
         output_dir: str = "reconstructed_src", functions: list[str] | None = None,
         extra_entries: list[str] | None = None,
         analysis_timeout_seconds: int | None = None, import_apis: list[str] | None = None,
         allowed_sections: list[str] | None = None, skip_high_entropy_sections: bool = False,
         seed_addresses: list[dict[str, Any] | str] | None = None,
     ) -> dict[str, Any]:
-        """Export bounded Ghidra pseudocode into reconstructed_src."""
+        """Export full (max_functions=0) or bounded Ghidra pseudocode and uncapped function inventory."""
         return await ghidra_export_c(
             target, app_config, max_functions, timeout_seconds, output_dir, functions, extra_entries,
             analysis_timeout_seconds, import_apis, allowed_sections, skip_high_entropy_sections, seed_addresses)

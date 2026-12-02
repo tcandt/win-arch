@@ -195,7 +195,7 @@ def auto_analyze(
     depth: str = "standard",
     enable_decompile: bool = False,
     yara_rules_path: str | None = None,
-    max_ghidra_functions: int = 200,
+    max_ghidra_functions: int = 0,
     ghidra_decompile_timeout: int = 10,
     max_concurrency: int = 4,
     enable_cross_validation: bool = True,
@@ -361,8 +361,14 @@ def auto_analyze(
             if config.tool_path("rizin").is_file():
                 _execute_phase(
                     "rizin_functions", "rizin", False,
-                    lambda: rizin_analyze(path, config, workspace, operation="functions", limit=250),
+                    lambda: rizin_analyze(path, config, workspace, operation="functions", limit=0),
                 )
+                ep_va = phases.get("entry_disasm", {}).get("base_address")
+                if ep_va:
+                    _execute_phase(
+                        "rizin_entry_disasm", "rizin", False,
+                        lambda: rizin_analyze(path, config, workspace, operation="disasm_n", address=ep_va, limit=0),
+                    )
             else:
                 _record_unavailable("rizin_functions", "rizin", False, "rizin executable not installed", str(config.tool_path("rizin")))
 
@@ -538,6 +544,8 @@ def auto_analyze(
             "cpp_rtti_classes": phases.get("cpp_classes", {}).get("type_count", 0) if "cpp_classes" in phases else 0,
             "rizin_functions": phases.get("rizin_functions", {}).get("total", 0) if "rizin_functions" in phases else 0,
             "ghidra_functions": len(phases.get("ghidra_decompile", {}).get("functions", [])) if "ghidra_decompile" in phases else 0,
+            "ghidra_total_discovered": phases.get("ghidra_decompile", {}).get("total_discovered_functions", 0) if "ghidra_decompile" in phases else 0,
+            "ghidra_coverage": phases.get("ghidra_decompile", {}).get("coverage", {}) if "ghidra_decompile" in phases else {},
             "cross_validation_status": cross_validation_result.get("status") if isinstance(cross_validation_result, dict) else None,
         },
     }

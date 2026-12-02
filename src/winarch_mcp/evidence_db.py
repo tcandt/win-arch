@@ -329,8 +329,16 @@ class EvidenceDatabase:
                     (run_id, sha, sec_source, exp.get("name"), exp.get("ordinal"), exp.get("rva")),
                 )
 
-            # Functions from Ghidra & Rizin
-            for fn in (phases.get("ghidra_decompile", {}).get("functions") or [])[:5000]:
+            # Functions from Ghidra (prefer full uncapped inventory) & Rizin (prefer full uncapped inventory)
+            gh_phase = phases.get("ghidra_decompile", {})
+            gh_funcs = gh_phase.get("functions") or []
+            gh_inv_path = gh_phase.get("full_inventory_path")
+            if gh_inv_path and Path(gh_inv_path).is_file():
+                try:
+                    gh_funcs = json.loads(Path(gh_inv_path).read_text(encoding="utf-8")).get("functions", gh_funcs)
+                except (OSError, ValueError):
+                    pass
+            for fn in gh_funcs:
                 conn.execute(
                     """
                     INSERT INTO functions (run_id, binary_sha256, source_engine, address, rva, name, size, evidence_level)
@@ -338,7 +346,18 @@ class EvidenceDatabase:
                     """,
                     (run_id, sha, str(fn.get("address", "")), fn.get("rva"), str(fn.get("name", "")), int(fn.get("size", 0) or 0)),
                 )
-            for fn in (phases.get("rizin_functions", {}).get("data") or [])[:5000]:
+
+            rz_phase = phases.get("rizin_functions", {})
+            rz_funcs = rz_phase.get("data") or []
+            rz_inv_path = rz_phase.get("full_inventory_path")
+            if rz_inv_path and Path(rz_inv_path).is_file():
+                try:
+                    loaded_rz = json.loads(Path(rz_inv_path).read_text(encoding="utf-8"))
+                    if isinstance(loaded_rz, list):
+                        rz_funcs = loaded_rz
+                except (OSError, ValueError):
+                    pass
+            for fn in rz_funcs:
                 addr_hex = hex(int(fn["offset"])) if isinstance(fn.get("offset"), int) else str(fn.get("offset", ""))
                 conn.execute(
                     """

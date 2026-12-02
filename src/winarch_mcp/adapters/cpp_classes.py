@@ -1,4 +1,4 @@
-"""C++ Class & MSVC RTTI topology analyzer adapter (supports both PE32 and PE64)."""
+"""C++ Class & MSVC RTTI Class-Graph analyzer adapter (full PE32 and PE64 support)."""
 
 from __future__ import annotations
 
@@ -16,18 +16,27 @@ from ..workspace import WorkspaceManager, file_sha256
 from . import rtti_scanner
 from .common import failure, target_file
 
-TYPE_DESC_RE = re.compile(rb"\.\?A[VU][^ \x00]{1,240}@@\x00")
+TYPE_DESC_RE = re.compile(rb"\.\?A[VUW][A-Za-z0-9_@?$<>,-]{1,220}@@\x00")
 
 
 def _scan_pe64_rtti(path: Path) -> dict[str, Any]:
-    """Scan a 64-bit MSVC PE32+ binary for RVA-based RTTI (signature=1) COLs, CHDs, and VTables."""
+    """Build an evidence-backed MSVC PE32+ (x64) RTTI Class Graph.
+
+    RC.05: Recovers:
+      1. Concrete classes from CompleteObjectLocators (signature == 1, pSelf == col_rva)
+      2. Base & abstract classes from ClassHierarchyDescriptor -> BaseClassArray -> BaseClassDescriptor
+      3. Standalone TypeDescriptors (.?AV...@@ / .?AU...@@) present in data sections
+      4. Explicit inheritance edges (derived -> base, multiple inheritance, virtual base flags)
+      5. 64-bit VTables and virtual method pointers in executable sections
+    Every class and edge includes exact binary RVA/VA evidence references.
+    """
     raw = path.read_bytes()
     with pefile.PE(data=raw, fast_load=True) as pe:
         if pe.OPTIONAL_HEADER.Magic != 0x20B:
             raise ValueError("Not a PE32+ (64-bit) image.")
         image_base = int(pe.OPTIONAL_HEADER.ImageBase)
         text_ranges: list[tuple[int, int]] = []
-        rdata_secs: list[tuple[str, int, int, bytes]] = []
+        data_secs: list[tuple[str, int, int, bytes]] = []
         all_secs: list[tuple[str, int, int, bytes]] = []
 
         for sec in pe.sections:
@@ -38,8 +47,8 @@ def _scan_pe64_rtti(path: Path) -> dict[str, Any]:
             all_secs.append((name, rva, vsize, blob))
             if sec.Characteristics & 0x20000000:
                 text_ranges.append((image_base + rva, image_base + rva + vsize))
-            if not (sec.Characteristics & 0x20000000):
-                rdata_secs.append((name, rva, vsize, blob))
+            else:
+                data_secs.append((name, rva, vsize, blob))
 
         def _read_rva(rva: int, length: int) -> bytes | None:
             for _name, srva, svsize, sblob in all_secs:
@@ -60,58 +69,17 @@ def _scan_pe64_rtti(path: Path) -> dict[str, Any]:
         def _is_in_text(va: int) -> bool:
             return any(lo <= va < hi for lo, hi in text_ranges)
 
-        # 1. Discover valid MSVC x64 CompleteObjectLocators (24 bytes):
-        #    signature==1, offset, cdOffset, pTypeDescriptor(rva), pClassDescriptor(rva), pSelf(rva == col_rva)
         col_by_va: dict[int, dict[str, Any]] = {}
         classes_by_td: dict[int, dict[str, Any]] = {}
+        inheritance_edges: list[dict[str, Any]] = []
+        seen_edges: set[tuple[str, str]] = set()
 
-        for _sec_name, srva, svsize, sblob in rdata_secs:
-            limit = svsize - 24
-            for off in range(0, max(0, limit + 1), 4):
-                sig, m_offset, cd_offset, td_rva, chd_rva, self_rva = struct.unpack_from("<IIIIII", sblob, off)
-                col_rva = srva + off
-                if sig != 1 or self_rva != col_rva:
-                    continue
-                if td_rva == 0 or chd_rva == 0:
-                    continue
-                # TypeDescriptor on x64: [pVFTable: u64, spare: u64, name: ".?AV...@@\0"]
-                td_name_bytes = _read_cstr_rva(td_rva + 16)
-                if not td_name_bytes or not td_name_bytes.startswith((b".?AV", b".?AU", b".?AW")):
-                    continue
-                raw_name = td_name_bytes.decode("ascii", "replace")
-                demangled, demangle_src = rtti_scanner.demangle(raw_name)
-                classification, libs = rtti_scanner.classify(demangled)
-
-                # Parse ClassHierarchyDescriptor (16 bytes): sig, attrs, numBaseClasses, pBaseClassArray(rva)
-                base_classes: list[str] = []
-                chd_bytes = _read_rva(chd_rva, 16)
-                if chd_bytes is not None:
-                    _chd_sig, _chd_attrs, num_bases, bca_rva = struct.unpack("<IIII", chd_bytes)
-                    if 1 <= num_bases <= 64 and bca_rva:
-                        arr_bytes = _read_rva(bca_rva, num_bases * 4)
-                        if arr_bytes is not None:
-                            for idx in range(num_bases):
-                                bcd_rva = struct.unpack_from("<I", arr_bytes, idx * 4)[0]
-                                bcd_bytes = _read_rva(bcd_rva, 4)
-                                if bcd_bytes is not None:
-                                    base_td_rva = struct.unpack("<I", bcd_bytes)[0]
-                                    bname_bytes = _read_cstr_rva(base_td_rva + 16)
-                                    if bname_bytes:
-                                        b_demangled, _ = rtti_scanner.demangle(bname_bytes.decode("ascii", "replace"))
-                                        if b_demangled != demangled:
-                                            base_classes.append(b_demangled)
-
-                col_va = image_base + col_rva
-                col_info = {
-                    "col_va": hex(col_va),
-                    "col_rva": hex(col_rva),
-                    "offset": m_offset,
-                    "cd_offset": cd_offset,
-                    "td_rva": td_rva,
-                }
-                col_by_va[col_va] = col_info
-
-                cls_entry = classes_by_td.setdefault(td_rva, {
+        def _ensure_class(td_rva: int, raw_name: str, *, recovery_source: str, evidence_ref: str) -> dict[str, Any]:
+            demangled, demangle_src = rtti_scanner.demangle(raw_name)
+            classification, libs = rtti_scanner.classify(demangled)
+            entry = classes_by_td.get(td_rva)
+            if entry is None:
+                entry = {
                     "name": demangled,
                     "raw_name": raw_name,
                     "demangle_source": demangle_src,
@@ -119,16 +87,134 @@ def _scan_pe64_rtti(path: Path) -> dict[str, Any]:
                     "type_descriptor_rva": hex(td_rva),
                     "classification": classification,
                     "libraries": libs,
-                    "base_classes": base_classes,
+                    "has_complete_object_locator": False,
+                    "role": "base_or_abstract_candidate",
+                    "recovery_sources": [],
+                    "evidence_refs": [],
+                    "base_classes": [],
+                    "base_class_descriptors": [],
                     "vftables": [],
-                })
-                if base_classes and not cls_entry["base_classes"]:
-                    cls_entry["base_classes"] = base_classes
+                }
+                classes_by_td[td_rva] = entry
+            if recovery_source not in entry["recovery_sources"]:
+                entry["recovery_sources"].append(recovery_source)
+            if evidence_ref not in entry["evidence_refs"]:
+                entry["evidence_refs"].append(evidence_ref)
+            return entry
 
-        # 2. Scan non-executable sections for 8-byte pointers to discovered COLs -> immediately followed by vtable slots
+        # 1. Discover valid MSVC x64 CompleteObjectLocators (24 bytes):
+        #    signature==1, offset, cdOffset, pTypeDescriptor(rva), pClassDescriptor(rva), pSelf(rva == col_rva)
+        for _sec_name, srva, svsize, sblob in data_secs:
+            limit = svsize - 24
+            for off in range(0, max(0, limit + 1), 4):
+                sig, m_offset, cd_offset, td_rva, chd_rva, self_rva = struct.unpack_from("<IIIIII", sblob, off)
+                col_rva = srva + off
+                if sig != 1 or self_rva != col_rva or td_rva == 0 or chd_rva == 0:
+                    continue
+                td_name_bytes = _read_cstr_rva(td_rva + 16)
+                if not td_name_bytes or not td_name_bytes.startswith((b".?AV", b".?AU", b".?AW")):
+                    continue
+                raw_name = td_name_bytes.decode("ascii", "replace")
+                col_va = image_base + col_rva
+
+                cls_entry = _ensure_class(
+                    td_rva, raw_name,
+                    recovery_source="complete_object_locator",
+                    evidence_ref=f"COL:{hex(col_va)}",
+                )
+                cls_entry["has_complete_object_locator"] = True
+                cls_entry["role"] = "concrete_class"
+                cls_entry["class_hierarchy_descriptor_rva"] = hex(chd_rva)
+
+                # Parse ClassHierarchyDescriptor (16 bytes): sig, attrs, numBaseClasses, pBaseClassArray(rva)
+                chd_bytes = _read_rva(chd_rva, 16)
+                if chd_bytes is not None:
+                    _chd_sig, chd_attrs, num_bases, bca_rva = struct.unpack("<IIII", chd_bytes)
+                    cls_entry["multiple_inheritance"] = bool(chd_attrs & 0x1)
+                    cls_entry["virtual_inheritance"] = bool(chd_attrs & 0x2)
+                    if 1 <= num_bases <= 64 and bca_rva:
+                        arr_bytes = _read_rva(bca_rva, num_bases * 4)
+                        if arr_bytes is not None:
+                            for idx in range(num_bases):
+                                bcd_rva = struct.unpack_from("<I", arr_bytes, idx * 4)[0]
+                                # RTTIBaseClassDescriptor (28 bytes):
+                                # pTypeDescriptor(u32), numContainedBases(u32), pmd(mdisp:i32, pdisp:i32, vdisp:i32), attrs(u32), pClassDescriptor(u32)
+                                bcd_bytes = _read_rva(bcd_rva, 28)
+                                if bcd_bytes is None:
+                                    continue
+                                base_td_rva, num_contained, mdisp, pdisp, vdisp, bcd_attrs, _base_chd = struct.unpack("<IIiiiII", bcd_bytes)
+                                bname_bytes = _read_cstr_rva(base_td_rva + 16)
+                                if not bname_bytes or not bname_bytes.startswith((b".?AV", b".?AU", b".?AW")):
+                                    continue
+                                b_raw = bname_bytes.decode("ascii", "replace")
+                                base_entry = _ensure_class(
+                                    base_td_rva, b_raw,
+                                    recovery_source="base_class_descriptor",
+                                    evidence_ref=f"BCD:{hex(image_base + bcd_rva)}",
+                                )
+                                b_demangled = base_entry["name"]
+                                if b_demangled != cls_entry["name"]:
+                                    if b_demangled not in cls_entry["base_classes"]:
+                                        cls_entry["base_classes"].append(b_demangled)
+                                    bcd_rec = {
+                                        "base_class": b_demangled,
+                                        "bcd_rva": hex(bcd_rva),
+                                        "type_descriptor_rva": hex(base_td_rva),
+                                        "mdisp": mdisp,
+                                        "pdisp": pdisp,
+                                        "vdisp": vdisp,
+                                        "is_virtual_base": pdisp >= 0,
+                                        "num_contained_bases": num_contained,
+                                        "attributes": hex(bcd_attrs),
+                                    }
+                                    cls_entry["base_class_descriptors"].append(bcd_rec)
+                                    edge_key = (cls_entry["name"], b_demangled)
+                                    if edge_key not in seen_edges:
+                                        seen_edges.add(edge_key)
+                                        inheritance_edges.append({
+                                            "derived": cls_entry["name"],
+                                            "base": b_demangled,
+                                            "mdisp": mdisp,
+                                            "is_virtual_base": pdisp >= 0,
+                                            "evidence_bcd_rva": hex(bcd_rva),
+                                            "evidence_chd_rva": hex(chd_rva),
+                                        })
+
+                col_by_va[col_va] = {
+                    "col_va": hex(col_va),
+                    "col_rva": hex(col_rva),
+                    "offset": m_offset,
+                    "cd_offset": cd_offset,
+                    "td_rva": td_rva,
+                }
+
+        # 2. Scan data sections for standalone TypeDescriptors not already reached via COL/BCD
+        for sec_name, srva, _svsize, sblob in data_secs:
+            for match in TYPE_DESC_RE.finditer(sblob):
+                name_off = match.start()
+                if name_off < 16:
+                    continue
+                td_rva = srva + name_off - 16
+                if td_rva in classes_by_td:
+                    continue
+                # Verify pVFTable slot at td_rva looks like an aligned image pointer or zeroed type_info slot
+                pvft = struct.unpack_from("<Q", sblob, name_off - 16)[0]
+                spare = struct.unpack_from("<Q", sblob, name_off - 8)[0]
+                if spare != 0:
+                    continue
+                if pvft != 0 and not (image_base <= pvft < image_base + 0x40000000):
+                    continue
+                raw_name = match.group(0)[:-1].decode("ascii", "replace")
+                _ensure_class(
+                    td_rva, raw_name,
+                    recovery_source="standalone_type_descriptor",
+                    evidence_ref=f"TD:{sec_name}:{hex(image_base + td_rva)}",
+                )
+
+        # 3. Scan data sections for 8-byte pointers to discovered COLs -> VTable slots
         vftable_count = 0
         if col_by_va:
-            for _sec_name, srva, svsize, sblob in rdata_secs:
+            for _sec_name, srva, svsize, sblob in data_secs:
                 limit = svsize - 16
                 for off in range(0, max(0, limit + 1), 8):
                     ptr = struct.unpack_from("<Q", sblob, off)[0]
@@ -163,11 +249,30 @@ def _scan_pe64_rtti(path: Path) -> dict[str, Any]:
                         })
 
         classes = sorted(classes_by_td.values(), key=lambda c: c["name"])
+        concrete_count = sum(1 for c in classes if c["has_complete_object_locator"])
+        base_only_count = sum(1 for c in classes if not c["has_complete_object_locator"])
         return {
             "bitness": 64,
             "image_base": hex(image_base),
             "type_count": len(classes),
+            "type_descriptor_count": len(classes),
+            "concrete_class_count": concrete_count,
+            "base_only_class_count": base_only_count,
+            "hierarchy_edge_count": len(inheritance_edges),
             "vftable_count": vftable_count,
+            "class_graph": {
+                "nodes": [
+                    {
+                        "name": c["name"],
+                        "role": c["role"],
+                        "type_descriptor_rva": c["type_descriptor_rva"],
+                        "vftable_count": len(c["vftables"]),
+                        "recovery_sources": c["recovery_sources"],
+                    }
+                    for c in classes
+                ],
+                "edges": inheritance_edges,
+            },
             "classes": classes,
         }
 
@@ -181,7 +286,7 @@ def analyze_cpp_classes(
     max_classes: int = 200,
     query: str = "",
 ) -> dict[str, Any]:
-    """Recover MSVC C++ RTTI class descriptors, hierarchy, vftables, and business seeds (PE32 & PE64)."""
+    """Recover MSVC C++ RTTI class descriptors, class graph, vftables, and business seeds (PE32 & PE64)."""
     if not 1 <= max_seeds <= 1000:
         return failure("invalid_argument", "max_seeds must be between 1 and 1000.")
     if not 1 <= max_classes <= 2000:
@@ -213,11 +318,7 @@ def analyze_cpp_classes(
         rtti_payload = {
             "target": str(path),
             "sha256": digest,
-            "bitness": 64,
-            "image_base": pe64_res["image_base"],
-            "type_count": pe64_res["type_count"],
-            "vftable_count": pe64_res["vftable_count"],
-            "classes": classes,
+            **pe64_res,
         }
         rtti_file.write_text(json.dumps(rtti_payload, indent=2, ensure_ascii=False), encoding="utf-8")
         art = validate_artifact(
@@ -248,13 +349,17 @@ def analyze_cpp_classes(
                 "run_dir": str(run_dir),
                 "output_dir": str(out_dir),
                 "type_count": 0,
+                "concrete_class_count": 0,
+                "base_only_class_count": 0,
+                "hierarchy_edge_count": 0,
                 "vftable_count": 0,
                 "classification_counts": {},
+                "class_graph": {"nodes": [], "edges": []},
                 "classes_truncated": False,
                 "classes": [],
                 "top_seeds": [],
                 "artifacts": [art],
-                "note": "No MSVC x64 RTTI CompleteObjectLocators found (target may be C or compiled without RTTI).",
+                "note": "No MSVC x64 RTTI descriptors found (target may be C, Itanium ABI, or compiled with /GR-).",
             }
 
         return {
@@ -269,8 +374,12 @@ def analyze_cpp_classes(
             "run_dir": str(run_dir),
             "output_dir": str(out_dir),
             "type_count": pe64_res["type_count"],
+            "concrete_class_count": pe64_res["concrete_class_count"],
+            "base_only_class_count": pe64_res["base_only_class_count"],
+            "hierarchy_edge_count": pe64_res["hierarchy_edge_count"],
             "vftable_count": pe64_res["vftable_count"],
             "classification_counts": classification_counts,
+            "class_graph": pe64_res["class_graph"],
             "classes_truncated": len(filtered) > max_classes,
             "classes": filtered[:max_classes],
             "top_seeds": [],
