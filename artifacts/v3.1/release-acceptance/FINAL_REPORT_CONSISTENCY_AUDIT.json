@@ -1,20 +1,9 @@
 {
-  "audited_at": "2026-12-02T11:25:02.663981+00:00",
-  "audited_directory": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate",
-  "canonical_self_audit": {
-    "consistent": true,
-    "finding_count": 0,
-    "findings": []
-  },
-  "consistent": false,
-  "finding_count": 1,
-  "findings": [
-    {
-      "id": "FQ10_COMBINED_STATUS_INCLUDES_UNLAUNCHED_SANDBOX",
-      "severity": "medium",
-      "detail": "FINAL_QUALITY_GATE.json marked FQ10_Live_Formats_And_Clean_Env=VERIFIED even though clean_vm_status=AVAILABLE_NOT_LAUNCHED; cleanly decomposed in RELEASE.02 into LIVE_FORMAT_VERIFICATION=VERIFIED, HOST_PORTABLE_VERIFICATION=VERIFIED, CLEAN_ENVIRONMENT_VERIFICATION=NOT_TESTED (pending RELEASE.03 Sandbox execution)."
-    }
-  ],
+  "audited_at_utc": "2026-12-02T12:07:21.939938+00:00",
+  "audited_target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate",
+  "consistent": true,
+  "finding_count": 0,
+  "findings": [],
   "parity_checks": {
     "json_md_parity": true,
     "unit_test_count_parity": true,
@@ -33,18 +22,10 @@
     "FQ07": "VERIFIED",
     "FQ08": "VERIFIED",
     "FQ09": "OPTIONAL_UNAVAILABLE",
-    "FQ10_split": {
-      "LIVE_FORMAT_VERIFICATION": "VERIFIED",
-      "HOST_PORTABLE_VERIFICATION": "VERIFIED",
-      "CLEAN_ENVIRONMENT_VERIFICATION": "NOT_TESTED"
-    },
-    "FQ11_Provenance_And_CI": {
-      "local_provenance": "VERIFIED",
-      "remote_ci": "NOT_TESTED"
-    },
-    "FQ12_Final_Quality_Gate_Bundle": {
-      "status": "VERIFIED",
-      "overall_release_status": "RELEASE_CANDIDATE"
-    }
+    "FQ10_LIVE_FORMAT_VERIFICATION": "VERIFIED",
+    "FQ10_HOST_PORTABLE_VERIFICATION": "VERIFIED",
+    "FQ10_CLEAN_ENVIRONMENT_VERIFICATION": "VERIFIED",
+    "FQ11_PROVENANCE_AND_CI": "VERIFIED",
+    "FQ12_FINAL_ACCEPTANCE": "VERIFIED"
   }
 }

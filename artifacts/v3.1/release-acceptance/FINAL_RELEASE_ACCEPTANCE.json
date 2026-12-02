@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-12-02T12:07:21.940892+00:00",
+  "version": "3.1.0",
+  "branch": "feat/win-arch-3.1",
+  "release_decision": "WINDOWS_CORE_RELEASE_READY",
+  "provenance": {
+    "final_source_commit": "977676f4d5f83e39d88e38ffc75f0a731b31dd1a",
+    "verified_build_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+    "ci_verified_commit": "977676f4d5f83e39d88e38ffc75f0a731b31dd1a",
+    "source_build_binary_parity": true,
+    "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+    "executable_sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf",
+    "emulator_worker_sha256": "9c32ed8a1f115087f90a1b13f48d29abb9e855f871af3453b830b0e6009ff1ed",
+    "package_zip": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\WinArch-3.1.0-Windows-x64-Portable.zip",
+    "package_sha256": "6cfe2a07abd7b60f0d6739136e810270b6a03e04754d14d3468701f5f9884145"
+  },
+  "unit_tests": {
+    "log_file": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\release-acceptance\\TEST_RAW.log",
+    "exists": true,
+    "encoding": "utf-8",
+    "newline_style": "CRLF",
+    "exit_code": 0,
+    "wrapper_exit_code": null,
+    "ran": 108,
+    "duration_seconds": 56.873,
+    "passed": 108,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "ok_line_present": true,
+    "fail_line_present": false,
+    "powershell_stderr_wrapper_detected": false,
+    "verdict": "PASS",
+    "ok": true,
+    "contradictions": []
+  },
+  "clean_windows_sandbox": {
+    "os": "Microsoft Windows 11 Enterprise 10.0.26100 (build 26100)",
+    "networking": "Disable",
+    "developer_tools_absent": true,
+    "zip_sha256_verified": "23/23",
+    "tools_listed": 30,
+    "operational_calls_ok": "22/22",
+    "deep_pe64_status": "SUCCESS",
+    "deep_pe64_ghidra": "551/551",
+    "ghidra_export_c_pe32": "590/590",
+    "unicorn_rax": "0xd2d09372",
+    "sqlite_evidence_db_bytes": 602112
+  },
+  "remote_github_actions_ci": {
+    "run_id": 46876991127,
+    "head_sha": "977676f4d5f83e39d88e38ffc75f0a731b31dd1a",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/tcandt/win-arch/actions/runs/46876991127"
+  },
+  "core_capability_matrix": {
+    "total_registered_tools": 30,
+    "unique_operational_tools_host": 24,
+    "windows_portable_core_tools": [
+      "wa_analyze_cpp_classes",
+      "wa_auto_analyze",
+      "wa_capa_analyze",
+      "wa_disassemble",
+      "wa_emulate_slice",
+      "wa_engine_registry",
+      "wa_extract_resources",
+      "wa_extract_strings",
+      "wa_get_server_info",
+      "wa_ghidra_export_c",
+      "wa_ghidra_query",
+      "wa_inspect_binary",
+      "wa_inspect_pe",
+      "wa_pcode_z3_simplify",
+      "wa_query_evidence",
+      "wa_rizin_analyze",
+      "wa_yara_scan"
+    ],
+    "windows_portable_core_verified_in_sandbox": true,
+    "contract_only_tools": [
+      "wa_launch_dnspy",
+      "wa_vmp_unpack",
+      "wa_x64dbg_bridge"
+    ],
+    "source_mode_only_tools": [
+      "wa_symbolic_analyze",
+      "wa_triton_analyze"
+    ],
+    "unavailable_optional_tools": [
+      "wa_retdec_decompile"
+    ]
+  },
+  "optional_provider_limitations": [
+    "RetDec v5.0 secondary decompiler: UNAVAILABLE on Windows without EOL OpenSSL 1.1 libcrypto-1_1-x64.dll (explicitly optional/non-blocking; Ghidra 12.2 is Primary Core Decompiler).",
+    "Portable angr & Triton DBA: SOURCE_MODE_ONLY (.venv); excluded intentionally from frozen onefile EXE and optional for Windows Portable Core.",
+    "Optional format/UI extras: MFC fixtures (VS MFC SDK absent), Mach-O & ARM64 cross-compilers (not provisioned on Windows x64), live x64dbg attach / GUI dnSpy spawn / VMP unpack sample (contract-verified).",
+    "IDE Live MCP Config: C:\\Users\\TINH-NGUYEN\\.gemini\\antigravity\\mcp_config.json still points 'winarch-mcp' to locked dist\\winarch-mcp.exe (v2.1.0); user approval + IDE restart swaps config safely to dist-v3.1\\winarch-mcp.exe (v3.1.0) with recorded rollback."
+  ],
+  "mandatory_gates": {
+    "GATE_1_Source_Build_Provenance": {
+      "status": "VERIFIED",
+      "summary": {
+        "verified_build_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+        "head_commit": "977676f4d5f83e39d88e38ffc75f0a731b31dd1a",
+        "code_changes_since_build": 0
+      }
+    },
+    "GATE_2_Report_Consistency": {
+      "status": "VERIFIED",
+      "summary": {
+        "fq_audit_findings": 0,
+        "fq10_split_verified": true
+      }
+    },
+    "GATE_3_Artifact_Integrity": {
+      "status": "VERIFIED",
+      "summary": {
+        "fqg_40": true,
+        "rc_20": true,
+        "pkg_23": true
+      }
+    },
+    "GATE_4_Full_Unit_Test_Suite": {
+      "status": "VERIFIED",
+      "summary": {
+        "local": "108/108 PASS (exit_code=0, 0 skipped)",
+        "remote_ci": "42/43 passed (1 skipped gitignored MSVC fixture) on windows-latest"
+      }
+    },
+    "GATE_5_Native_Deep_Decompilation": {
+      "status": "VERIFIED",
+      "summary": {
+        "host_max": "26060/26060",
+        "sandbox_pe64_deep": "551/551",
+        "sandbox_pe32_export": "590/590"
+      }
+    },
+    "GATE_6_Portable_Core_17_Of_17": {
+      "status": "VERIFIED",
+      "summary": {
+        "host_core_operational": "17/17",
+        "sandbox_core_calls_ok": "22/22"
+      }
+    },
+    "GATE_7_Clean_Windows_Environment": {
+      "status": "VERIFIED",
+      "summary": {
+        "os": "Microsoft Windows 11 Enterprise (26100)",
+        "networking": "Disable",
+        "python_vs_java": "all_absent"
+      }
+    },
+    "GATE_8_Remote_GitHub_Actions_CI": {
+      "status": "VERIFIED",
+      "summary": {
+        "run_id": 46876991127,
+        "commit": "977676f4d5f83e39d88e38ffc75f0a731b31dd1a",
+        "conclusion": "success"
+      }
+    },
+    "GATE_9_Distribution_Package_Integrity": {
+      "status": "VERIFIED",
+      "summary": {
+        "zip": "WinArch-3.1.0-Windows-x64-Portable.zip",
+        "size_bytes": 145555629,
+        "zip_sha256": "6cfe2a07abd7b60f0d6739136e810270b6a03e04754d14d3468701f5f9884145"
+      }
+    },
+    "GATE_10_MCP_Deployment_Verification": {
+      "status": "VERIFIED",
+      "summary": {
+        "candidate_version": "3.1.0",
+        "tools": 30,
+        "skills": 8,
+        "ide_restart_needed_for_live_swap": true
+      }
+    }
+  }
+}

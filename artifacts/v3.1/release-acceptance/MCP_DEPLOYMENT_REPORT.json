@@ -1,0 +1,686 @@
+{
+  "checked_at_utc": "2026-12-02T12:02:12.817248+00:00",
+  "ide_mcp_config_path": "C:\\Users\\TINH-NGUYEN\\.gemini\\antigravity\\mcp_config.json",
+  "current_ide_winarch_mcp_entry": {
+    "command": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist\\winarch-mcp.exe",
+    "args": [
+      "serve",
+      "--transport",
+      "stdio"
+    ]
+  },
+  "current_ide_live_process_observed_version": "2.1.0 (locks dist\\winarch-mcp.exe)",
+  "lock_status": "dist\\winarch-mcp.exe is currently locked by the active IDE MCP client session running v2.1.0; dist-v3.1\\winarch-mcp.exe is staged and ready.",
+  "recommended_mcp_config_update": {
+    "command": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+    "args": [
+      "serve",
+      "--transport",
+      "stdio"
+    ]
+  },
+  "rollback_config": {
+    "command": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist\\winarch-mcp.exe",
+    "args": [
+      "serve",
+      "--transport",
+      "stdio"
+    ]
+  },
+  "live_mcp_verification_on_v3_1_candidate": {
+    "executable": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+    "version": "3.1.0",
+    "ok": true,
+    "server_ready": true,
+    "tools_count": 30,
+    "workflow_skills_count": 8,
+    "engine_registry_summary": {
+      "total_entries": 25,
+      "third_party_engines": 23,
+      "internal_analyzers": 2,
+      "by_format": {
+        "PE": [
+          "ghidra",
+          "ghidra_mcp",
+          "lief",
+          "pefile",
+          "diec",
+          "capstone",
+          "rizin",
+          "retdec",
+          "capa",
+          "floss",
+          "yara_x",
+          "cpp_rtti_analyzer",
+          "pe_resources",
+          "resource_hacker",
+          "unicorn",
+          "angr",
+          "triton",
+          "frida",
+          "x64dbg",
+          "pe_sieve"
+        ],
+        "ELF": [
+          "ghidra",
+          "ghidra_mcp",
+          "lief",
+          "diec",
+          "capstone",
+          "rizin",
+          "retdec",
+          "capa",
+          "floss",
+          "yara_x",
+          "angr",
+          "frida"
+        ],
+        "Mach-O": [
+          "ghidra",
+          "ghidra_mcp",
+          "lief",
+          "diec",
+          "capstone",
+          "rizin",
+          "retdec",
+          "yara_x",
+          "angr"
+        ],
+        "DEX": [
+          "ghidra",
+          "diec",
+          "jadx"
+        ],
+        "RAW": [
+          "ghidra",
+          "capstone",
+          "rizin",
+          "yara_x",
+          "unicorn",
+          "triton"
+        ],
+        "APK": [
+          "diec",
+          "yara_x",
+          "jadx",
+          "apktool",
+          "frida"
+        ],
+        ".NET": [
+          "capa",
+          "ilspycmd",
+          "dnspy"
+        ],
+        "AAR": [
+          "jadx"
+        ],
+        "JAR": [
+          "jadx"
+        ],
+        "P-Code": [
+          "z3"
+        ],
+        "AST": [
+          "z3"
+        ]
+      },
+      "engines": [
+        {
+          "engine_id": "ghidra",
+          "display_name": "Ghidra Headless",
+          "is_third_party": true,
+          "installed_version": "12.2",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O",
+            "DEX",
+            "RAW"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64",
+            "MIPS"
+          ],
+          "supported_operations": [
+            "functions",
+            "strings",
+            "pseudocode",
+            "references",
+            "export_c",
+            "pcode"
+          ]
+        },
+        {
+          "engine_id": "ghidra_mcp",
+          "display_name": "GhidraMCP Bridge",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64"
+          ],
+          "supported_operations": [
+            "functions",
+            "strings",
+            "pseudocode"
+          ]
+        },
+        {
+          "engine_id": "lief",
+          "display_name": "LIEF",
+          "is_third_party": true,
+          "installed_version": "1.0.0",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64",
+            "MIPS"
+          ],
+          "supported_operations": [
+            "headers",
+            "sections",
+            "imports",
+            "exports",
+            "mitigations",
+            "signatures",
+            "rich_header"
+          ]
+        },
+        {
+          "engine_id": "pefile",
+          "display_name": "pefile",
+          "is_third_party": true,
+          "installed_version": "2024.8.26",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64"
+          ],
+          "supported_operations": [
+            "pe_headers",
+            "imports",
+            "exports",
+            "resources",
+            "version_info",
+            "manifest"
+          ]
+        },
+        {
+          "engine_id": "diec",
+          "display_name": "Detect It Easy (DIE)",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O",
+            "APK",
+            "DEX"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64"
+          ],
+          "supported_operations": [
+            "compiler_id",
+            "packer_id",
+            "linker_id"
+          ]
+        },
+        {
+          "engine_id": "capstone",
+          "display_name": "Capstone Disassembler",
+          "is_third_party": true,
+          "installed_version": "5.0.9",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O",
+            "RAW"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64",
+            "MIPS"
+          ],
+          "supported_operations": [
+            "disassemble",
+            "instruction_verification"
+          ]
+        },
+        {
+          "engine_id": "rizin",
+          "display_name": "Rizin",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O",
+            "RAW"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64",
+            "MIPS"
+          ],
+          "supported_operations": [
+            "info",
+            "sections",
+            "imports",
+            "exports",
+            "strings",
+            "functions",
+            "disasm",
+            "xrefs",
+            "cfg"
+          ]
+        },
+        {
+          "engine_id": "retdec",
+          "display_name": "Avast RetDec",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "MIPS"
+          ],
+          "supported_operations": [
+            "decompile_c"
+          ]
+        },
+        {
+          "engine_id": "capa",
+          "display_name": "FLARE capa",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            ".NET"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "capabilities",
+            "mitre_attack",
+            "mbc"
+          ]
+        },
+        {
+          "engine_id": "floss",
+          "display_name": "FLARE FLOSS",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "PE",
+            "ELF"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "static_strings",
+            "stack_strings",
+            "tight_strings",
+            "decoded_strings"
+          ]
+        },
+        {
+          "engine_id": "yara_x",
+          "display_name": "YARA-X",
+          "is_third_party": true,
+          "installed_version": "1.25.0",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O",
+            "APK",
+            "RAW"
+          ],
+          "supported_architectures": [
+            "any"
+          ],
+          "supported_operations": [
+            "signature_scan"
+          ]
+        },
+        {
+          "engine_id": "cpp_rtti_analyzer",
+          "display_name": "Win-Arch C++ RTTI Analyzer",
+          "is_third_party": false,
+          "installed_version": "3.1.0",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "msvc_rtti",
+            "class_hierarchy",
+            "vtables",
+            "business_seeds"
+          ]
+        },
+        {
+          "engine_id": "ilspycmd",
+          "display_name": "ILSpy CLI",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            ".NET"
+          ],
+          "supported_architectures": [
+            "MSIL",
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "decompile_csharp"
+          ]
+        },
+        {
+          "engine_id": "dnspy",
+          "display_name": "dnSpyEx",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            ".NET"
+          ],
+          "supported_architectures": [
+            "MSIL",
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "interactive_debug"
+          ]
+        },
+        {
+          "engine_id": "jadx",
+          "display_name": "JADX",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "APK",
+            "DEX",
+            "AAR",
+            "JAR"
+          ],
+          "supported_architectures": [
+            "Dalvik",
+            "JVM"
+          ],
+          "supported_operations": [
+            "decompile_java",
+            "manifest"
+          ]
+        },
+        {
+          "engine_id": "apktool",
+          "display_name": "Apktool",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "APK"
+          ],
+          "supported_architectures": [
+            "Dalvik",
+            "ARM",
+            "ARM64",
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "unpack_resources",
+            "manifest",
+            "smali"
+          ]
+        },
+        {
+          "engine_id": "pe_resources",
+          "display_name": "Win-Arch PE Resource Extractor",
+          "is_third_party": false,
+          "installed_version": "3.1.0",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM64"
+          ],
+          "supported_operations": [
+            "manifest",
+            "version_info",
+            "dialogs",
+            "icons",
+            "strings",
+            "rcdata"
+          ]
+        },
+        {
+          "engine_id": "resource_hacker",
+          "display_name": "Resource Hacker",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "NOT_DETECTED",
+          "supported_formats": [
+            "PE"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "extract_rc"
+          ]
+        },
+        {
+          "engine_id": "unicorn",
+          "display_name": "Unicorn Engine",
+          "is_third_party": true,
+          "installed_version": "2.1.4",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE",
+            "RAW"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64"
+          ],
+          "supported_operations": [
+            "emulate_slice"
+          ]
+        },
+        {
+          "engine_id": "angr",
+          "display_name": "angr",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "NOT_DETECTED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "Mach-O"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64",
+            "MIPS"
+          ],
+          "supported_operations": [
+            "loader_info",
+            "cfg_fast",
+            "symbolic_explore"
+          ]
+        },
+        {
+          "engine_id": "triton",
+          "display_name": "Triton DBA",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "NOT_DETECTED",
+          "supported_formats": [
+            "PE",
+            "RAW"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64"
+          ],
+          "supported_operations": [
+            "symbolic_ast",
+            "taint_analysis",
+            "ast_simplification"
+          ]
+        },
+        {
+          "engine_id": "frida",
+          "display_name": "Frida",
+          "is_third_party": true,
+          "installed_version": "17.29.0",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "PE",
+            "ELF",
+            "APK"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64",
+            "ARM",
+            "ARM64"
+          ],
+          "supported_operations": [
+            "runtime_trace",
+            "api_hooks"
+          ]
+        },
+        {
+          "engine_id": "x64dbg",
+          "display_name": "x64dbg / x32dbg MCP",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "PE"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "debug_status",
+            "registers",
+            "memory_read"
+          ]
+        },
+        {
+          "engine_id": "pe_sieve",
+          "display_name": "pe-sieve",
+          "is_third_party": true,
+          "installed_version": null,
+          "health_status": "L1_DETECTED",
+          "supported_formats": [
+            "PE"
+          ],
+          "supported_architectures": [
+            "x86",
+            "x64"
+          ],
+          "supported_operations": [
+            "memory_dump",
+            "iat_recovery"
+          ]
+        },
+        {
+          "engine_id": "z3",
+          "display_name": "Z3 Theorem Prover",
+          "is_third_party": true,
+          "installed_version": "5.3.3.0",
+          "health_status": "L2_VERSION_VERIFIED",
+          "supported_formats": [
+            "P-Code",
+            "AST"
+          ],
+          "supported_architectures": [
+            "any"
+          ],
+          "supported_operations": [
+            "pcode_z3_simplify",
+            "constraint_solving"
+          ]
+        }
+      ]
+    },
+    "config_root": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1",
+    "workspace_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\workspace",
+    "ghidra_headless_available": true,
+    "ghidra_headless_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\ghidra\\support\\analyzeHeadless.bat"
+  },
+  "restart_required": true,
+  "note": "Per RELEASE.06 policy, active IDE mcp_config.json was NOT altered without explicit user confirmation because restarting/replacing the live IDE MCP binary stops the running v2.1.0 lock."
+}

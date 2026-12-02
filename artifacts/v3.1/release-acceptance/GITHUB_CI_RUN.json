@@ -1,0 +1,108 @@
+{
+  "checked_at_utc": "2026-12-02T12:04:52.845636+00:00",
+  "repository": "tcandt/win-arch",
+  "branch": "feat/win-arch-3.1",
+  "workflow_name": "Win-Arch CI",
+  "run_id": 46876991127,
+  "run_number": 1,
+  "head_sha": "977676f4d5f83e39d88e38ffc75f0a731b31dd1a",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "html_url": "https://github.com/tcandt/win-arch/actions/runs/46876991127",
+  "log_fetch_status": "DOWNLOADED_FROM_GITHUB_API",
+  "jobs": [
+    {
+      "id": 143445656177,
+      "name": "windows-unit-and-protocol",
+      "runner_name": "GitHub Actions 1000002926",
+      "runner_os": [
+        "windows-latest"
+      ],
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:01:45Z",
+          "completed_at": "2026-12-02T12:01:45Z"
+        },
+        {
+          "number": 2,
+          "name": "Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:01:45Z",
+          "completed_at": "2026-12-02T12:01:51Z"
+        },
+        {
+          "number": 3,
+          "name": "Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:01:51Z",
+          "completed_at": "2026-12-02T12:01:51Z"
+        },
+        {
+          "number": 4,
+          "name": "Install Win-Arch and core dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:01:51Z",
+          "completed_at": "2026-12-02T12:02:36Z"
+        },
+        {
+          "number": 5,
+          "name": "Validate dependency graph and metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:02:36Z",
+          "completed_at": "2026-12-02T12:02:38Z"
+        },
+        {
+          "number": 6,
+          "name": "Run unit, regression, reporting, address-space, cross-validation, and MCP protocol tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:02:38Z",
+          "completed_at": "2026-12-02T12:02:54Z"
+        },
+        {
+          "number": 7,
+          "name": "Verify PyInstaller portable build",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:02:54Z",
+          "completed_at": "2026-12-02T12:04:52Z"
+        },
+        {
+          "number": 13,
+          "name": "Post Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:04:52Z",
+          "completed_at": "2026-12-02T12:04:52Z"
+        },
+        {
+          "number": 14,
+          "name": "Post Checkout repository",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:04:52Z",
+          "completed_at": "2026-12-02T12:04:55Z"
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-02T12:04:55Z",
+          "completed_at": "2026-12-02T12:04:55Z"
+        }
+      ]
+    }
+  ]
+}
