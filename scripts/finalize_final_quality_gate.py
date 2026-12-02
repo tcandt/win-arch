@@ -73,6 +73,7 @@ def main() -> None:
     port_mat = json.loads((OUT_DIR / "PORTABLE_UNIQUE_TOOL_MATRIX.json").read_text(encoding="utf-8"))
     live_env = json.loads((OUT_DIR / "LIVE_FORMAT_AND_CLEAN_ENV_VERIFICATION.json").read_text(encoding="utf-8"))
     retdec_dec = json.loads((OUT_DIR / "SECONDARY_DECOMPILER_DECISION.json").read_text(encoding="utf-8"))
+    rc_audit = json.loads((OUT_DIR / "REPORT_CONSISTENCY_AUDIT.json").read_text(encoding="utf-8"))
 
     # 3. Record comprehensive Release Provenance (FQ.11)
     exe_path = ROOT / "dist-v3.1" / "winarch-mcp.exe"
@@ -157,7 +158,7 @@ def main() -> None:
             "status": "VERIFIED" if test_summary["ok"] else "FAILED",
             "summary": {
                 "unit_tests": f"{test_summary['passed']}/{test_summary['ran']} {test_summary['verdict']} (exit_code={test_summary['exit_code']})",
-                "rc_closure_contradictions_diagnosed": 5,
+                "rc_closure_contradictions_diagnosed": rc_audit.get("finding_count", 0),
             },
         },
         "FQ02_Large_Binary_Full_Decompilation": {
