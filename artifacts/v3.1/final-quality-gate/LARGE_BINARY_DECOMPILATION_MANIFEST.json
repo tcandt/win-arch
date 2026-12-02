@@ -1,0 +1,50 @@
+[
+  {
+    "fixture": "many_functions_1024_msvc_x64",
+    "executable": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\many_functions_1024_msvc_x64.exe",
+    "sha256": "2a4a9f20c4156c43e6f94b6c0d504f537626d7d9beb1975a90a497797ea1328f",
+    "size_bytes": 183296,
+    "pdb_exists": false,
+    "map_exists": true,
+    "ghidra_ok": true,
+    "ghidra_run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_1024_msvc_x64\\many_functions_1024_msvc_x64.exe-2a4a9f20-_fvrpeiv",
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_1024_msvc_x64\\many_functions_1024_msvc_x64.exe-2a4a9f20-_fvrpeiv\\FULL_FUNCTION_INVENTORY.json",
+    "status_matrix_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_1024_msvc_x64\\many_functions_1024_msvc_x64.exe-2a4a9f20-_fvrpeiv\\FUNCTION_STATUS_MATRIX.json",
+    "failures_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_1024_msvc_x64\\many_functions_1024_msvc_x64.exe-2a4a9f20-_fvrpeiv\\DECOMPILATION_FAILURES.json",
+    "pseudocode_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_1024_msvc_x64\\many_functions_1024_msvc_x64.exe-2a4a9f20-_fvrpeiv\\source",
+    "checkpoint_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_1024_msvc_x64\\many_functions_1024_msvc_x64.exe-2a4a9f20-_fvrpeiv\\DECOMPILATION_CHECKPOINT.jsonl",
+    "rizin_discovered": 1431
+  },
+  {
+    "fixture": "many_functions_5000_msvc_x64",
+    "executable": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\many_functions_5000_msvc_x64.exe",
+    "sha256": "05d8f53ed25d42d592b38f09d74a5eb05803bf0976875025b26483c8d3ddad91",
+    "size_bytes": 1541120,
+    "pdb_exists": true,
+    "map_exists": true,
+    "ghidra_ok": true,
+    "ghidra_run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_5000_msvc_x64\\many_functions_5000_msvc_x64.exe-05d8f53e-v29xxrmv",
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_5000_msvc_x64\\many_functions_5000_msvc_x64.exe-05d8f53e-v29xxrmv\\FULL_FUNCTION_INVENTORY.json",
+    "status_matrix_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_5000_msvc_x64\\many_functions_5000_msvc_x64.exe-05d8f53e-v29xxrmv\\FUNCTION_STATUS_MATRIX.json",
+    "failures_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_5000_msvc_x64\\many_functions_5000_msvc_x64.exe-05d8f53e-v29xxrmv\\DECOMPILATION_FAILURES.json",
+    "pseudocode_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_5000_msvc_x64\\many_functions_5000_msvc_x64.exe-05d8f53e-v29xxrmv\\source",
+    "checkpoint_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_5000_msvc_x64\\many_functions_5000_msvc_x64.exe-05d8f53e-v29xxrmv\\DECOMPILATION_CHECKPOINT.jsonl",
+    "rizin_discovered": 1049
+  },
+  {
+    "fixture": "many_functions_10000_msvc_x64",
+    "executable": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\many_functions_10000_msvc_x64.exe",
+    "sha256": "fc4f9c90035bfea4a277da2e97a06eba8cc03b350a50c0d122c5ee4770e8ea2f",
+    "size_bytes": 2345984,
+    "pdb_exists": true,
+    "map_exists": true,
+    "ghidra_ok": true,
+    "ghidra_run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_10000_msvc_x64\\many_functions_10000_msvc_x64.exe-fc4f9c90-rf9lbwxq",
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_10000_msvc_x64\\many_functions_10000_msvc_x64.exe-fc4f9c90-rf9lbwxq\\FULL_FUNCTION_INVENTORY.json",
+    "status_matrix_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_10000_msvc_x64\\many_functions_10000_msvc_x64.exe-fc4f9c90-rf9lbwxq\\FUNCTION_STATUS_MATRIX.json",
+    "failures_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_10000_msvc_x64\\many_functions_10000_msvc_x64.exe-fc4f9c90-rf9lbwxq\\DECOMPILATION_FAILURES.json",
+    "pseudocode_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_10000_msvc_x64\\many_functions_10000_msvc_x64.exe-fc4f9c90-rf9lbwxq\\source",
+    "checkpoint_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_many_functions_10000_msvc_x64\\many_functions_10000_msvc_x64.exe-fc4f9c90-rf9lbwxq\\DECOMPILATION_CHECKPOINT.jsonl",
+    "rizin_discovered": 1099
+  }
+]

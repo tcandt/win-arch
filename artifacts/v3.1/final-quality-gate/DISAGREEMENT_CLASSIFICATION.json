@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-02T10:01:38.797695+00:00",
+  "taxonomy": [
+    "CONFIRMED_MISMATCH",
+    "REPRESENTATION_DIFFERENCE",
+    "CODE_DATA_AMBIGUITY",
+    "ANALYSIS_SCOPE_DIFFERENCE",
+    "AMBIGUOUS",
+    "UNRESOLVED"
+  ],
+  "total_disagreements_recorded": 2,
+  "items": [
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "function_boundary",
+      "category": "function_boundary",
+      "ghidra_rva": "0x12c90",
+      "rizin_rva": "0x12a58",
+      "severity": "low",
+      "detail": "Engines disagree on exact entry boundary for overlapping function range."
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "function_boundary",
+      "category": "function_boundary",
+      "ghidra_rva": "0xc4a0",
+      "rizin_rva": "0xc3d8",
+      "severity": "low",
+      "detail": "Engines disagree on exact entry boundary for overlapping function range."
+    }
+  ]
+}

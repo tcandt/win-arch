@@ -1,0 +1,247 @@
+{
+  "generated_at": "2026-12-02T09:25:37.874570+00:00",
+  "fixtures": [
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "baseline_reported_recall": 0.8182,
+      "baseline_legacy_map_count": 11,
+      "corrected_true_emitted_user_unique_rvas": 31,
+      "baseline_ghidra_matched_of_true_user_rvas": 28,
+      "baseline_true_ghidra_recall": 0.9032,
+      "after_fq03_ghidra_matched_of_true_user_rvas": 28,
+      "after_fq03_ghidra_recall": 0.9032,
+      "after_fq03_ghidra_legacy_recall": 0.8182,
+      "after_fq03_rizin_discovered": 559,
+      "after_fq03_rizin_recall_of_true_user_rvas": 0.4839,
+      "validated_callbacks_found": [
+        {
+          "va": "0x401f90",
+          "rva": "0x1f90",
+          "callback_role": "ExceptionFilter",
+          "api": "KERNEL32.dll!SetUnhandledExceptionFilter",
+          "callsite_va": "0x401f85",
+          "pointer_load_va": "0x401f80",
+          "mechanism": "x86_push_before_SetUnhandledExceptionFilter",
+          "validation": "boundary_and_linear_decode_ok",
+          "confidence": "DIRECTLY_VERIFIED"
+        }
+      ],
+      "baseline_missed_user_rvas": [
+        {
+          "rva": "0x1160",
+          "symbols": [
+            "??1bad_alloc@std@@UAE@XZ",
+            "??1bad_array_new_length@std@@UAE@XZ",
+            "??1runtime_error@std@@UAE@XZ"
+          ],
+          "in_legacy_non_comdat_map": false,
+          "classification": "FOLDED",
+          "evidence": "ICF-folded trivial virtual destructors (??1bad_alloc@std@@UAE@XZ, ??1bad_array_new_length@std@@UAE@XZ, ??1runtime_error@std@@UAE@XZ) sharing scalar-deleting vtable slot; no direct call edge."
+        },
+        {
+          "rva": "0x14e10",
+          "symbols": [
+            "__ehhandler$?wa_bench_exception_flow@@YAIH@Z"
+          ],
+          "in_legacy_non_comdat_map": true,
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "MSVC EH/SEH unwind handler funclet (__ehhandler$?wa_bench_exception_flow@@YAIH@Z) referenced only via .xdata/EH registration table, not direct call."
+        },
+        {
+          "rva": "0x14e3d",
+          "symbols": [
+            "__ehhandler$_main"
+          ],
+          "in_legacy_non_comdat_map": true,
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "MSVC EH/SEH unwind handler funclet (__ehhandler$_main) referenced only via .xdata/EH registration table, not direct call."
+        }
+      ],
+      "after_fq03_remaining_missed_user_rvas": [
+        {
+          "rva": "0x1160",
+          "symbols": [
+            "??1bad_alloc@std@@UAE@XZ",
+            "??1bad_array_new_length@std@@UAE@XZ",
+            "??1runtime_error@std@@UAE@XZ"
+          ],
+          "classification": "FOLDED",
+          "evidence": "ICF-folded trivial virtual destructors (??1bad_alloc@std@@UAE@XZ, ??1bad_array_new_length@std@@UAE@XZ, ??1runtime_error@std@@UAE@XZ) sharing scalar-deleting vtable slot; no direct call edge."
+        },
+        {
+          "rva": "0x14e10",
+          "symbols": [
+            "__ehhandler$?wa_bench_exception_flow@@YAIH@Z"
+          ],
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "MSVC EH/SEH unwind handler funclet (__ehhandler$?wa_bench_exception_flow@@YAIH@Z) referenced only via .xdata/EH registration table, not direct call."
+        },
+        {
+          "rva": "0x14e3d",
+          "symbols": [
+            "__ehhandler$_main"
+          ],
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "MSVC EH/SEH unwind handler funclet (__ehhandler$_main) referenced only via .xdata/EH registration table, not direct call."
+        }
+      ]
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "baseline_reported_recall": 0.8,
+      "baseline_legacy_map_count": 10,
+      "corrected_true_emitted_user_unique_rvas": 30,
+      "baseline_ghidra_matched_of_true_user_rvas": 26,
+      "baseline_true_ghidra_recall": 0.8667,
+      "after_fq03_ghidra_matched_of_true_user_rvas": 26,
+      "after_fq03_ghidra_recall": 0.8667,
+      "after_fq03_ghidra_legacy_recall": 0.8,
+      "after_fq03_rizin_discovered": 443,
+      "after_fq03_rizin_recall_of_true_user_rvas": 0.4333,
+      "validated_callbacks_found": [],
+      "baseline_missed_user_rvas": [
+        {
+          "rva": "0x11a0",
+          "symbols": [
+            "??1?$vector@IV?$allocator@I@std@@@std@@QEAA@XZ"
+          ],
+          "in_legacy_non_comdat_map": false,
+          "classification": "THUNK",
+          "evidence": "Tail-call thunk destructor (??1?$vector@IV?$allocator@I@std@@@std@@QEAA@XZ) jumped to only from EH unwind funclet."
+        },
+        {
+          "rva": "0x11b0",
+          "symbols": [
+            "??1bad_alloc@std@@UEAA@XZ",
+            "??1bad_array_new_length@std@@UEAA@XZ",
+            "??1runtime_error@std@@UEAA@XZ"
+          ],
+          "in_legacy_non_comdat_map": false,
+          "classification": "FOLDED",
+          "evidence": "ICF-folded trivial virtual destructors (??1bad_alloc@std@@UEAA@XZ, ??1bad_array_new_length@std@@UEAA@XZ, ??1runtime_error@std@@UEAA@XZ) sharing scalar-deleting vtable slot; no direct call edge."
+        },
+        {
+          "rva": "0x1863d",
+          "symbols": [
+            "__catch$?wa_bench_exception_flow@@YAIH@Z$0"
+          ],
+          "in_legacy_non_comdat_map": true,
+          "classification": "INCORRECT_FUNCTION_BOUNDARY",
+          "evidence": "MAP symbol __catch$?wa_bench_exception_flow@@YAIH@Z$0 at 0x1863d is an internal label inside Ghidra function FUN_140018630 (0x18630..0x1864d)."
+        },
+        {
+          "rva": "0x18650",
+          "symbols": [
+            "main$dtor$0"
+          ],
+          "in_legacy_non_comdat_map": true,
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "MSVC EH/SEH unwind handler funclet (main$dtor$0) referenced only via .xdata/EH registration table, not direct call."
+        }
+      ],
+      "after_fq03_remaining_missed_user_rvas": [
+        {
+          "rva": "0x11a0",
+          "symbols": [
+            "??1?$vector@IV?$allocator@I@std@@@std@@QEAA@XZ"
+          ],
+          "classification": "THUNK",
+          "evidence": "Tail-call thunk destructor (??1?$vector@IV?$allocator@I@std@@@std@@QEAA@XZ) jumped to only from EH unwind funclet."
+        },
+        {
+          "rva": "0x11b0",
+          "symbols": [
+            "??1bad_alloc@std@@UEAA@XZ",
+            "??1bad_array_new_length@std@@UEAA@XZ",
+            "??1runtime_error@std@@UEAA@XZ"
+          ],
+          "classification": "FOLDED",
+          "evidence": "ICF-folded trivial virtual destructors (??1bad_alloc@std@@UEAA@XZ, ??1bad_array_new_length@std@@UEAA@XZ, ??1runtime_error@std@@UEAA@XZ) sharing scalar-deleting vtable slot; no direct call edge."
+        },
+        {
+          "rva": "0x1863d",
+          "symbols": [
+            "__catch$?wa_bench_exception_flow@@YAIH@Z$0"
+          ],
+          "classification": "INCORRECT_FUNCTION_BOUNDARY",
+          "evidence": "MAP symbol __catch$?wa_bench_exception_flow@@YAIH@Z$0 at 0x1863d is an internal label inside Ghidra function FUN_140018630 (0x18630..0x1864d)."
+        },
+        {
+          "rva": "0x18650",
+          "symbols": [
+            "main$dtor$0"
+          ],
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "MSVC EH/SEH unwind handler funclet (main$dtor$0) referenced only via .xdata/EH registration table, not direct call."
+        }
+      ]
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "baseline_reported_recall": 0.25,
+      "baseline_legacy_map_count": 4,
+      "corrected_true_emitted_user_unique_rvas": 7,
+      "baseline_ghidra_matched_of_true_user_rvas": 4,
+      "baseline_true_ghidra_recall": 0.5714,
+      "after_fq03_ghidra_matched_of_true_user_rvas": 7,
+      "after_fq03_ghidra_recall": 1.0,
+      "after_fq03_ghidra_legacy_recall": 1.0,
+      "after_fq03_rizin_discovered": 407,
+      "after_fq03_rizin_recall_of_true_user_rvas": 0.4286,
+      "validated_callbacks_found": [
+        {
+          "va": "0x401030",
+          "rva": "0x1030",
+          "callback_role": "DialogProc",
+          "api": "USER32.dll!DialogBoxParamW",
+          "callsite_va": "0x401202",
+          "pointer_load_va": "0x4011f8",
+          "mechanism": "x86_push_before_DialogBoxParamW",
+          "validation": "boundary_and_linear_decode_ok",
+          "confidence": "DIRECTLY_VERIFIED"
+        },
+        {
+          "va": "0x401c80",
+          "rva": "0x1c80",
+          "callback_role": "ExceptionFilter",
+          "api": "KERNEL32.dll!SetUnhandledExceptionFilter",
+          "callsite_va": "0x401c75",
+          "pointer_load_va": "0x401c70",
+          "mechanism": "x86_push_before_SetUnhandledExceptionFilter",
+          "validation": "boundary_and_linear_decode_ok",
+          "confidence": "DIRECTLY_VERIFIED"
+        }
+      ],
+      "baseline_missed_user_rvas": [
+        {
+          "rva": "0x1000",
+          "symbols": [
+            "??__Eg_controller@@YAXXZ"
+          ],
+          "in_legacy_non_comdat_map": true,
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "C++ global dynamic initializer/atexit destructor (??__Eg_controller@@YAXXZ) invoked indirectly via .CRT$XCU / _atexit pointer."
+        },
+        {
+          "rva": "0x1030",
+          "symbols": [
+            "?WinArchDialogProc@@YGHPAUHWND__@@IIJ@Z"
+          ],
+          "in_legacy_non_comdat_map": true,
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "Win32 callback (?WinArchDialogProc@@YGHPAUHWND__@@IIJ@Z) passed by function pointer argument to Win32 API (no direct call)."
+        },
+        {
+          "rva": "0xe210",
+          "symbols": [
+            "??__Fg_controller@@YAXXZ"
+          ],
+          "in_legacy_non_comdat_map": true,
+          "classification": "MISSED_DISCOVERY",
+          "evidence": "C++ global dynamic initializer/atexit destructor (??__Fg_controller@@YAXXZ) invoked indirectly via .CRT$XCU / _atexit pointer."
+        }
+      ],
+      "after_fq03_remaining_missed_user_rvas": []
+    }
+  ]
+}

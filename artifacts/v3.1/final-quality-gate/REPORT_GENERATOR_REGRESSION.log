@@ -1,0 +1,14 @@
+
+test_canonical_report_model_is_self_consistent (tests.test_reporting_integrity.ReportingIntegrityTests.test_canonical_report_model_is_self_consistent) ... ok
+test_contradictory_report_duplicate_tools_stale_artifact_and_commit_mismatch (tests.test_reporting_integrity.ReportingIntegrityTests.test_contradictory_report_duplicate_tools_stale_artifact_and_commit_mismatch) ... ok
+test_crlf_utf8_pass (tests.test_reporting_integrity.ReportingIntegrityTests.test_crlf_utf8_pass) ... ok
+test_failed_and_skipped_logs (tests.test_reporting_integrity.ReportingIntegrityTests.test_failed_and_skipped_logs) ... ok
+test_missing_exit_code_and_malformed_log (tests.test_reporting_integrity.ReportingIntegrityTests.test_missing_exit_code_and_malformed_log) ... ok
+test_powershell_stderr_wrapper_does_not_auto_pass_or_fail_and_flags_exit_1_contradiction (tests.test_reporting_integrity.ReportingIntegrityTests.test_powershell_stderr_wrapper_does_not_auto_pass_or_fail_and_flags_exit_1_contradiction) ... ok
+test_utf16_le_and_crlf_double_cr_do_not_mutate_file_or_fail_ok (tests.test_reporting_integrity.ReportingIntegrityTests.test_utf16_le_and_crlf_double_cr_do_not_mutate_file_or_fail_ok) ... ok
+test_utf8_lf_pass_with_exit_code_zero (tests.test_reporting_integrity.ReportingIntegrityTests.test_utf8_lf_pass_with_exit_code_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.023s
+
+OK

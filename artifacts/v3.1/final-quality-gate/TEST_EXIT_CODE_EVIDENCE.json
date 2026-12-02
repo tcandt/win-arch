@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-02T08:54:15.828805+00:00",
+  "direct_python_regression_run": {
+    "command": [
+      "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\.venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "tests/test_reporting_integrity.py",
+      "-v"
+    ],
+    "python_exit_code": 0,
+    "duration_seconds": 0.183,
+    "parsed": {
+      "log_file": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\REPORT_GENERATOR_REGRESSION.log",
+      "exists": true,
+      "encoding": "utf-8",
+      "newline_style": "CRLF",
+      "exit_code": 0,
+      "wrapper_exit_code": null,
+      "ran": 8,
+      "duration_seconds": 0.023,
+      "passed": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "ok_line_present": true,
+      "fail_line_present": false,
+      "powershell_stderr_wrapper_detected": false,
+      "verdict": "PASS",
+      "ok": true,
+      "contradictions": []
+    }
+  },
+  "powershell_stderr_wrapper_probe": {
+    "wrapper_exit_code": 1,
+    "parsed": {
+      "exists": true,
+      "encoding": "utf-16-le",
+      "newline_style": "CRLF",
+      "exit_code": 1,
+      "wrapper_exit_code": 1,
+      "ran": 8,
+      "duration_seconds": 0.022,
+      "passed": 8,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "ok_line_present": true,
+      "fail_line_present": false,
+      "powershell_stderr_wrapper_detected": true,
+      "verdict": "WRAPPER_EXIT_CONTRADICTION",
+      "ok": false,
+      "contradictions": [
+        "Shell wrapper exited 1 (PowerShell stderr=True) while unittest reported OK (8 tests)."
+      ]
+    },
+    "conclusion": "PowerShell wrapper reported non-zero/NativeCommandError on unittest stderr while unittest printed OK; canonical parser detects WRAPPER_EXIT_CONTRADICTION instead of silently treating NativeCommandError as pass or fail."
+  }
+}

@@ -1,0 +1,1128 @@
+{
+  "generated_at": "2026-12-02T10:16:08.555292+00:00",
+  "executable": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+  "unique_tool_summary": {
+    "total_calls": 32,
+    "unique_tools_registered": 30,
+    "unique_tools_invoked": 30,
+    "unique_tools_operational_verified": 24,
+    "unique_tools_contract_only": 3,
+    "unique_tools_contract_verified_any": 30,
+    "unique_tools_output_validated": 24,
+    "unique_tools_cross_validated": 0,
+    "unique_tools_unavailable": 1,
+    "unique_tools_source_mode_only": 2,
+    "unique_tools_not_tested": 0,
+    "unique_tools_failed": 0,
+    "duplicate_tool_calls": {
+      "wa_auto_analyze": [
+        "operational_fast_unicode",
+        "operational_standard_pe32",
+        "operational_deep_pe64_ghidra"
+      ]
+    },
+    "tiers": {
+      "registered": [
+        "wa_analyze_cpp_classes",
+        "wa_auto_analyze",
+        "wa_capa_analyze",
+        "wa_decompile_apk",
+        "wa_disassemble",
+        "wa_emulate_slice",
+        "wa_engine_registry",
+        "wa_extract_dotnet_source",
+        "wa_extract_resources",
+        "wa_extract_script_app",
+        "wa_extract_strings",
+        "wa_frida_trace",
+        "wa_get_server_info",
+        "wa_ghidra_export_c",
+        "wa_ghidra_query",
+        "wa_inspect_binary",
+        "wa_inspect_pe",
+        "wa_launch_dnspy",
+        "wa_memory_dump",
+        "wa_pcode_z3_simplify",
+        "wa_query_evidence",
+        "wa_retdec_decompile",
+        "wa_rizin_analyze",
+        "wa_symbolic_analyze",
+        "wa_triton_analyze",
+        "wa_unpack_apk_resources",
+        "wa_vmp_devirt",
+        "wa_vmp_unpack",
+        "wa_x64dbg_bridge",
+        "wa_yara_scan"
+      ],
+      "invoked": [
+        "wa_analyze_cpp_classes",
+        "wa_auto_analyze",
+        "wa_capa_analyze",
+        "wa_decompile_apk",
+        "wa_disassemble",
+        "wa_emulate_slice",
+        "wa_engine_registry",
+        "wa_extract_dotnet_source",
+        "wa_extract_resources",
+        "wa_extract_script_app",
+        "wa_extract_strings",
+        "wa_frida_trace",
+        "wa_get_server_info",
+        "wa_ghidra_export_c",
+        "wa_ghidra_query",
+        "wa_inspect_binary",
+        "wa_inspect_pe",
+        "wa_launch_dnspy",
+        "wa_memory_dump",
+        "wa_pcode_z3_simplify",
+        "wa_query_evidence",
+        "wa_retdec_decompile",
+        "wa_rizin_analyze",
+        "wa_symbolic_analyze",
+        "wa_triton_analyze",
+        "wa_unpack_apk_resources",
+        "wa_vmp_devirt",
+        "wa_vmp_unpack",
+        "wa_x64dbg_bridge",
+        "wa_yara_scan"
+      ],
+      "operational_verified": [
+        "wa_analyze_cpp_classes",
+        "wa_auto_analyze",
+        "wa_capa_analyze",
+        "wa_decompile_apk",
+        "wa_disassemble",
+        "wa_emulate_slice",
+        "wa_engine_registry",
+        "wa_extract_dotnet_source",
+        "wa_extract_resources",
+        "wa_extract_script_app",
+        "wa_extract_strings",
+        "wa_frida_trace",
+        "wa_get_server_info",
+        "wa_ghidra_export_c",
+        "wa_ghidra_query",
+        "wa_inspect_binary",
+        "wa_inspect_pe",
+        "wa_memory_dump",
+        "wa_pcode_z3_simplify",
+        "wa_query_evidence",
+        "wa_rizin_analyze",
+        "wa_unpack_apk_resources",
+        "wa_vmp_devirt",
+        "wa_yara_scan"
+      ],
+      "contract_verified": [
+        "wa_analyze_cpp_classes",
+        "wa_auto_analyze",
+        "wa_capa_analyze",
+        "wa_decompile_apk",
+        "wa_disassemble",
+        "wa_emulate_slice",
+        "wa_engine_registry",
+        "wa_extract_dotnet_source",
+        "wa_extract_resources",
+        "wa_extract_script_app",
+        "wa_extract_strings",
+        "wa_frida_trace",
+        "wa_get_server_info",
+        "wa_ghidra_export_c",
+        "wa_ghidra_query",
+        "wa_inspect_binary",
+        "wa_inspect_pe",
+        "wa_launch_dnspy",
+        "wa_memory_dump",
+        "wa_pcode_z3_simplify",
+        "wa_query_evidence",
+        "wa_retdec_decompile",
+        "wa_rizin_analyze",
+        "wa_symbolic_analyze",
+        "wa_triton_analyze",
+        "wa_unpack_apk_resources",
+        "wa_vmp_devirt",
+        "wa_vmp_unpack",
+        "wa_x64dbg_bridge",
+        "wa_yara_scan"
+      ],
+      "output_validated": [
+        "wa_analyze_cpp_classes",
+        "wa_auto_analyze",
+        "wa_capa_analyze",
+        "wa_decompile_apk",
+        "wa_disassemble",
+        "wa_emulate_slice",
+        "wa_engine_registry",
+        "wa_extract_dotnet_source",
+        "wa_extract_resources",
+        "wa_extract_script_app",
+        "wa_extract_strings",
+        "wa_frida_trace",
+        "wa_get_server_info",
+        "wa_ghidra_export_c",
+        "wa_ghidra_query",
+        "wa_inspect_binary",
+        "wa_inspect_pe",
+        "wa_memory_dump",
+        "wa_pcode_z3_simplify",
+        "wa_query_evidence",
+        "wa_rizin_analyze",
+        "wa_unpack_apk_resources",
+        "wa_vmp_devirt",
+        "wa_yara_scan"
+      ],
+      "cross_validated": [],
+      "unavailable": [
+        "wa_retdec_decompile"
+      ],
+      "source_mode_only": [
+        "wa_symbolic_analyze",
+        "wa_triton_analyze"
+      ],
+      "not_tested": [],
+      "failed": []
+    }
+  },
+  "distribution_profiles": {
+    "WinArch_Portable_Core": {
+      "description": "Verified operational Windows Native RE Core: PE/ELF triage, LIEF, YARA-X, FLOSS, capa, PE resources, Capstone, PE32/PE64 RTTI, Rizin, Ghidra Headless, SQLite Evidence DB, P-code+Z3, and Unicorn Worker.",
+      "tools": [
+        "wa_analyze_cpp_classes",
+        "wa_auto_analyze",
+        "wa_capa_analyze",
+        "wa_disassemble",
+        "wa_emulate_slice",
+        "wa_engine_registry",
+        "wa_extract_resources",
+        "wa_extract_strings",
+        "wa_get_server_info",
+        "wa_ghidra_export_c",
+        "wa_ghidra_query",
+        "wa_inspect_binary",
+        "wa_inspect_pe",
+        "wa_pcode_z3_simplify",
+        "wa_query_evidence",
+        "wa_rizin_analyze",
+        "wa_yara_scan"
+      ],
+      "operational_count": 17,
+      "all_core_operational": true
+    },
+    "WinArch_Portable_Extended": {
+      "description": "Extended & optional providers (.NET ILSpy, Android JADX/Apktool, PyInstaller, Frida, pe-sieve, VMP routes, optional x64dbg/dnSpy/RetDec, source-mode angr/Triton).",
+      "tools": [
+        "wa_decompile_apk",
+        "wa_extract_dotnet_source",
+        "wa_extract_script_app",
+        "wa_frida_trace",
+        "wa_launch_dnspy",
+        "wa_memory_dump",
+        "wa_retdec_decompile",
+        "wa_symbolic_analyze",
+        "wa_triton_analyze",
+        "wa_unpack_apk_resources",
+        "wa_vmp_devirt",
+        "wa_vmp_unpack",
+        "wa_x64dbg_bridge"
+      ],
+      "source_mode_extended_checks": {
+        "wa_symbolic_analyze_source_mode_ok": true,
+        "wa_triton_analyze_source_mode_ok": true
+      }
+    }
+  },
+  "tools": [
+    {
+      "tool": "wa_analyze_cpp_classes",
+      "classification": "bundled_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_pe64_rtti"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_auto_analyze",
+      "classification": "bundled_plus_external_portable_core",
+      "call_count": 3,
+      "test_modes": [
+        "operational_fast_unicode",
+        "operational_standard_pe32",
+        "operational_deep_pe64_ghidra"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_capa_analyze",
+      "classification": "external_portable_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_decompile_apk",
+      "classification": "external_portable_extended",
+      "call_count": 1,
+      "test_modes": [
+        "operational_apk_jadx"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_disassemble",
+      "classification": "bundled_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_pe64"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_emulate_slice",
+      "classification": "separate_worker_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_worker_isolation"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_engine_registry",
+      "classification": "bundled_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_extract_dotnet_source",
+      "classification": "external_portable_extended",
+      "call_count": 1,
+      "test_modes": [
+        "operational_dotnet"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_extract_resources",
+      "classification": "bundled_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_unicode_path"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_extract_script_app",
+      "classification": "external_portable_extended",
+      "call_count": 1,
+      "test_modes": [
+        "operational_pyinstaller"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_extract_strings",
+      "classification": "bundled_plus_external_portable_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_frida_trace",
+      "classification": "bundled_extended",
+      "call_count": 1,
+      "test_modes": [
+        "operational_frida_owned_pid"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_get_server_info",
+      "classification": "bundled_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_ghidra_export_c",
+      "classification": "external_portable_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_ghidra_export"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_ghidra_query",
+      "classification": "external_portable_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_ghidra_headless"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_inspect_binary",
+      "classification": "bundled_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_elf64"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_inspect_pe",
+      "classification": "bundled_plus_external_portable_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_unicode_path"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_launch_dnspy",
+      "classification": "optional_gui",
+      "call_count": 1,
+      "test_modes": [
+        "contract_safe_no_gui_spawn"
+      ],
+      "canonical_status": "CONTRACT_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": false,
+      "output_validated": false,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_memory_dump",
+      "classification": "external_portable_extended",
+      "call_count": 1,
+      "test_modes": [
+        "operational_pesieve_owned_pid"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_pcode_z3_simplify",
+      "classification": "bundled_plus_external_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_pcode_z3"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_query_evidence",
+      "classification": "bundled_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational_sqlite"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_retdec_decompile",
+      "classification": "external_optional_unavailable",
+      "call_count": 1,
+      "test_modes": [
+        "contract_missing_openssl_dll"
+      ],
+      "canonical_status": "UNAVAILABLE",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": false,
+      "operational_verified": false,
+      "output_validated": false,
+      "cross_validated": false,
+      "unavailable": true,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_rizin_analyze",
+      "classification": "external_portable_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_symbolic_analyze",
+      "classification": "source_mode_only_extended",
+      "call_count": 1,
+      "test_modes": [
+        "contract_source_mode_only"
+      ],
+      "canonical_status": "SOURCE_MODE_ONLY",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": false,
+      "operational_verified": false,
+      "output_validated": false,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": true
+    },
+    {
+      "tool": "wa_triton_analyze",
+      "classification": "source_mode_only_extended",
+      "call_count": 1,
+      "test_modes": [
+        "contract_source_mode_only"
+      ],
+      "canonical_status": "SOURCE_MODE_ONLY",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": false,
+      "operational_verified": false,
+      "output_validated": false,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": true
+    },
+    {
+      "tool": "wa_unpack_apk_resources",
+      "classification": "external_portable_extended",
+      "call_count": 1,
+      "test_modes": [
+        "operational_apk_apktool"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_vmp_devirt",
+      "classification": "external_portable_extended",
+      "call_count": 1,
+      "test_modes": [
+        "operational_x86_hybrid"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_vmp_unpack",
+      "classification": "external_portable_extended",
+      "call_count": 1,
+      "test_modes": [
+        "contract_dry_run_no_vmp_sample"
+      ],
+      "canonical_status": "CONTRACT_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": false,
+      "output_validated": false,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_x64dbg_bridge",
+      "classification": "optional_mcp_bridge",
+      "call_count": 1,
+      "test_modes": [
+        "contract_no_active_debugger"
+      ],
+      "canonical_status": "CONTRACT_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": false,
+      "output_validated": false,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    },
+    {
+      "tool": "wa_yara_scan",
+      "classification": "bundled_core",
+      "call_count": 1,
+      "test_modes": [
+        "operational"
+      ],
+      "canonical_status": "OPERATIONAL_VERIFIED",
+      "registered": true,
+      "invoked": true,
+      "contract_verified": true,
+      "operational_verified": true,
+      "output_validated": true,
+      "cross_validated": false,
+      "unavailable": false,
+      "source_mode_only": false
+    }
+  ],
+  "raw_call_records": [
+    {
+      "tool": "wa_get_server_info",
+      "classification": "bundled_core",
+      "test_mode": "operational",
+      "duration_seconds": 0.016,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_engine_registry",
+      "classification": "bundled_core",
+      "test_mode": "operational",
+      "duration_seconds": 3.571,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_inspect_pe",
+      "classification": "bundled_plus_external_portable_core",
+      "test_mode": "operational_unicode_path",
+      "duration_seconds": 0.494,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_inspect_binary",
+      "classification": "bundled_core",
+      "test_mode": "operational_elf64",
+      "duration_seconds": 0.004,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_yara_scan",
+      "classification": "bundled_core",
+      "test_mode": "operational",
+      "duration_seconds": 0.012,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_extract_strings",
+      "classification": "bundled_plus_external_portable_core",
+      "test_mode": "operational",
+      "duration_seconds": 0.011,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_extract_resources",
+      "classification": "bundled_core",
+      "test_mode": "operational_unicode_path",
+      "duration_seconds": 0.076,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_disassemble",
+      "classification": "bundled_core",
+      "test_mode": "operational_pe64",
+      "duration_seconds": 0.062,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_analyze_cpp_classes",
+      "classification": "bundled_core",
+      "test_mode": "operational_pe64_rtti",
+      "duration_seconds": 0.161,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_rizin_analyze",
+      "classification": "external_portable_core",
+      "test_mode": "operational",
+      "duration_seconds": 0.212,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_capa_analyze",
+      "classification": "external_portable_core",
+      "test_mode": "operational",
+      "duration_seconds": 50.421,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_extract_dotnet_source",
+      "classification": "external_portable_extended",
+      "test_mode": "operational_dotnet",
+      "duration_seconds": 0.526,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_auto_analyze",
+      "classification": "bundled_plus_external_portable_core",
+      "test_mode": "operational_fast_unicode",
+      "duration_seconds": 0.667,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_auto_analyze",
+      "classification": "bundled_plus_external_portable_core",
+      "test_mode": "operational_standard_pe32",
+      "duration_seconds": 53.963,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_auto_analyze",
+      "classification": "bundled_plus_external_portable_core",
+      "test_mode": "operational_deep_pe64_ghidra",
+      "duration_seconds": 83.047,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_query_evidence",
+      "classification": "bundled_core",
+      "test_mode": "operational_sqlite",
+      "duration_seconds": 0.01,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_ghidra_query",
+      "classification": "external_portable_core",
+      "test_mode": "operational_ghidra_headless",
+      "duration_seconds": 11.352,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_ghidra_export_c",
+      "classification": "external_portable_core",
+      "test_mode": "operational_ghidra_export",
+      "duration_seconds": 12.362,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_emulate_slice",
+      "classification": "separate_worker_core",
+      "test_mode": "operational_worker_isolation",
+      "duration_seconds": 1.117,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_pcode_z3_simplify",
+      "classification": "bundled_plus_external_core",
+      "test_mode": "operational_pcode_z3",
+      "duration_seconds": 12.563,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_extract_script_app",
+      "classification": "external_portable_extended",
+      "test_mode": "operational_pyinstaller",
+      "duration_seconds": 0.216,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_decompile_apk",
+      "classification": "external_portable_extended",
+      "test_mode": "operational_apk_jadx",
+      "duration_seconds": 1.665,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true,
+      "apk_output_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\workspace\\OwnedWinArchBench-9dc22ed27134eaf0\\jadx-5aqy1r_a\\decompiled",
+      "apk_recovered_files_count": 9,
+      "apk_sample_files": [
+        "AndroidManifest.xml",
+        "MainActivity.java",
+        "R.java",
+        "TokenChecker.java",
+        "ANDROIDD.RSA",
+        "ANDROIDD.SF",
+        "MANIFEST.MF",
+        "public.xml",
+        "strings.xml"
+      ]
+    },
+    {
+      "tool": "wa_unpack_apk_resources",
+      "classification": "external_portable_extended",
+      "test_mode": "operational_apk_apktool",
+      "duration_seconds": 1.046,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true,
+      "apk_output_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\workspace\\OwnedWinArchBench-9dc22ed27134eaf0\\apktool-yror5y5o\\unpacked",
+      "apk_recovered_files_count": 10,
+      "apk_sample_files": [
+        "AndroidManifest.xml",
+        "apktool.yml",
+        "AndroidManifest.xml",
+        "MainActivity.smali",
+        "TokenChecker.smali",
+        "public.xml",
+        "strings.xml",
+        "ANDROIDD.RSA",
+        "ANDROIDD.SF",
+        "MANIFEST.MF"
+      ]
+    },
+    {
+      "tool": "wa_frida_trace",
+      "classification": "bundled_extended",
+      "test_mode": "operational_frida_owned_pid",
+      "duration_seconds": 1.508,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_memory_dump",
+      "classification": "external_portable_extended",
+      "test_mode": "operational_pesieve_owned_pid",
+      "duration_seconds": 0.257,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_vmp_devirt",
+      "classification": "external_portable_extended",
+      "test_mode": "operational_x86_hybrid",
+      "duration_seconds": 10.89,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "output_validated": true
+    },
+    {
+      "tool": "wa_x64dbg_bridge",
+      "classification": "optional_mcp_bridge",
+      "test_mode": "contract_no_active_debugger",
+      "duration_seconds": 0.002,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "authentication_missing",
+      "status": "CONTRACT_VERIFIED",
+      "output_validated": false
+    },
+    {
+      "tool": "wa_launch_dnspy",
+      "classification": "optional_gui",
+      "test_mode": "contract_safe_no_gui_spawn",
+      "duration_seconds": 0.002,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "launch_error",
+      "status": "CONTRACT_VERIFIED",
+      "output_validated": false
+    },
+    {
+      "tool": "wa_vmp_unpack",
+      "classification": "external_portable_extended",
+      "test_mode": "contract_dry_run_no_vmp_sample",
+      "duration_seconds": 0.079,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "unsupported_static_target",
+      "status": "CONTRACT_VERIFIED",
+      "output_validated": false
+    },
+    {
+      "tool": "wa_retdec_decompile",
+      "classification": "external_optional_unavailable",
+      "test_mode": "contract_missing_openssl_dll",
+      "duration_seconds": 0.031,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "missing_runtime_dll",
+      "status": "UNAVAILABLE_VERIFIED",
+      "output_validated": false
+    },
+    {
+      "tool": "wa_symbolic_analyze",
+      "classification": "source_mode_only_extended",
+      "test_mode": "contract_source_mode_only",
+      "duration_seconds": 0.004,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "dependency_missing",
+      "status": "SOURCE_MODE_ONLY_VERIFIED",
+      "output_validated": false
+    },
+    {
+      "tool": "wa_triton_analyze",
+      "classification": "source_mode_only_extended",
+      "test_mode": "contract_source_mode_only",
+      "duration_seconds": 0.003,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "dependency_missing",
+      "status": "SOURCE_MODE_ONLY_VERIFIED",
+      "output_validated": false
+    }
+  ]
+}

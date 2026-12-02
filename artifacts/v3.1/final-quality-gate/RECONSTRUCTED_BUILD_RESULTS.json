@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-02T09:54:02.682245+00:00",
+  "original_dll": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\semantic_bench_msvc_x64.dll",
+  "ghidra_export_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq07_semantic_dll\\semantic_bench_msvc_x64.dll-4b2f8e79-h8i8td4u\\source",
+  "raw_ghidra_c_compile": {
+    "ok": false,
+    "returncode": 2,
+    "stderr_excerpt": "ghidra_raw_combined.c\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(13): error C2065: 'LAB_180001090': undeclared identifier\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(13): warning C4133: '=': incompatible types - from 'int *' to 'undefined1 *'\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(14): error C2065: 'LAB_180001080': undeclared identifier\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(14): warning C4133: '=': incompatible types - from 'int *' to 'undefined1 *'\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(15): error C2065: 'code': undeclared identifier\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(15): error C2059: syntax error: ')'\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(114): error C2065: '_DAT_18000f318': undeclared identifier\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(114): error C2065: '_DAT_18000f310': undeclared identifier\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(114): error C2065: '_DAT_18000f320': undeclared identifier\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(115): error C2065: '_DAT_18000f328': undeclared identifier\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(244): error C2065: 'SemanticBase': undeclared identifier\nC:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\ghidra_raw_combined.c(244): warning C4047: '=': 'undefined "
+  },
+  "mechanically_adapted_c_compile": {
+    "ok": true,
+    "returncode": 0,
+    "dll_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\fq07_reconstructed_c\\reconstructed_semantic_x64.dll",
+    "fixes_applied": [],
+    "functions_excluded_due_to_ghidra_limitations": {
+      "sb_apply_fnptr": "unresolved local function-pointer label reference (LAB_/code *)",
+      "sb_float_ops": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_)",
+      "sb_virtual_dispatch": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_); unresolved local function-pointer label reference (LAB_/code *)"
+    },
+    "stderr_excerpt": ""
+  },
+  "decompiler_limitations": [
+    {
+      "function": "sb_float_ops",
+      "rva": "0x11b0",
+      "warnings": [
+        "/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */"
+      ]
+    }
+  ]
+}

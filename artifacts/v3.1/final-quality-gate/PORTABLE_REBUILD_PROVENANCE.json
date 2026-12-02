@@ -1,0 +1,10 @@
+{
+  "build_commit": "a81df11bb1fdbdc7d7f752b38a800838d375c11e",
+  "timestamp_utc": "2026-12-02T10:06:32.577370+00:00",
+  "exe_path": "dist-v3.1\\winarch-mcp.exe",
+  "exe_size_bytes": 116912192,
+  "exe_sha256": "f291a5d1362133d0f7f1bcff5561b2794815defcd7736d34a25652d2fb0f6139",
+  "emulator_path": "tools\\winarch-emulator.exe",
+  "emulator_size_bytes": 29972705,
+  "emulator_sha256": "ffd5b89c1f17cbd2c44bb4e73330665fd23e1386161062176a102d66c8325460"
+}

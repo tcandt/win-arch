@@ -169,7 +169,7 @@ def main() -> None:
 
     # Spawn a harmless owned sleeping process for live operational Frida & pe-sieve tests!
     owned_target_proc = subprocess.Popen(
-        [sys.executable, "-c", "import time; time.sleep(60)"],
+        [sys.executable, "-c", "import time; time.sleep(900)"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
     )

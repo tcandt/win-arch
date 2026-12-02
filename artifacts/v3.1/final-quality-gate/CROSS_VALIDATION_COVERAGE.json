@@ -1,0 +1,257 @@
+{
+  "generated_at": "2026-12-02T10:01:38.798291+00:00",
+  "fixtures": [
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "sample_profile_instructions_checked": 64,
+      "full_profile": {
+        "status": "CROSS_VALIDATED",
+        "engines": [
+          "capstone",
+          "rizin",
+          "llvm-objdump"
+        ],
+        "total_executable_bytes": 81920,
+        "scanned_executable_bytes": 81920,
+        "byte_coverage_ratio": 1.0,
+        "total_discovered_instructions": 30612,
+        "total_comparable_instructions": 30612,
+        "total_compared_instructions": 30612,
+        "matched_instructions": 30612,
+        "confirmed_mismatches_count": 0,
+        "representation_differences_count": 200,
+        "ambiguous_results_count": 0,
+        "unresolved_results_count": 0
+      },
+      "cfg_validation": {
+        "status": "CROSS_VALIDATED",
+        "capstone_functions_analyzed": 590,
+        "edge_counts": {
+          "DIRECT_BRANCH": 706,
+          "CONDITIONAL_BRANCH": 2686,
+          "FALLTHROUGH": 4227,
+          "DIRECT_CALL": 1351,
+          "INDIRECT_CALL": 221,
+          "INDIRECT_BRANCH": 20,
+          "RETURN": 762
+        },
+        "rizin_cfg_sample": {
+          "functions_queried": 6,
+          "basic_blocks": 16,
+          "direct_branch_edges_checked": 14,
+          "matched_with_capstone": 14,
+          "unmatched_edges": []
+        }
+      },
+      "function_crosscheck": {
+        "ghidra_functions": 590,
+        "rizin_functions": 559,
+        "exact_entry_matches": 551,
+        "range_overlaps": 1
+      }
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "sample_profile_instructions_checked": 55,
+      "full_profile": {
+        "status": "CROSS_VALIDATED",
+        "engines": [
+          "capstone",
+          "rizin",
+          "llvm-objdump"
+        ],
+        "total_executable_bytes": 97792,
+        "scanned_executable_bytes": 97792,
+        "byte_coverage_ratio": 1.0,
+        "total_discovered_instructions": 28901,
+        "total_comparable_instructions": 28898,
+        "total_compared_instructions": 28898,
+        "matched_instructions": 28898,
+        "confirmed_mismatches_count": 0,
+        "representation_differences_count": 200,
+        "ambiguous_results_count": 3,
+        "unresolved_results_count": 0
+      },
+      "cfg_validation": {
+        "status": "CROSS_VALIDATED",
+        "capstone_functions_analyzed": 550,
+        "edge_counts": {
+          "DIRECT_BRANCH": 858,
+          "CONDITIONAL_BRANCH": 2855,
+          "FALLTHROUGH": 4415,
+          "DIRECT_CALL": 1433,
+          "INDIRECT_CALL": 169,
+          "INDIRECT_BRANCH": 35,
+          "RETURN": 579
+        },
+        "rizin_cfg_sample": {
+          "functions_queried": 5,
+          "basic_blocks": 19,
+          "direct_branch_edges_checked": 16,
+          "matched_with_capstone": 16,
+          "unmatched_edges": []
+        }
+      },
+      "function_crosscheck": {
+        "ghidra_functions": 550,
+        "rizin_functions": 443,
+        "exact_entry_matches": 442,
+        "range_overlaps": 0
+      }
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "sample_profile_instructions_checked": 52,
+      "full_profile": {
+        "status": "CROSS_VALIDATED",
+        "engines": [
+          "capstone",
+          "rizin",
+          "llvm-objdump"
+        ],
+        "total_executable_bytes": 54272,
+        "scanned_executable_bytes": 54272,
+        "byte_coverage_ratio": 1.0,
+        "total_discovered_instructions": 20223,
+        "total_comparable_instructions": 20222,
+        "total_compared_instructions": 20222,
+        "matched_instructions": 20222,
+        "confirmed_mismatches_count": 0,
+        "representation_differences_count": 200,
+        "ambiguous_results_count": 1,
+        "unresolved_results_count": 0
+      },
+      "cfg_validation": {
+        "status": "CROSS_VALIDATED",
+        "capstone_functions_analyzed": 428,
+        "edge_counts": {
+          "DIRECT_BRANCH": 384,
+          "CONDITIONAL_BRANCH": 1635,
+          "FALLTHROUGH": 2688,
+          "DIRECT_CALL": 873,
+          "INDIRECT_CALL": 203,
+          "INDIRECT_BRANCH": 17,
+          "RETURN": 546
+        },
+        "rizin_cfg_sample": {
+          "functions_queried": 13,
+          "basic_blocks": 80,
+          "direct_branch_edges_checked": 95,
+          "matched_with_capstone": 95,
+          "unmatched_edges": []
+        }
+      },
+      "function_crosscheck": {
+        "ghidra_functions": 428,
+        "rizin_functions": 407,
+        "exact_entry_matches": 396,
+        "range_overlaps": 1
+      }
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "sample_profile_instructions_checked": 28,
+      "full_profile": {
+        "status": "CROSS_VALIDATED",
+        "engines": [
+          "capstone",
+          "rizin",
+          "llvm-objdump"
+        ],
+        "total_executable_bytes": 7680,
+        "scanned_executable_bytes": 7680,
+        "byte_coverage_ratio": 1.0,
+        "total_discovered_instructions": 2657,
+        "total_comparable_instructions": 2657,
+        "total_compared_instructions": 2657,
+        "matched_instructions": 2657,
+        "confirmed_mismatches_count": 0,
+        "representation_differences_count": 166,
+        "ambiguous_results_count": 0,
+        "unresolved_results_count": 0
+      },
+      "cfg_validation": {
+        "status": "PARTIAL_CONFLICT",
+        "capstone_functions_analyzed": 95,
+        "edge_counts": {
+          "DIRECT_BRANCH": 43,
+          "CONDITIONAL_BRANCH": 173,
+          "FALLTHROUGH": 289,
+          "DIRECT_CALL": 89,
+          "INDIRECT_CALL": 33,
+          "INDIRECT_BRANCH": 42,
+          "RETURN": 45
+        },
+        "rizin_cfg_sample": {
+          "functions_queried": 15,
+          "basic_blocks": 56,
+          "direct_branch_edges_checked": 59,
+          "matched_with_capstone": 58,
+          "unmatched_edges": [
+            {
+              "block_start": "0x1400016ae",
+              "block_end": "0x1400016bf",
+              "edge_kind": "jump",
+              "rizin_target": "0x140001656"
+            }
+          ]
+        }
+      },
+      "function_crosscheck": {
+        "ghidra_functions": 95,
+        "rizin_functions": 102,
+        "exact_entry_matches": 95,
+        "range_overlaps": 0
+      }
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "sample_profile_instructions_checked": 25,
+      "full_profile": {
+        "status": "CROSS_VALIDATED",
+        "engines": [
+          "capstone",
+          "rizin",
+          "llvm-objdump"
+        ],
+        "total_executable_bytes": 613888,
+        "scanned_executable_bytes": 512000,
+        "byte_coverage_ratio": 0.834,
+        "total_discovered_instructions": 231004,
+        "total_comparable_instructions": 230802,
+        "total_compared_instructions": 230802,
+        "matched_instructions": 230802,
+        "confirmed_mismatches_count": 0,
+        "representation_differences_count": 200,
+        "ambiguous_results_count": 202,
+        "unresolved_results_count": 0
+      },
+      "cfg_validation": {
+        "status": "SINGLE_ENGINE_EVIDENCE",
+        "capstone_functions_analyzed": 1000,
+        "edge_counts": {
+          "DIRECT_BRANCH": 1672,
+          "CONDITIONAL_BRANCH": 4032,
+          "FALLTHROUGH": 6774,
+          "DIRECT_CALL": 2685,
+          "INDIRECT_CALL": 91,
+          "INDIRECT_BRANCH": 31,
+          "RETURN": 1074
+        },
+        "rizin_cfg_sample": {
+          "functions_queried": 0,
+          "basic_blocks": 0,
+          "direct_branch_edges_checked": 0,
+          "matched_with_capstone": 0,
+          "unmatched_edges": []
+        }
+      },
+      "function_crosscheck": {
+        "ghidra_functions": 5948,
+        "rizin_functions": 1002,
+        "exact_entry_matches": 1002,
+        "range_overlaps": 0
+      }
+    }
+  ]
+}

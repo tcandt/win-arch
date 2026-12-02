@@ -1,0 +1,4989 @@
+{
+  "generated_at": "2026-12-02T10:01:38.783771+00:00",
+  "sample_profile": {
+    "native_core_msvc_x86_release": {
+      "profile": "SAMPLE_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "instructions_checked": 64,
+      "byte_verified_count": 64,
+      "independent_crosscheck_available": true,
+      "independent_engines": [
+        "capstone",
+        "rizin"
+      ],
+      "boundary_matches": 40,
+      "length_matches": 40,
+      "mnemonic_exact_matches": 40,
+      "mnemonic_normalized_matches": 40,
+      "branch_targets_checked": 7,
+      "branch_targets_matched": 7,
+      "representation_differences": [],
+      "disagreements": []
+    },
+    "native_core_msvc_x64_release": {
+      "profile": "SAMPLE_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "instructions_checked": 55,
+      "byte_verified_count": 55,
+      "independent_crosscheck_available": true,
+      "independent_engines": [
+        "capstone",
+        "rizin"
+      ],
+      "boundary_matches": 40,
+      "length_matches": 40,
+      "mnemonic_exact_matches": 40,
+      "mnemonic_normalized_matches": 40,
+      "branch_targets_checked": 7,
+      "branch_targets_matched": 7,
+      "representation_differences": [],
+      "disagreements": []
+    },
+    "gui_dialog_msvc_x86_release": {
+      "profile": "SAMPLE_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "instructions_checked": 52,
+      "byte_verified_count": 52,
+      "independent_crosscheck_available": true,
+      "independent_engines": [
+        "capstone",
+        "rizin"
+      ],
+      "boundary_matches": 40,
+      "length_matches": 40,
+      "mnemonic_exact_matches": 39,
+      "mnemonic_normalized_matches": 40,
+      "branch_targets_checked": 4,
+      "branch_targets_matched": 4,
+      "representation_differences": [
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "address": "0x401881",
+          "capstone_mnemonic": "je",
+          "rizin_mnemonic": "jz",
+          "severity": "info"
+        }
+      ],
+      "disagreements": []
+    },
+    "native_core_clang_x64_release": {
+      "profile": "SAMPLE_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "instructions_checked": 28,
+      "byte_verified_count": 28,
+      "independent_crosscheck_available": true,
+      "independent_engines": [
+        "capstone",
+        "rizin"
+      ],
+      "boundary_matches": 28,
+      "length_matches": 28,
+      "mnemonic_exact_matches": 26,
+      "mnemonic_normalized_matches": 28,
+      "branch_targets_checked": 5,
+      "branch_targets_matched": 5,
+      "representation_differences": [
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "address": "0x14000142f",
+          "capstone_mnemonic": "jne",
+          "rizin_mnemonic": "jnz",
+          "severity": "info"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "address": "0x14000143a",
+          "capstone_mnemonic": "je",
+          "rizin_mnemonic": "jz",
+          "severity": "info"
+        }
+      ],
+      "disagreements": []
+    },
+    "gui_arch_msvc_x64_release": {
+      "profile": "SAMPLE_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "instructions_checked": 25,
+      "byte_verified_count": 25,
+      "independent_crosscheck_available": true,
+      "independent_engines": [
+        "capstone",
+        "rizin"
+      ],
+      "boundary_matches": 25,
+      "length_matches": 25,
+      "mnemonic_exact_matches": 25,
+      "mnemonic_normalized_matches": 25,
+      "branch_targets_checked": 25,
+      "branch_targets_matched": 25,
+      "representation_differences": [],
+      "disagreements": []
+    }
+  },
+  "full_profile": {
+    "native_core_msvc_x86_release": {
+      "profile": "FULL_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "independent_engines": [
+        "capstone",
+        "rizin",
+        "llvm-objdump"
+      ],
+      "total_executable_bytes": 81920,
+      "scanned_executable_bytes": 81920,
+      "padding_or_alignment_bytes": 2316,
+      "skipdata_bytes": 0,
+      "total_discovered_instructions": 30612,
+      "total_comparable_instructions": 30612,
+      "total_compared_instructions": 30612,
+      "matched_instructions": 30612,
+      "confirmed_mismatches_count": 0,
+      "representation_differences_count": 200,
+      "ambiguous_results_count": 0,
+      "unresolved_results_count": 0,
+      "confirmed_mismatches": [],
+      "representation_differences": [
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40100e",
+          "capstone_mnemonic": "jge",
+          "other_mnemonic": "jnl"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401015",
+          "capstone_mnemonic": "cmovg",
+          "other_mnemonic": "cmovnle"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401188",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4011ba",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4011d7",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4011ff",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401273",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4012b6",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40137a",
+          "capstone_mnemonic": "cmovne",
+          "other_mnemonic": "cmovnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401400",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40141b",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4014d7",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401598",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401618",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4016a2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4016af",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4016bc",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4016c4",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4016f6",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401710",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40175e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401781",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40178f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4017c2",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4017d5",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40184f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401871",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401879",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401899",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4018f1",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4018fe",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40191c",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401929",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40195d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401965",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4019b2",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4019b8",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401a92",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401aac",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ac8",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401adc",
+          "capstone": "lock cmpxchg dword ptr [esi], ecx",
+          "other": "lock cmpxchg dword [esi], ecx"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x401adc",
+          "capstone": "lock cmpxchg dword ptr [esi], ecx",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ae2",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ae6",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401aec",
+          "capstone": "lock cmpxchg dword ptr [esi], ecx",
+          "other": "lock cmpxchg dword [esi], ecx"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x401aec",
+          "capstone": "lock cmpxchg dword ptr [esi], ecx",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401af2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b07",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b1c",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b25",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b4a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b56",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b5b",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b64",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b68",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b79",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b8a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c36",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c47",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c55",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c6f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c9f",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401cda",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ce0",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401cfa",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d00",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d2f",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d3d",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d5d",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d80",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d87",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ddf",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401dfe",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401e86",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ee8",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401f3a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401f44",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401f51",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401f5c",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401f6b",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401fa0",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401fa6",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401fb0",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401fb7",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401fbe",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401fc5",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40200d",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x402014",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40203d",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x402044",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x402081",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4020e2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4020f1",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4020f8",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4020ff",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x402106",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40210d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x402114",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x402178",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40221e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        }
+      ],
+      "ambiguous_results": [],
+      "unresolved_results": []
+    },
+    "native_core_msvc_x64_release": {
+      "profile": "FULL_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "independent_engines": [
+        "capstone",
+        "rizin",
+        "llvm-objdump"
+      ],
+      "total_executable_bytes": 97792,
+      "scanned_executable_bytes": 97792,
+      "padding_or_alignment_bytes": 3723,
+      "skipdata_bytes": 3,
+      "total_discovered_instructions": 28901,
+      "total_comparable_instructions": 28898,
+      "total_compared_instructions": 28898,
+      "matched_instructions": 28898,
+      "confirmed_mismatches_count": 0,
+      "representation_differences_count": 200,
+      "ambiguous_results_count": 3,
+      "unresolved_results_count": 0,
+      "confirmed_mismatches": [],
+      "representation_differences": [
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001002",
+          "capstone_mnemonic": "jge",
+          "other_mnemonic": "jnl"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000100a",
+          "capstone_mnemonic": "cmovg",
+          "other_mnemonic": "cmovnle"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400011dc",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001225",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000125f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000128b",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001308",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001357",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400013be",
+          "capstone_mnemonic": "cmovne",
+          "other_mnemonic": "cmovnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000145e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000147c",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400014e6",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001553",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001580",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000163b",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400016c6",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400016cb",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400016d0",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400016d5",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001751",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000175d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000176a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001776",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400017d3",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400017db",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001827",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001832",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001856",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400018a6",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400018c7",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400018d5",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001900",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001913",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000197b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000199a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400019a2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400019c3",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a0a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a16",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a37",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a43",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a78",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a7d",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a9a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001aa1",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b94",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001bd1",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001bd6",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001be9",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c08",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c1d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c32",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c62",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c66",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c8c",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c95",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001d5b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001d6c",
+          "capstone": "lock cmpxchg qword ptr [rip + 0x23e9b], rcx",
+          "other": "lock cmpxchg qword [0x140025c10], rcx"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x140001d6c",
+          "capstone": "lock cmpxchg qword ptr [rip + 0x23e9b], rcx",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001d75",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001d7a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001d7e",
+          "capstone": "lock cmpxchg qword ptr [rip + 0x23e89], rcx",
+          "other": "lock cmpxchg qword [0x140025c10], rcx"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x140001d7e",
+          "capstone": "lock cmpxchg qword ptr [rip + 0x23e89], rcx",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001d87",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001da6",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001dbb",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001dc4",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001def",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001df4",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001dfd",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001e01",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001e11",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001e21",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001e93",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001eac",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001eb7",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001eda",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001eec",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001ef2",
+          "capstone_mnemonic": "jge",
+          "other_mnemonic": "jnl"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001f30",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001f34",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001f60",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001f64",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001f91",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001fad",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001fcd",
+          "capstone_mnemonic": "movabs",
+          "other_mnemonic": "mov"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001fda",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000204a",
+          "capstone_mnemonic": "movabs",
+          "other_mnemonic": "mov"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002057",
+          "capstone_mnemonic": "movabs",
+          "other_mnemonic": "mov"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002064",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002118",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000217f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002189",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002196",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400021a2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400021b6",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400021f6",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400021fc",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002212",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000225b",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        }
+      ],
+      "ambiguous_results": [
+        {
+          "address": "0x1400149e4",
+          "size": 1,
+          "bytes": "c7",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x1400149e8",
+          "size": 1,
+          "bytes": "ce",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x1400149ec",
+          "size": 1,
+          "bytes": "d5",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        }
+      ],
+      "unresolved_results": []
+    },
+    "gui_dialog_msvc_x86_release": {
+      "profile": "FULL_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "independent_engines": [
+        "capstone",
+        "rizin",
+        "llvm-objdump"
+      ],
+      "total_executable_bytes": 54272,
+      "scanned_executable_bytes": 54272,
+      "padding_or_alignment_bytes": 1958,
+      "skipdata_bytes": 1,
+      "total_discovered_instructions": 20223,
+      "total_comparable_instructions": 20222,
+      "total_compared_instructions": 20222,
+      "matched_instructions": 20222,
+      "confirmed_mismatches_count": 0,
+      "representation_differences_count": 200,
+      "ambiguous_results_count": 1,
+      "unresolved_results_count": 0,
+      "confirmed_mismatches": [],
+      "representation_differences": [
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401018",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401058",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40105d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401119",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40111f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401165",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40117b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4011ad",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4011bd",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401252",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40126c",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401288",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40129c",
+          "capstone": "lock cmpxchg dword ptr [esi], ecx",
+          "other": "lock cmpxchg dword [esi], ecx"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x40129c",
+          "capstone": "lock cmpxchg dword ptr [esi], ecx",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4012a2",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4012a6",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4012ac",
+          "capstone": "lock cmpxchg dword ptr [esi], ecx",
+          "other": "lock cmpxchg dword [esi], ecx"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x4012ac",
+          "capstone": "lock cmpxchg dword ptr [esi], ecx",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4012b2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4012c7",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4012dc",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4012e5",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40130a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401316",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40131b",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401324",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401328",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401339",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40134a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4013f6",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401407",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401415",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40142f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40145f",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40149a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4014a0",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4014ba",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4014c0",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4014ef",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4014fd",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40151d",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401536",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401550",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40159e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4015c1",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4015cf",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401602",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401615",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40168f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4016b1",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4016b9",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4016d9",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401731",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40173e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40175c",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401769",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401799",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4017a1",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4017ee",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4017f4",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401881",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4018e2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4018f1",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4018f8",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x4018ff",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401906",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x40190d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401914",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401978",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401a1e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401a51",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401a6e",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401a8e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ac7",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ad9",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b19",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b31",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401b43",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ba8",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401be8",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c2a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c34",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c41",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c4c",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c5b",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c90",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401c96",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ca0",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ca7",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401cae",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401cb5",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d20",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d27",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d7f",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401d9e",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401e06",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401e68",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401e9d",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ea4",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x401ecd",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        }
+      ],
+      "ambiguous_results": [
+        {
+          "address": "0x40e3ff",
+          "size": 1,
+          "bytes": "00",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        }
+      ],
+      "unresolved_results": []
+    },
+    "native_core_clang_x64_release": {
+      "profile": "FULL_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "independent_engines": [
+        "capstone",
+        "rizin",
+        "llvm-objdump"
+      ],
+      "total_executable_bytes": 7680,
+      "scanned_executable_bytes": 7680,
+      "padding_or_alignment_bytes": 1378,
+      "skipdata_bytes": 0,
+      "total_discovered_instructions": 2657,
+      "total_comparable_instructions": 2657,
+      "total_compared_instructions": 2657,
+      "matched_instructions": 2657,
+      "confirmed_mismatches_count": 0,
+      "representation_differences_count": 166,
+      "ambiguous_results_count": 0,
+      "unresolved_results_count": 0,
+      "confirmed_mismatches": [],
+      "representation_differences": [
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001046",
+          "capstone": "lock cmpxchg qword ptr [rbx], rsi",
+          "other": "lock cmpxchg qword [rbx], rsi"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x140001046",
+          "capstone": "lock cmpxchg qword ptr [rbx], rsi",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000104b",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001052",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001058",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001079",
+          "capstone": "lock cmpxchg qword ptr [rbx], rsi",
+          "other": "lock cmpxchg qword [rbx], rsi"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x140001079",
+          "capstone": "lock cmpxchg qword ptr [rbx], rsi",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000107e",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001082",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001087",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001096",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400010a0",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400010b0",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400010c4",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001105",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001112",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001162",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400011b1",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400011be",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400011cd",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400011d9",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400011ec",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001244",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000125c",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000127d",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400012dd",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000131e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001335",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000137a",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001391",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000142f",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000143a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001455",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001514",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001585",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001595",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400015c2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001610",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001627",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400016ac",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001802",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400018b4",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000193b",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001944",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001983",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a10",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a1b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a20",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a33",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a47",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a4f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a83",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001a8b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001ab1",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001adf",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b02",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b1a",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b1e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b42",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b6d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b89",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b9a",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001b9e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001bc2",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001bef",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c0e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c13",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001c3e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001cb0",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001d2c",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001dac",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001db9",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001dca",
+          "capstone_mnemonic": "cmovne",
+          "other_mnemonic": "cmovnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001dd1",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001dd7",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001de4",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001e6d",
+          "capstone_mnemonic": "jge",
+          "other_mnemonic": "jnl"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001e77",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001eb6",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001ec7",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001ee5",
+          "capstone_mnemonic": "movabs",
+          "other_mnemonic": "mov"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001f22",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001f47",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001fa0",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001fb8",
+          "capstone_mnemonic": "jg",
+          "other_mnemonic": "jnle"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140001fcb",
+          "capstone_mnemonic": "jge",
+          "other_mnemonic": "jnl"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002067",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002071",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002082",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002097",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400020ec",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002108",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000211d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002150",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002360",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002379",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400023cc",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400023e7",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x1400023ed",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140002407",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        }
+      ],
+      "ambiguous_results": [],
+      "unresolved_results": []
+    },
+    "gui_arch_msvc_x64_release": {
+      "profile": "FULL_CROSS_VALIDATION",
+      "status": "CROSS_VALIDATED",
+      "independent_engines": [
+        "capstone",
+        "rizin",
+        "llvm-objdump"
+      ],
+      "total_executable_bytes": 613888,
+      "scanned_executable_bytes": 512000,
+      "padding_or_alignment_bytes": 125644,
+      "skipdata_bytes": 202,
+      "total_discovered_instructions": 231004,
+      "total_comparable_instructions": 230802,
+      "total_compared_instructions": 230802,
+      "matched_instructions": 230802,
+      "confirmed_mismatches_count": 0,
+      "representation_differences_count": 200,
+      "ambiguous_results_count": 202,
+      "unresolved_results_count": 0,
+      "confirmed_mismatches": [],
+      "representation_differences": [
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009dbc",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009dec",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009e1c",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009e4c",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009e7f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009e84",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009e89",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009f11",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x140009f83",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a10d",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a10f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a115",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a11b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a124",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a152",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a158",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a15e",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a1ac",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a23d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a353",
+          "capstone_mnemonic": "setne",
+          "other_mnemonic": "setnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a432",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a44a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a4e8",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a51b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a523",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a529",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a686",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a6a1",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a6d3",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a6dd",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a6ea",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a6f6",
+          "capstone_mnemonic": "sete",
+          "other_mnemonic": "setz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a72b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a73c",
+          "capstone": "lock cmpxchg qword ptr [rip + 0xa5e5b], rcx",
+          "other": "lock cmpxchg qword [0x1400b05a0], rcx"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x14000a73c",
+          "capstone": "lock cmpxchg qword ptr [rip + 0xa5e5b], rcx",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a745",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a74a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_prefix_syntax",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a74e",
+          "capstone": "lock cmpxchg qword ptr [rip + 0xa5e49], rcx",
+          "other": "lock cmpxchg qword [0x1400b05a0], rcx"
+        },
+        {
+          "category": "standalone_prefix_split",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "llvm-objdump",
+          "address": "0x14000a74e",
+          "capstone": "lock cmpxchg qword ptr [rip + 0xa5e49], rcx",
+          "other_prefix": "lock"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a757",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a78b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a7a7",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a7db",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a7e4",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a7f4",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a804",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a87b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a884",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a8eb",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a8f0",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a93b",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a954",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a9a6",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a9bb",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a9c4",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000a9ff",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aa04",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aa0d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aa11",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aa21",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aa31",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aac3",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aadc",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aae7",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ab0a",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ab1c",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ab22",
+          "capstone_mnemonic": "jge",
+          "other_mnemonic": "jnl"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ab80",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ab84",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000abb0",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000abb4",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000abf1",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000abfc",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ac1c",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ac48",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ac81",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ac9d",
+          "capstone_mnemonic": "cmove",
+          "other_mnemonic": "cmovz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000acc7",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000acf1",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ad27",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ae09",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ae46",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ae6f",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ae86",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000ae9d",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aeb2",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aee2",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000aee6",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000af0c",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000af15",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b029",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b124",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b161",
+          "capstone_mnemonic": "jae",
+          "other_mnemonic": "jnb"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b166",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b179",
+          "capstone_mnemonic": "jne",
+          "other_mnemonic": "jnz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b198",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b1ad",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b1c2",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b1f2",
+          "capstone_mnemonic": "ja",
+          "other_mnemonic": "jnbe"
+        },
+        {
+          "category": "instruction_mnemonic_alias",
+          "classification": "REPRESENTATION_DIFFERENCE",
+          "engine": "rizin",
+          "address": "0x14000b1f6",
+          "capstone_mnemonic": "je",
+          "other_mnemonic": "jz"
+        }
+      ],
+      "ambiguous_results": [
+        {
+          "address": "0x14000af74",
+          "size": 1,
+          "bytes": "37",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x140017518",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x140017519",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001751a",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001751b",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001751c",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x140017584",
+          "size": 1,
+          "bytes": "d6",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x140017598",
+          "size": 1,
+          "bytes": "62",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x1400175fd",
+          "size": 1,
+          "bytes": "0e",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x1400181a4",
+          "size": 1,
+          "bytes": "1f",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab26",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab27",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab28",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab29",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab2a",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab2b",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab2c",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab2d",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab2e",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab2f",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab30",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab31",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab32",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab33",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab34",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab35",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab36",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab37",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab38",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab39",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab3a",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab3b",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab3c",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab3d",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab3e",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab3f",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab40",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab41",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab42",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab43",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab44",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab45",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab46",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab47",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab48",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab49",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab4a",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab4b",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab4c",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab4d",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab4e",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab4f",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab50",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab51",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab52",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab53",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab54",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab55",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab56",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab57",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab58",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab59",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab5a",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab5b",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab5c",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab5d",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab5e",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab5f",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab60",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab61",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab62",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab63",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab64",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab65",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab66",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab67",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab68",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab69",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab6a",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab6b",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab6c",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab6d",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab6e",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab6f",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab70",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab71",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab72",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab73",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab74",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab75",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab76",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001ab77",
+          "size": 1,
+          "bytes": "07",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001f0ee",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001f0ef",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001f0f0",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001f0f1",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001f0f2",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001f0f3",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001f0f4",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        },
+        {
+          "address": "0x14001f0f5",
+          "size": 1,
+          "bytes": "06",
+          "classification": "CODE_DATA_AMBIGUITY",
+          "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+        }
+      ],
+      "unresolved_results": []
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-02T09:20:55.262959+00:00",
+  "large_binary_1024_inventory_saved": true,
+  "fixtures": [
+    {
+      "fixture": "many_functions_1024_msvc_x64",
+      "ground_truth_map_user_unique_rvas": 1027,
+      "ground_truth_map_all_unique_rvas": 1556,
+      "rizin_discovered": 1431,
+      "ghidra_coverage": {
+        "mode": "full",
+        "total_discovered": 1533,
+        "external_functions": 0,
+        "thunk_functions": 19,
+        "total_eligible": 1533,
+        "total_attempted": 1533,
+        "total_decompiled": 1533,
+        "total_resumed_from_checkpoint": 0,
+        "total_failed": 0,
+        "total_timeout": 0,
+        "total_skipped_by_policy": 0,
+        "total_not_attempted": 0,
+        "inventory_coverage": 1.0,
+        "decompilation_coverage_of_eligible": 1.0,
+        "decompilation_coverage_of_attempted": 1.0,
+        "stop_reason": "inventory_exhausted"
+      },
+      "ghidra_user_map_matched": 1027,
+      "ghidra_user_map_recall": 1.0,
+      "ghidra_all_map_matched": 1533,
+      "independent_disk_verification": {
+        "inventory_total_discovered": 1533,
+        "inventory_rows": 1533,
+        "status_matrix_rows": 1533,
+        "truncated": false,
+        "status_counts": {
+          "DECOMPILED": 1514,
+          "THUNK": 19
+        },
+        "verified_nonempty_c_files_on_disk": 1533,
+        "missing_c_files": 0,
+        "empty_c_files": 0,
+        "total_pseudocode_bytes": 1029027,
+        "functions_with_address_provenance": 1533,
+        "failed_records": [],
+        "timeout_records": [],
+        "external_count": 0,
+        "external_sample": [],
+        "skipped_records": [],
+        "not_attempted_count": 0
+      }
+    },
+    {
+      "fixture": "many_functions_5000_msvc_x64",
+      "ground_truth_map_user_unique_rvas": 5054,
+      "ground_truth_map_all_unique_rvas": 8402,
+      "rizin_discovered": 1049,
+      "ghidra_coverage": {
+        "mode": "full",
+        "total_discovered": 15960,
+        "external_functions": 0,
+        "thunk_functions": 7655,
+        "total_eligible": 15960,
+        "total_attempted": 15960,
+        "total_decompiled": 15960,
+        "total_resumed_from_checkpoint": 0,
+        "total_failed": 0,
+        "total_timeout": 0,
+        "total_skipped_by_policy": 0,
+        "total_not_attempted": 0,
+        "inventory_coverage": 1.0,
+        "decompilation_coverage_of_eligible": 1.0,
+        "decompilation_coverage_of_attempted": 1.0,
+        "stop_reason": "inventory_exhausted"
+      },
+      "ghidra_user_map_matched": 5054,
+      "ghidra_user_map_recall": 1.0,
+      "ghidra_all_map_matched": 8402,
+      "independent_disk_verification": {
+        "inventory_total_discovered": 15960,
+        "inventory_rows": 15960,
+        "status_matrix_rows": 15960,
+        "truncated": false,
+        "status_counts": {
+          "DECOMPILED": 8305,
+          "THUNK": 7655
+        },
+        "verified_nonempty_c_files_on_disk": 15960,
+        "missing_c_files": 0,
+        "empty_c_files": 0,
+        "total_pseudocode_bytes": 14491532,
+        "functions_with_address_provenance": 15960,
+        "failed_records": [],
+        "timeout_records": [],
+        "external_count": 0,
+        "external_sample": [],
+        "skipped_records": [],
+        "not_attempted_count": 0
+      }
+    },
+    {
+      "fixture": "many_functions_10000_msvc_x64",
+      "ground_truth_map_user_unique_rvas": 10104,
+      "ground_truth_map_all_unique_rvas": 13452,
+      "rizin_discovered": 1099,
+      "ghidra_coverage": {
+        "mode": "full",
+        "total_discovered": 26060,
+        "external_functions": 0,
+        "thunk_functions": 12705,
+        "total_eligible": 26060,
+        "total_attempted": 26060,
+        "total_decompiled": 26060,
+        "total_resumed_from_checkpoint": 0,
+        "total_failed": 0,
+        "total_timeout": 0,
+        "total_skipped_by_policy": 0,
+        "total_not_attempted": 0,
+        "inventory_coverage": 1.0,
+        "decompilation_coverage_of_eligible": 1.0,
+        "decompilation_coverage_of_attempted": 1.0,
+        "stop_reason": "inventory_exhausted"
+      },
+      "ghidra_user_map_matched": 10104,
+      "ghidra_user_map_recall": 1.0,
+      "ghidra_all_map_matched": 13452,
+      "independent_disk_verification": {
+        "inventory_total_discovered": 26060,
+        "inventory_rows": 26060,
+        "status_matrix_rows": 26060,
+        "truncated": false,
+        "status_counts": {
+          "DECOMPILED": 13355,
+          "THUNK": 12705
+        },
+        "verified_nonempty_c_files_on_disk": 26060,
+        "missing_c_files": 0,
+        "empty_c_files": 0,
+        "total_pseudocode_bytes": 21209409,
+        "functions_with_address_provenance": 26060,
+        "failed_records": [],
+        "timeout_records": [],
+        "external_count": 0,
+        "external_sample": [],
+        "skipped_records": [],
+        "not_attempted_count": 0
+      }
+    }
+  ]
+}

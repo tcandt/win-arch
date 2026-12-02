@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-02T09:25:38.611779+00:00",
+  "rc_closure_discrepancy": {
+    "rc_closure_json_value": 6,
+    "rc_closure_md_value": 8,
+    "root_cause": "RC_CLOSURE_REPORT.json reported pe64_class_hierarchy_rtti_on.hierarchy_edge_count (=6), whereas RC_CLOSURE_REPORT.md hardcoded '8 edges, 8 VTables' copied from native_core_msvc_x64_release. Furthermore, v1 flattened BaseClassArray transitive entries without separating DIRECT vs TRANSITIVE edges."
+  },
+  "canonical_v2_reconciliation": {
+    "pe64_class_hierarchy_rtti_on": {
+      "direct_edges": 5,
+      "transitive_edges": 2,
+      "total_edges": 7,
+      "duplicates_deduplicated": 12,
+      "vftables": 8
+    },
+    "native_core_msvc_x64_release": {
+      "direct_edges": 7,
+      "transitive_edges": 2,
+      "total_edges": 9,
+      "duplicates_deduplicated": 5,
+      "vftables": 8
+    },
+    "pe32_vs_pe64_parity_on_native_core": true
+  }
+}

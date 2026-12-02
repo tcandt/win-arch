@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-02T09:20:55.263854+00:00",
+  "measurement_method": "psutil recursive child process-tree RSS / PrivateBytes / wall-clock / disk pseudocode size",
+  "records": [
+    {
+      "fixture": "many_functions_1024_msvc_x64",
+      "size_bytes": 183296,
+      "mode": "full_uncapped_decompile",
+      "wall_clock_seconds": 41.001,
+      "python_self_cpu_seconds": 2.344,
+      "peak_python_rss_mb": 77.05,
+      "peak_children_rss_mb": 1036.25,
+      "peak_process_tree_rss_mb": 1113.27,
+      "peak_process_tree_private_mb": 1220.94,
+      "observed_child_processes": [
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "java.exe"
+      ],
+      "total_pseudocode_bytes": 1029027,
+      "failure_rate": 0.0
+    },
+    {
+      "fixture": "many_functions_5000_msvc_x64",
+      "size_bytes": 1541120,
+      "mode": "full_uncapped_decompile",
+      "wall_clock_seconds": 204.581,
+      "python_self_cpu_seconds": 12.125,
+      "peak_python_rss_mb": 156.75,
+      "peak_children_rss_mb": 1296.93,
+      "peak_process_tree_rss_mb": 1388.91,
+      "peak_process_tree_private_mb": 1299.1,
+      "observed_child_processes": [
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "java.exe"
+      ],
+      "total_pseudocode_bytes": 14491532,
+      "failure_rate": 0.0
+    },
+    {
+      "fixture": "many_functions_10000_msvc_x64",
+      "size_bytes": 2345984,
+      "mode": "full_uncapped_decompile",
+      "wall_clock_seconds": 282.679,
+      "python_self_cpu_seconds": 17.094,
+      "peak_python_rss_mb": 315.82,
+      "peak_children_rss_mb": 1333.3,
+      "peak_process_tree_rss_mb": 1481.52,
+      "peak_process_tree_private_mb": 1386.0,
+      "observed_child_processes": [
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "java.exe"
+      ],
+      "total_pseudocode_bytes": 21209409,
+      "failure_rate": 0.0
+    }
+  ]
+}

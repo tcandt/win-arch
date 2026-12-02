@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-02T10:16:08.619353+00:00",
+  "checks": {
+    "mcp_initialize_ok": true,
+    "mcp_tools_listed": 30,
+    "wa_decompile_apk_validation": {
+      "files_count": 9,
+      "has_manifest": true,
+      "has_token_checker": true,
+      "has_main_activity": true
+    },
+    "wa_unpack_apk_resources_validation": {
+      "files_count": 10,
+      "has_manifest": true,
+      "has_token_checker": true,
+      "has_main_activity": true
+    },
+    "structured_error_ok": true,
+    "cli_version_ok": true,
+    "cli_check_ok": true,
+    "unicode_temp_dir_verified": true,
+    "venv_removed_from_path": true,
+    "windows_sandbox_available_on_host": true,
+    "clean_vm_status": "AVAILABLE_NOT_LAUNCHED",
+    "android_apk_built_and_verified": true
+  },
+  "retdec_decision": "KEEP_RETDEC_AS_OPTIONAL_UNAVAILABLE_PROVIDER"
+}

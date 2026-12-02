@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-12-02T10:16:08.618101+00:00",
+  "current_provider": "Avast RetDec v5.0 (tools/retdec/bin/retdec-decompiler.exe)",
+  "observed_runtime_blocker": "Imports libcrypto-1_1-x64.dll (OpenSSL 1.1 EOL), absent on modern Windows; exits 0xC0000135.",
+  "retdec_pe_imports": [
+    "libcrypto-1_1-x64.dll",
+    "KERNEL32.dll",
+    "SHELL32.dll",
+    "ole32.dll",
+    "ADVAPI32.dll",
+    "MSVCP140.dll",
+    "VCRUNTIME140.dll",
+    "VCRUNTIME140_1.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll"
+  ],
+  "options_evaluated": [
+    {
+      "option": "1_retdec_with_isolated_provenance_runtime",
+      "pe32": true,
+      "pe64": true,
+      "c_pseudocode": true,
+      "cli_automation": true,
+      "windows_portability": "BLOCKED_NO_OFFICIAL_WIN_OPENSSL11_RUNTIME",
+      "license": "MIT (RetDec) + OpenSSL 1.1 (EOL, Apache/OpenSSL dual)",
+      "maintenance_status": "Archived/low-activity upstream (last official release v5.0)",
+      "output_validation": "Strict C-content check implemented in retdec.py",
+      "independence_from_ghidra": true,
+      "integration_complexity": "Low if verified OpenSSL 1.1 build were provided; rejected sourcing unverified third-party DLLs.",
+      "verdict": "REJECTED_ON_HOST (no verified/trusted OpenSSL 1.1 runtime without downloading untrusted DLLs)"
+    },
+    {
+      "option": "2_retdec_rebuild_from_source_openssl3",
+      "pe32": true,
+      "pe64": true,
+      "c_pseudocode": true,
+      "cli_automation": true,
+      "windows_portability": "High if rebuilt with OpenSSL 3.x",
+      "license": "MIT",
+      "maintenance_status": "Requires patching upstream LLVM/capstone/openssl build scripts",
+      "output_validation": "Already integrated",
+      "independence_from_ghidra": true,
+      "integration_complexity": "Very High (multi-hour CMake + LLVM + Capstone + OpenSSL3 native Windows build)",
+      "verdict": "DEFERRED (high build cost without clear ROI over Ghidra 12.2 + Capstone/Rizin/LLVM cross-checks)"
+    },
+    {
+      "option": "3_alternative_secondary_decompiler",
+      "candidates_assessed": [
+        {
+          "name": "r2ghidra / rz-ghidra",
+          "independent_from_ghidra": false,
+          "reason": "Uses Ghidra decompiler C++ backend; fails independence rule."
+        },
+        {
+          "name": "Snowman",
+          "independent_from_ghidra": true,
+          "maintenance_status": "Unmaintained since 2018; poor PE64/C++ recovery."
+        },
+        {
+          "name": "angr (Python)",
+          "independent_from_ghidra": true,
+          "pe32": true,
+          "pe64": true,
+          "c_pseudocode": "Partial/experimental",
+          "windows_portability": "Source-mode only (.venv); unstable inside PyInstaller onefile."
+        }
+      ],
+      "verdict": "NONE_PROMOTED_TO_CORE"
+    }
+  ],
+  "final_decision": "KEEP_RETDEC_AS_OPTIONAL_UNAVAILABLE_PROVIDER",
+  "rationale": "RetDec remains cleanly integrated as an optional secondary provider and honestly reports UNAVAILABLE (missing_runtime_dll) without downloading untrusted DLLs or altering Windows system DLLs. Ghidra 12.2 Headless serves as Primary Decompiler, cross-validated independently by Capstone, Rizin, LLVM objdump, and Unicorn emulation."
+}

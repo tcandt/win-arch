@@ -1,0 +1,348 @@
+{
+  "gui_arch_msvc_x86_release": {
+    "type_counts": {
+      "RT_ICON": 1,
+      "RT_MENU": 1,
+      "RT_DIALOG": 1,
+      "RT_STRING": 1,
+      "RT_GROUP_ICON": 1,
+      "RT_VERSION": 1
+    },
+    "version_info": {
+      "file_version": "3.1.0.1",
+      "product_version": "3.1.0.1",
+      "strings": {
+        "CompanyName": "Win-Arch Benchmark Suite",
+        "FileDescription": "Owned Win32 C++ GUI Architecture Benchmark",
+        "FileVersion": "3.1.0.1",
+        "ProductName": "Win-Arch 3.1",
+        "ProductVersion": "3.1.0.1"
+      }
+    },
+    "parsed_strings": [
+      {
+        "string_id": 201,
+        "text": "Win-Arch FQ05 GUI Architecture"
+      },
+      {
+        "string_id": 202,
+        "text": "Worker Ready"
+      },
+      {
+        "string_id": 203,
+        "text": "WinArchGui"
+      }
+    ],
+    "parsed_menus": [
+      {
+        "id": "102",
+        "version": 0,
+        "items": [
+          {
+            "id": null,
+            "text": "&Task",
+            "is_popup": true,
+            "flags": "0x90"
+          },
+          {
+            "id": 40001,
+            "text": "&Run Worker",
+            "is_popup": false,
+            "flags": "0x0"
+          },
+          {
+            "id": 40002,
+            "text": "&Save Config",
+            "is_popup": false,
+            "flags": "0x0"
+          },
+          {
+            "id": 0,
+            "text": "",
+            "is_popup": false,
+            "flags": "0x0"
+          },
+          {
+            "id": 40003,
+            "text": "E&xit",
+            "is_popup": false,
+            "flags": "0x80"
+          }
+        ]
+      }
+    ],
+    "parsed_dialogs": [
+      {
+        "id": "103",
+        "extended": true,
+        "caption": "Win-Arch FQ05 GUI Architecture Fixture",
+        "style": "0x80c800c0",
+        "rect": [
+          0,
+          0,
+          260,
+          140
+        ],
+        "controls": [
+          {
+            "id": 1006,
+            "class": "Static",
+            "title": "Status: Ready",
+            "style": "0x50020000",
+            "rect": [
+              10,
+              10,
+              240,
+              12
+            ]
+          },
+          {
+            "id": 1001,
+            "class": "Edit",
+            "title": "",
+            "style": "0x50810080",
+            "rect": [
+              10,
+              28,
+              160,
+              14
+            ]
+          },
+          {
+            "id": 1002,
+            "class": "Button",
+            "title": "Enable Background Worker",
+            "style": "0x50010003",
+            "rect": [
+              10,
+              48,
+              140,
+              12
+            ]
+          },
+          {
+            "id": 1003,
+            "class": "ListBox",
+            "title": "",
+            "style": "0x50a00101",
+            "rect": [
+              10,
+              66,
+              240,
+              42
+            ]
+          },
+          {
+            "id": 1004,
+            "class": "Button",
+            "title": "Run Task",
+            "style": "0x50010000",
+            "rect": [
+              10,
+              114,
+              60,
+              16
+            ]
+          },
+          {
+            "id": 1005,
+            "class": "Button",
+            "title": "Save Config",
+            "style": "0x50010000",
+            "rect": [
+              78,
+              114,
+              64,
+              16
+            ]
+          },
+          {
+            "id": 1,
+            "class": "Button",
+            "title": "Close",
+            "style": "0x50010001",
+            "rect": [
+              190,
+              114,
+              60,
+              16
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "gui_arch_msvc_x64_release": {
+    "type_counts": {
+      "RT_ICON": 1,
+      "RT_MENU": 1,
+      "RT_DIALOG": 1,
+      "RT_STRING": 1,
+      "RT_GROUP_ICON": 1,
+      "RT_VERSION": 1
+    },
+    "version_info": {
+      "file_version": "3.1.0.1",
+      "product_version": "3.1.0.1",
+      "strings": {
+        "CompanyName": "Win-Arch Benchmark Suite",
+        "FileDescription": "Owned Win32 C++ GUI Architecture Benchmark",
+        "FileVersion": "3.1.0.1",
+        "ProductName": "Win-Arch 3.1",
+        "ProductVersion": "3.1.0.1"
+      }
+    },
+    "parsed_strings": [
+      {
+        "string_id": 201,
+        "text": "Win-Arch FQ05 GUI Architecture"
+      },
+      {
+        "string_id": 202,
+        "text": "Worker Ready"
+      },
+      {
+        "string_id": 203,
+        "text": "WinArchGui"
+      }
+    ],
+    "parsed_menus": [
+      {
+        "id": "102",
+        "version": 0,
+        "items": [
+          {
+            "id": null,
+            "text": "&Task",
+            "is_popup": true,
+            "flags": "0x90"
+          },
+          {
+            "id": 40001,
+            "text": "&Run Worker",
+            "is_popup": false,
+            "flags": "0x0"
+          },
+          {
+            "id": 40002,
+            "text": "&Save Config",
+            "is_popup": false,
+            "flags": "0x0"
+          },
+          {
+            "id": 0,
+            "text": "",
+            "is_popup": false,
+            "flags": "0x0"
+          },
+          {
+            "id": 40003,
+            "text": "E&xit",
+            "is_popup": false,
+            "flags": "0x80"
+          }
+        ]
+      }
+    ],
+    "parsed_dialogs": [
+      {
+        "id": "103",
+        "extended": true,
+        "caption": "Win-Arch FQ05 GUI Architecture Fixture",
+        "style": "0x80c800c0",
+        "rect": [
+          0,
+          0,
+          260,
+          140
+        ],
+        "controls": [
+          {
+            "id": 1006,
+            "class": "Static",
+            "title": "Status: Ready",
+            "style": "0x50020000",
+            "rect": [
+              10,
+              10,
+              240,
+              12
+            ]
+          },
+          {
+            "id": 1001,
+            "class": "Edit",
+            "title": "",
+            "style": "0x50810080",
+            "rect": [
+              10,
+              28,
+              160,
+              14
+            ]
+          },
+          {
+            "id": 1002,
+            "class": "Button",
+            "title": "Enable Background Worker",
+            "style": "0x50010003",
+            "rect": [
+              10,
+              48,
+              140,
+              12
+            ]
+          },
+          {
+            "id": 1003,
+            "class": "ListBox",
+            "title": "",
+            "style": "0x50a00101",
+            "rect": [
+              10,
+              66,
+              240,
+              42
+            ]
+          },
+          {
+            "id": 1004,
+            "class": "Button",
+            "title": "Run Task",
+            "style": "0x50010000",
+            "rect": [
+              10,
+              114,
+              60,
+              16
+            ]
+          },
+          {
+            "id": 1005,
+            "class": "Button",
+            "title": "Save Config",
+            "style": "0x50010000",
+            "rect": [
+              78,
+              114,
+              64,
+              16
+            ]
+          },
+          {
+            "id": 1,
+            "class": "Button",
+            "title": "Close",
+            "style": "0x50010001",
+            "rect": [
+              190,
+              114,
+              60,
+              16
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

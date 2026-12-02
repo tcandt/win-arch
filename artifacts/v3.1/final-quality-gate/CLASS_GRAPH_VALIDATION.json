@@ -1,0 +1,2352 @@
+{
+  "generated_at": "2026-12-02T09:25:37.878430+00:00",
+  "schema_version": "2.0",
+  "fixtures": {
+    "pe64_class_hierarchy_rtti_on": {
+      "bitness": 64,
+      "rtti_expected": true,
+      "expected_user_classes": [
+        "AbstractWorker",
+        "ICoreNode",
+        "ISerializable",
+        "NetworkWorker",
+        "StorageWorker"
+      ],
+      "matched_user_classes": [
+        "AbstractWorker",
+        "ICoreNode",
+        "ISerializable",
+        "NetworkWorker",
+        "StorageWorker"
+      ],
+      "false_positive_user_classes": [],
+      "type_descriptor_count": 8,
+      "concrete_class_count": 5,
+      "base_only_class_count": 3,
+      "direct_edge_count": 5,
+      "transitive_edge_count": 2,
+      "hierarchy_edge_count": 7,
+      "duplicate_relationships_deduplicated": 12,
+      "vftable_count": 8,
+      "class_graph": {
+        "schema_version": "2.0",
+        "nodes": [
+          {
+            "name": "AbstractWorker",
+            "raw_name": ".?AVAbstractWorker@@",
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21b38",
+            "type_descriptor_va": "0x140021b38",
+            "vftable_count": 0,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "BCD:0x14001e850"
+            ]
+          },
+          {
+            "name": "ICoreNode",
+            "raw_name": ".?AVICoreNode@@",
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": true,
+            "type_descriptor_rva": "0x21af0",
+            "type_descriptor_va": "0x140021af0",
+            "vftable_count": 0,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "BCD:0x14001e878"
+            ]
+          },
+          {
+            "name": "ISerializable",
+            "raw_name": ".?AVISerializable@@",
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21b10",
+            "type_descriptor_va": "0x140021b10",
+            "vftable_count": 0,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "BCD:0x14001e930"
+            ]
+          },
+          {
+            "name": "NetworkWorker",
+            "raw_name": ".?AVNetworkWorker@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": true,
+            "virtual_inheritance": true,
+            "type_descriptor_rva": "0x21b60",
+            "type_descriptor_va": "0x140021b60",
+            "vftable_count": 3,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x14001e8a0",
+              "BCD:0x14001e908",
+              "COL:0x14001e958",
+              "COL:0x14001e980"
+            ]
+          },
+          {
+            "name": "StorageWorker",
+            "raw_name": ".?AVStorageWorker@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21b88",
+            "type_descriptor_va": "0x140021b88",
+            "vftable_count": 2,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x14001e9a8",
+              "BCD:0x14001ea08",
+              "COL:0x14001ea30"
+            ]
+          },
+          {
+            "name": "std::bad_exception",
+            "raw_name": ".?AVbad_exception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21aa0",
+            "type_descriptor_va": "0x140021aa0",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x14001eb48",
+              "BCD:0x14001eba0"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "raw_name": ".?AVexception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21ac8",
+            "type_descriptor_va": "0x140021ac8",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x14001ead0",
+              "BCD:0x14001eb20"
+            ]
+          },
+          {
+            "name": "type_info",
+            "raw_name": ".?AVtype_info@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21bb0",
+            "type_descriptor_va": "0x140021bb0",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x14001ea58",
+              "BCD:0x14001eaa8"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "AbstractWorker",
+            "base": "ICoreNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": true,
+            "inheritance_style": "virtual",
+            "mdisp": 0,
+            "pdisp": 8,
+            "vdisp": 4,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1e878",
+            "evidence_chd_rva": "0x1e8c8"
+          },
+          {
+            "derived": "NetworkWorker",
+            "base": "AbstractWorker",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1e850",
+            "evidence_chd_rva": "0x1e8c8"
+          },
+          {
+            "derived": "NetworkWorker",
+            "base": "ISerializable",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 24,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1e930",
+            "evidence_chd_rva": "0x1e8c8"
+          },
+          {
+            "derived": "NetworkWorker",
+            "base": "ICoreNode",
+            "edge_kind": "TRANSITIVE",
+            "is_direct": false,
+            "is_virtual_base": true,
+            "inheritance_style": "virtual",
+            "mdisp": 0,
+            "pdisp": 8,
+            "vdisp": 4,
+            "via_intermediate": "AbstractWorker",
+            "evidence_bcd_rva": "0x1e878",
+            "evidence_chd_rva": "0x1e8c8"
+          },
+          {
+            "derived": "StorageWorker",
+            "base": "AbstractWorker",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1e850",
+            "evidence_chd_rva": "0x1e9d0"
+          },
+          {
+            "derived": "StorageWorker",
+            "base": "ICoreNode",
+            "edge_kind": "TRANSITIVE",
+            "is_direct": false,
+            "is_virtual_base": true,
+            "inheritance_style": "virtual",
+            "mdisp": 0,
+            "pdisp": 8,
+            "vdisp": 4,
+            "via_intermediate": "AbstractWorker",
+            "evidence_bcd_rva": "0x1e878",
+            "evidence_chd_rva": "0x1e9d0"
+          },
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1eb20",
+            "evidence_chd_rva": "0x1eb70"
+          }
+        ]
+      }
+    },
+    "pe64_class_hierarchy_rtti_off": {
+      "bitness": 64,
+      "rtti_expected": false,
+      "expected_user_classes": [
+        "AbstractWorker",
+        "ICoreNode",
+        "ISerializable",
+        "NetworkWorker",
+        "StorageWorker"
+      ],
+      "matched_user_classes": [],
+      "false_positive_user_classes": [],
+      "type_descriptor_count": 3,
+      "concrete_class_count": 3,
+      "base_only_class_count": 0,
+      "direct_edge_count": 1,
+      "transitive_edge_count": 0,
+      "hierarchy_edge_count": 1,
+      "duplicate_relationships_deduplicated": 0,
+      "vftable_count": 3,
+      "class_graph": {
+        "schema_version": "2.0",
+        "nodes": [
+          {
+            "name": "std::bad_exception",
+            "raw_name": ".?AVbad_exception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21aa0",
+            "type_descriptor_va": "0x140021aa0",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x14001e7f8",
+              "BCD:0x14001e850"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "raw_name": ".?AVexception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21ac8",
+            "type_descriptor_va": "0x140021ac8",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x14001e780",
+              "BCD:0x14001e7d0"
+            ]
+          },
+          {
+            "name": "type_info",
+            "raw_name": ".?AVtype_info@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x21af0",
+            "type_descriptor_va": "0x140021af0",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x14001e878",
+              "BCD:0x14001e8c8"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1e7d0",
+            "evidence_chd_rva": "0x1e820"
+          }
+        ]
+      }
+    },
+    "native_core_msvc_x64_release": {
+      "bitness": 64,
+      "rtti_expected": true,
+      "expected_user_classes": [
+        "IProcessor",
+        "IAuditable",
+        "BaseEngine",
+        "CryptoEngine"
+      ],
+      "matched_user_classes": [
+        "IProcessor",
+        "IAuditable",
+        "BaseEngine",
+        "CryptoEngine"
+      ],
+      "false_positive_user_classes": [],
+      "type_descriptor_count": 10,
+      "concrete_class_count": 7,
+      "base_only_class_count": 3,
+      "direct_edge_count": 7,
+      "transitive_edge_count": 2,
+      "hierarchy_edge_count": 9,
+      "duplicate_relationships_deduplicated": 5,
+      "vftable_count": 8,
+      "class_graph": {
+        "schema_version": "2.0",
+        "nodes": [
+          {
+            "name": "BaseEngine",
+            "raw_name": ".?AVBaseEngine@@",
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25b90",
+            "type_descriptor_va": "0x140025b90",
+            "vftable_count": 0,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "BCD:0x140021bd0"
+            ]
+          },
+          {
+            "name": "CryptoEngine",
+            "raw_name": ".?AVCryptoEngine@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": true,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25bb8",
+            "type_descriptor_va": "0x140025bb8",
+            "vftable_count": 2,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x140021bf8",
+              "BCD:0x140021c60",
+              "COL:0x140021cb0"
+            ]
+          },
+          {
+            "name": "IAuditable",
+            "raw_name": ".?AVIAuditable@@",
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25b68",
+            "type_descriptor_va": "0x140025b68",
+            "vftable_count": 0,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "BCD:0x140021c88"
+            ]
+          },
+          {
+            "name": "IProcessor",
+            "raw_name": ".?AVIProcessor@@",
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25b40",
+            "type_descriptor_va": "0x140025b40",
+            "vftable_count": 0,
+            "classification": "business_candidate",
+            "recovery_sources": [
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "BCD:0x140021b28"
+            ]
+          },
+          {
+            "name": "std::bad_alloc",
+            "raw_name": ".?AVbad_alloc@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25ac8",
+            "type_descriptor_va": "0x140025ac8",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "base_class_descriptor",
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "BCD:0x140021a00",
+              "COL:0x140021a58"
+            ]
+          },
+          {
+            "name": "std::bad_array_new_length",
+            "raw_name": ".?AVbad_array_new_length@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25a98",
+            "type_descriptor_va": "0x140025a98",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x140021978",
+              "BCD:0x1400219d8"
+            ]
+          },
+          {
+            "name": "std::bad_exception",
+            "raw_name": ".?AVbad_exception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25b18",
+            "type_descriptor_va": "0x140025b18",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x140021d50",
+              "BCD:0x140021da8"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "raw_name": ".?AVexception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25a70",
+            "type_descriptor_va": "0x140025a70",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x140021900",
+              "BCD:0x140021950"
+            ]
+          },
+          {
+            "name": "std::runtime_error",
+            "raw_name": ".?AVruntime_error@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25af0",
+            "type_descriptor_va": "0x140025af0",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x140021a80",
+              "BCD:0x140021ad8"
+            ]
+          },
+          {
+            "name": "type_info",
+            "raw_name": ".?AVtype_info@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x25be0",
+            "type_descriptor_va": "0x140025be0",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x140021cd8",
+              "BCD:0x140021d28"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "BaseEngine",
+            "base": "IProcessor",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x21b28",
+            "evidence_chd_rva": "0x21c20"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "BaseEngine",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x21bd0",
+            "evidence_chd_rva": "0x21c20"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "IAuditable",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 16,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x21c88",
+            "evidence_chd_rva": "0x21c20"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "IProcessor",
+            "edge_kind": "TRANSITIVE",
+            "is_direct": false,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": "BaseEngine",
+            "evidence_bcd_rva": "0x21b28",
+            "evidence_chd_rva": "0x21c20"
+          },
+          {
+            "derived": "std::bad_alloc",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x21950",
+            "evidence_chd_rva": "0x219a0"
+          },
+          {
+            "derived": "std::bad_array_new_length",
+            "base": "std::bad_alloc",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x21a00",
+            "evidence_chd_rva": "0x219a0"
+          },
+          {
+            "derived": "std::bad_array_new_length",
+            "base": "std::exception",
+            "edge_kind": "TRANSITIVE",
+            "is_direct": false,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": "std::bad_alloc",
+            "evidence_bcd_rva": "0x21950",
+            "evidence_chd_rva": "0x219a0"
+          },
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x21950",
+            "evidence_chd_rva": "0x21d78"
+          },
+          {
+            "derived": "std::runtime_error",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x21950",
+            "evidence_chd_rva": "0x21aa8"
+          }
+        ]
+      }
+    },
+    "native_core_msvc_x86_release": {
+      "bitness": 32,
+      "rtti_expected": true,
+      "expected_user_classes": [
+        "IProcessor",
+        "IAuditable",
+        "BaseEngine",
+        "CryptoEngine"
+      ],
+      "matched_user_classes": [
+        "IProcessor",
+        "IAuditable",
+        "BaseEngine",
+        "CryptoEngine"
+      ],
+      "false_positive_user_classes": [],
+      "type_descriptor_count": 10,
+      "concrete_class_count": 7,
+      "base_only_class_count": 3,
+      "direct_edge_count": 7,
+      "transitive_edge_count": 2,
+      "hierarchy_edge_count": 9,
+      "duplicate_relationships_deduplicated": 5,
+      "vftable_count": 8,
+      "class_graph": {
+        "schema_version": "2.0",
+        "nodes": [
+          {
+            "name": "BaseEngine",
+            "raw_name": null,
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c9c8",
+            "type_descriptor_va": "0x41c9c8",
+            "vftable_count": 0,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "standalone_type_descriptor",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "TD:0x41c9c8"
+            ]
+          },
+          {
+            "name": "CryptoEngine",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": true,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c9e4",
+            "type_descriptor_va": "0x41c9e4",
+            "vftable_count": 2,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x41acd0",
+              "COL:0x41ad40"
+            ]
+          },
+          {
+            "name": "IAuditable",
+            "raw_name": null,
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c9ac",
+            "type_descriptor_va": "0x41c9ac",
+            "vftable_count": 0,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "standalone_type_descriptor",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "TD:0x41c9ac"
+            ]
+          },
+          {
+            "name": "IProcessor",
+            "raw_name": null,
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c990",
+            "type_descriptor_va": "0x41c990",
+            "vftable_count": 0,
+            "classification": "business_candidate",
+            "recovery_sources": [
+              "standalone_type_descriptor",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "TD:0x41c990"
+            ]
+          },
+          {
+            "name": "std::bad_alloc",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c934",
+            "type_descriptor_va": "0x41c934",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x41abd0"
+            ]
+          },
+          {
+            "name": "std::bad_array_new_length",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c90c",
+            "type_descriptor_va": "0x41c90c",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x41ab48"
+            ]
+          },
+          {
+            "name": "std::bad_exception",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c970",
+            "type_descriptor_va": "0x41c970",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x41ad9c"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c8f0",
+            "type_descriptor_va": "0x41c8f0",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x41ab00"
+            ]
+          },
+          {
+            "name": "std::runtime_error",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1c950",
+            "type_descriptor_va": "0x41c950",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x41abe4"
+            ]
+          },
+          {
+            "name": "type_info",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x1ca00",
+            "type_descriptor_va": "0x41ca00",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x41ad54"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "BaseEngine",
+            "base": "IProcessor",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1ac48",
+            "evidence_chd_rva": "0x1ace4"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "BaseEngine",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1acb4",
+            "evidence_chd_rva": "0x1ace4"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "IAuditable",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 8,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1ad24",
+            "evidence_chd_rva": "0x1ace4"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "IProcessor",
+            "edge_kind": "TRANSITIVE",
+            "is_direct": false,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": "BaseEngine",
+            "evidence_bcd_rva": "0x1ac48",
+            "evidence_chd_rva": "0x1ace4"
+          },
+          {
+            "derived": "std::bad_alloc",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1ab2c",
+            "evidence_chd_rva": "0x1ab5c"
+          },
+          {
+            "derived": "std::bad_array_new_length",
+            "base": "std::bad_alloc",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1ab98",
+            "evidence_chd_rva": "0x1ab5c"
+          },
+          {
+            "derived": "std::bad_array_new_length",
+            "base": "std::exception",
+            "edge_kind": "TRANSITIVE",
+            "is_direct": false,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": "std::bad_alloc",
+            "evidence_bcd_rva": "0x1ab2c",
+            "evidence_chd_rva": "0x1ab5c"
+          },
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1ab2c",
+            "evidence_chd_rva": "0x1adb0"
+          },
+          {
+            "derived": "std::runtime_error",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x1ab2c",
+            "evidence_chd_rva": "0x1abf8"
+          }
+        ]
+      }
+    },
+    "type_class_bench_msvc_x64_rtti_on": {
+      "bitness": 64,
+      "rtti_expected": true,
+      "expected_user_classes": [
+        "IStreamNode",
+        "IConfigurable",
+        "BasePipeline",
+        "SecureChannel"
+      ],
+      "matched_user_classes": [
+        "IStreamNode",
+        "IConfigurable",
+        "BasePipeline",
+        "SecureChannel"
+      ],
+      "false_positive_user_classes": [],
+      "type_descriptor_count": 14,
+      "concrete_class_count": 13,
+      "base_only_class_count": 1,
+      "direct_edge_count": 9,
+      "transitive_edge_count": 1,
+      "hierarchy_edge_count": 10,
+      "duplicate_relationships_deduplicated": 10,
+      "vftable_count": 16,
+      "class_graph": {
+        "schema_version": "2.0",
+        "nodes": [
+          {
+            "name": "BasePipeline",
+            "raw_name": ".?AVBasePipeline@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaefe8",
+            "type_descriptor_va": "0x1400aefe8",
+            "vftable_count": 2,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a39b0",
+              "BCD:0x1400a3a10",
+              "COL:0x1400a3a70"
+            ]
+          },
+          {
+            "name": "DNameNode",
+            "raw_name": ".?AVDNameNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaf070",
+            "type_descriptor_va": "0x1400af070",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3d78",
+              "BCD:0x1400a3dd0"
+            ]
+          },
+          {
+            "name": "DNameStatusNode",
+            "raw_name": ".?AVDNameStatusNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaf110",
+            "type_descriptor_va": "0x1400af110",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3fb0",
+              "BCD:0x1400a4010"
+            ]
+          },
+          {
+            "name": "IConfigurable",
+            "raw_name": ".?AVIConfigurable@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaefb8",
+            "type_descriptor_va": "0x1400aefb8",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3928",
+              "BCD:0x1400a3980",
+              "BCD:0x1400a3b48"
+            ]
+          },
+          {
+            "name": "IStreamNode",
+            "raw_name": ".?AVIStreamNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": true,
+            "type_descriptor_rva": "0xaef90",
+            "type_descriptor_va": "0x1400aef90",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a38a0",
+              "BCD:0x1400a38f8",
+              "BCD:0x1400a3a40"
+            ]
+          },
+          {
+            "name": "SecureChannel",
+            "raw_name": ".?AVSecureChannel@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": true,
+            "virtual_inheritance": true,
+            "type_descriptor_rva": "0xaf018",
+            "type_descriptor_va": "0x1400af018",
+            "vftable_count": 3,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3aa0",
+              "BCD:0x1400a3b18",
+              "COL:0x1400a3b78",
+              "COL:0x1400a3ba8"
+            ]
+          },
+          {
+            "name": "charNode",
+            "raw_name": ".?AVcharNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaf098",
+            "type_descriptor_va": "0x1400af098",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3e00",
+              "BCD:0x1400a3e60"
+            ]
+          },
+          {
+            "name": "pDNameNode",
+            "raw_name": ".?AVpDNameNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaf0e8",
+            "type_descriptor_va": "0x1400af0e8",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3f20",
+              "BCD:0x1400a3f80"
+            ]
+          },
+          {
+            "name": "pairNode",
+            "raw_name": ".?AVpairNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaf140",
+            "type_descriptor_va": "0x1400af140",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a4040",
+              "BCD:0x1400a40a0"
+            ]
+          },
+          {
+            "name": "pcharNode",
+            "raw_name": ".?AVpcharNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaf0c0",
+            "type_descriptor_va": "0x1400af0c0",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3e90",
+              "BCD:0x1400a3ef0"
+            ]
+          },
+          {
+            "name": "std::bad_alloc",
+            "raw_name": ".?AVbad_alloc@std@@",
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaee00",
+            "type_descriptor_va": "0x1400aee00",
+            "vftable_count": 0,
+            "classification": "third_party",
+            "recovery_sources": [
+              "standalone_type_descriptor"
+            ],
+            "evidence_refs": [
+              "TD:.data:0x1400aee00"
+            ]
+          },
+          {
+            "name": "std::bad_exception",
+            "raw_name": ".?AVbad_exception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaee30",
+            "type_descriptor_va": "0x1400aee30",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3ce8",
+              "BCD:0x1400a3d48"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "raw_name": ".?AVexception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaee60",
+            "type_descriptor_va": "0x1400aee60",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3c60",
+              "BCD:0x1400a3cb8"
+            ]
+          },
+          {
+            "name": "type_info",
+            "raw_name": ".?AVtype_info@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xaf048",
+            "type_descriptor_va": "0x1400af048",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3bd8",
+              "BCD:0x1400a3c30"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "BasePipeline",
+            "base": "IStreamNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": true,
+            "inheritance_style": "virtual",
+            "mdisp": 0,
+            "pdisp": 8,
+            "vdisp": 4,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3a40",
+            "evidence_chd_rva": "0xa39e0"
+          },
+          {
+            "derived": "DNameStatusNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3dd0",
+            "evidence_chd_rva": "0xa3fe0"
+          },
+          {
+            "derived": "SecureChannel",
+            "base": "BasePipeline",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3a10",
+            "evidence_chd_rva": "0xa3ad0"
+          },
+          {
+            "derived": "SecureChannel",
+            "base": "IConfigurable",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 40,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3b48",
+            "evidence_chd_rva": "0xa3ad0"
+          },
+          {
+            "derived": "SecureChannel",
+            "base": "IStreamNode",
+            "edge_kind": "TRANSITIVE",
+            "is_direct": false,
+            "is_virtual_base": true,
+            "inheritance_style": "virtual",
+            "mdisp": 0,
+            "pdisp": 8,
+            "vdisp": 4,
+            "via_intermediate": "BasePipeline",
+            "evidence_bcd_rva": "0xa3a40",
+            "evidence_chd_rva": "0xa3ad0"
+          },
+          {
+            "derived": "charNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3dd0",
+            "evidence_chd_rva": "0xa3e30"
+          },
+          {
+            "derived": "pDNameNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3dd0",
+            "evidence_chd_rva": "0xa3f50"
+          },
+          {
+            "derived": "pairNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3dd0",
+            "evidence_chd_rva": "0xa4070"
+          },
+          {
+            "derived": "pcharNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3dd0",
+            "evidence_chd_rva": "0xa3ec0"
+          },
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3cb8",
+            "evidence_chd_rva": "0xa3d18"
+          }
+        ]
+      }
+    },
+    "type_class_bench_msvc_x64_rtti_off": {
+      "bitness": 64,
+      "rtti_expected": false,
+      "expected_user_classes": [
+        "IStreamNode",
+        "IConfigurable",
+        "BasePipeline",
+        "SecureChannel"
+      ],
+      "matched_user_classes": [],
+      "false_positive_user_classes": [],
+      "type_descriptor_count": 10,
+      "concrete_class_count": 9,
+      "base_only_class_count": 1,
+      "direct_edge_count": 6,
+      "transitive_edge_count": 0,
+      "hierarchy_edge_count": 6,
+      "duplicate_relationships_deduplicated": 0,
+      "vftable_count": 9,
+      "class_graph": {
+        "schema_version": "2.0",
+        "nodes": [
+          {
+            "name": "DNameNode",
+            "raw_name": ".?AVDNameNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xadf90",
+            "type_descriptor_va": "0x1400adf90",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3938",
+              "BCD:0x1400a3990"
+            ]
+          },
+          {
+            "name": "DNameStatusNode",
+            "raw_name": ".?AVDNameStatusNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xae030",
+            "type_descriptor_va": "0x1400ae030",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3b70",
+              "BCD:0x1400a3bd0"
+            ]
+          },
+          {
+            "name": "charNode",
+            "raw_name": ".?AVcharNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xadfb8",
+            "type_descriptor_va": "0x1400adfb8",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a39c0",
+              "BCD:0x1400a3a20"
+            ]
+          },
+          {
+            "name": "pDNameNode",
+            "raw_name": ".?AVpDNameNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xae008",
+            "type_descriptor_va": "0x1400ae008",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3ae0",
+              "BCD:0x1400a3b40"
+            ]
+          },
+          {
+            "name": "pairNode",
+            "raw_name": ".?AVpairNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xae060",
+            "type_descriptor_va": "0x1400ae060",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3c00",
+              "BCD:0x1400a3c60"
+            ]
+          },
+          {
+            "name": "pcharNode",
+            "raw_name": ".?AVpcharNode@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xadfe0",
+            "type_descriptor_va": "0x1400adfe0",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3a50",
+              "BCD:0x1400a3ab0"
+            ]
+          },
+          {
+            "name": "std::bad_alloc",
+            "raw_name": ".?AVbad_alloc@std@@",
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xade00",
+            "type_descriptor_va": "0x1400ade00",
+            "vftable_count": 0,
+            "classification": "third_party",
+            "recovery_sources": [
+              "standalone_type_descriptor"
+            ],
+            "evidence_refs": [
+              "TD:.data:0x1400ade00"
+            ]
+          },
+          {
+            "name": "std::bad_exception",
+            "raw_name": ".?AVbad_exception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xade30",
+            "type_descriptor_va": "0x1400ade30",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a38a8",
+              "BCD:0x1400a3908"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "raw_name": ".?AVexception@std@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xade60",
+            "type_descriptor_va": "0x1400ade60",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3820",
+              "BCD:0x1400a3878"
+            ]
+          },
+          {
+            "name": "type_info",
+            "raw_name": ".?AVtype_info@@",
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0xae088",
+            "type_descriptor_va": "0x1400ae088",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ],
+            "evidence_refs": [
+              "COL:0x1400a3c90",
+              "BCD:0x1400a3ce8"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "DNameStatusNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3990",
+            "evidence_chd_rva": "0xa3ba0"
+          },
+          {
+            "derived": "charNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3990",
+            "evidence_chd_rva": "0xa39f0"
+          },
+          {
+            "derived": "pDNameNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3990",
+            "evidence_chd_rva": "0xa3b10"
+          },
+          {
+            "derived": "pairNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3990",
+            "evidence_chd_rva": "0xa3c30"
+          },
+          {
+            "derived": "pcharNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3990",
+            "evidence_chd_rva": "0xa3a80"
+          },
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0xa3878",
+            "evidence_chd_rva": "0xa38d8"
+          }
+        ]
+      }
+    },
+    "type_class_bench_msvc_x86_rtti_on": {
+      "bitness": 32,
+      "rtti_expected": true,
+      "expected_user_classes": [
+        "IStreamNode",
+        "IConfigurable",
+        "BasePipeline",
+        "SecureChannel"
+      ],
+      "matched_user_classes": [
+        "IStreamNode",
+        "IConfigurable",
+        "BasePipeline",
+        "SecureChannel"
+      ],
+      "false_positive_user_classes": [],
+      "type_descriptor_count": 14,
+      "concrete_class_count": 13,
+      "base_only_class_count": 1,
+      "direct_edge_count": 9,
+      "transitive_edge_count": 1,
+      "hierarchy_edge_count": 10,
+      "duplicate_relationships_deduplicated": 10,
+      "vftable_count": 16,
+      "class_graph": {
+        "schema_version": "2.0",
+        "nodes": [
+          {
+            "name": "BasePipeline",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86dc4",
+            "type_descriptor_va": "0x486dc4",
+            "vftable_count": 2,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x48363c",
+              "COL:0x4836bc"
+            ]
+          },
+          {
+            "name": "DNameNode",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86e24",
+            "type_descriptor_va": "0x486e24",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x483898"
+            ]
+          },
+          {
+            "name": "DNameStatusNode",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86e98",
+            "type_descriptor_va": "0x486e98",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x483a04"
+            ]
+          },
+          {
+            "name": "IConfigurable",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86da0",
+            "type_descriptor_va": "0x486da0",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x4835e4"
+            ]
+          },
+          {
+            "name": "IStreamNode",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86d80",
+            "type_descriptor_va": "0x486d80",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x48358c"
+            ]
+          },
+          {
+            "name": "SecureChannel",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": true,
+            "virtual_inheritance": true,
+            "type_descriptor_rva": "0x86de4",
+            "type_descriptor_va": "0x486de4",
+            "vftable_count": 3,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x4836d4",
+              "COL:0x48375c",
+              "COL:0x483774"
+            ]
+          },
+          {
+            "name": "charNode",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86e40",
+            "type_descriptor_va": "0x486e40",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x4838f0"
+            ]
+          },
+          {
+            "name": "pDNameNode",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86e78",
+            "type_descriptor_va": "0x486e78",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x4839a8"
+            ]
+          },
+          {
+            "name": "pairNode",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86ebc",
+            "type_descriptor_va": "0x486ebc",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x483a60"
+            ]
+          },
+          {
+            "name": "pcharNode",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86e5c",
+            "type_descriptor_va": "0x486e5c",
+            "vftable_count": 1,
+            "classification": "unclassified",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x48394c"
+            ]
+          },
+          {
+            "name": "std::bad_alloc",
+            "raw_name": null,
+            "role": "abstract_or_base_class",
+            "is_concrete": false,
+            "is_abstract_or_base_only": true,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86c10",
+            "type_descriptor_va": "0x486c10",
+            "vftable_count": 0,
+            "classification": "third_party",
+            "recovery_sources": [
+              "standalone_type_descriptor"
+            ],
+            "evidence_refs": [
+              "TD:0x486c10"
+            ]
+          },
+          {
+            "name": "std::bad_exception",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86c34",
+            "type_descriptor_va": "0x486c34",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x48383c"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86c5c",
+            "type_descriptor_va": "0x486c5c",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x4837e4"
+            ]
+          },
+          {
+            "name": "type_info",
+            "raw_name": null,
+            "role": "concrete_class",
+            "is_concrete": true,
+            "is_abstract_or_base_only": false,
+            "multiple_inheritance": false,
+            "virtual_inheritance": false,
+            "type_descriptor_rva": "0x86e08",
+            "type_descriptor_va": "0x486e08",
+            "vftable_count": 1,
+            "classification": "third_party",
+            "recovery_sources": [
+              "complete_object_locator"
+            ],
+            "evidence_refs": [
+              "COL:0x48378c"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "BasePipeline",
+            "base": "IStreamNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": true,
+            "inheritance_style": "virtual",
+            "mdisp": 0,
+            "pdisp": 4,
+            "vdisp": 4,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x83698",
+            "evidence_chd_rva": "0x83654"
+          },
+          {
+            "derived": "DNameStatusNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x838cc",
+            "evidence_chd_rva": "0x83a1c"
+          },
+          {
+            "derived": "SecureChannel",
+            "base": "BasePipeline",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x83674",
+            "evidence_chd_rva": "0x836ec"
+          },
+          {
+            "derived": "SecureChannel",
+            "base": "IConfigurable",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "multiple_nonvirtual",
+            "mdisp": 28,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x83738",
+            "evidence_chd_rva": "0x836ec"
+          },
+          {
+            "derived": "SecureChannel",
+            "base": "IStreamNode",
+            "edge_kind": "TRANSITIVE",
+            "is_direct": false,
+            "is_virtual_base": true,
+            "inheritance_style": "virtual",
+            "mdisp": 0,
+            "pdisp": 4,
+            "vdisp": 4,
+            "via_intermediate": "BasePipeline",
+            "evidence_bcd_rva": "0x83698",
+            "evidence_chd_rva": "0x836ec"
+          },
+          {
+            "derived": "charNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x838cc",
+            "evidence_chd_rva": "0x83908"
+          },
+          {
+            "derived": "pDNameNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x838cc",
+            "evidence_chd_rva": "0x839c0"
+          },
+          {
+            "derived": "pairNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x838cc",
+            "evidence_chd_rva": "0x83a78"
+          },
+          {
+            "derived": "pcharNode",
+            "base": "DNameNode",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x838cc",
+            "evidence_chd_rva": "0x83964"
+          },
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "edge_kind": "DIRECT",
+            "is_direct": true,
+            "is_virtual_base": false,
+            "inheritance_style": "single_nonvirtual",
+            "mdisp": 0,
+            "pdisp": -1,
+            "vdisp": 0,
+            "via_intermediate": null,
+            "evidence_bcd_rva": "0x83818",
+            "evidence_chd_rva": "0x83854"
+          }
+        ]
+      }
+    }
+  }
+}
