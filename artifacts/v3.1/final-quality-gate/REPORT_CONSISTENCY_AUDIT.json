@@ -1,6 +1,6 @@
 {
   "consistent": false,
-  "finding_count": 5,
+  "finding_count": 6,
   "findings": [
     {
       "id": "UNIT_TEST_PASSED_OK_CONTRADICTION",
@@ -18,6 +18,11 @@
       "detail": "JSON reports edges=6 while Markdown reports 8 edges."
     },
     {
+      "id": "JSON_VS_MD_UNIT_TEST_MISMATCH",
+      "severity": "critical",
+      "detail": "JSON unit_tests=96/96 None while Markdown reports 96/96 PASS."
+    },
+    {
       "id": "DUPLICATE_TOOL_CALL_COUNT_INFLATION",
       "severity": "high",
       "detail": "Report cites verified_operational_calls=19, whereas unique operational tools=17 (duplicates=['wa_auto_analyze'])."
@@ -25,7 +30,7 @@
     {
       "id": "SOURCE_BUILD_COMMIT_MISMATCH",
       "severity": "high",
-      "detail": "HEAD=004495549b55776ffacbd015a899eaee7fbe69a7, reported=aca1f1487eaa434970a44c028ca3e56274a66998, build=None"
+      "detail": "HEAD=5b3c6c827ed16b34940c163d05cba900d8e358fa, reported=aca1f1487eaa434970a44c028ca3e56274a66998, build=None"
     }
   ],
   "audited_target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\rc-closure",

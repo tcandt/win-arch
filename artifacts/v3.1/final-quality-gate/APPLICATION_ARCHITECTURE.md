@@ -28,5 +28,5 @@ Every link is cross-referenced against the owned `gui_arch_app.cpp/.rc` source a
   - `DialogProc (IDD_ARCH_MAIN=103)`: status=`DIRECTLY_VERIFIED`, rva=`0x9e70`
   - `WorkerThread (WorkerThreadProc)`: status=`DIRECTLY_VERIFIED`, rva=`0x9f90`
   - `TimerCallback (HeartbeatTimerProc)`: status=`DIRECTLY_VERIFIED`, rva=`0x9f60`
-  - `WindowProc (StatusPanelWndProc via WNDCLASSEXW)`: status=`INFERRED`, rva=`None`
+  - `WindowProc (StatusPanelWndProc via WNDCLASSEXW)`: status=`DIRECTLY_VERIFIED`, rva=`0x9f80`
   - `INI Configuration Read/Write (IniConfigStore)`: status=`DIRECTLY_VERIFIED`, rva=`None`

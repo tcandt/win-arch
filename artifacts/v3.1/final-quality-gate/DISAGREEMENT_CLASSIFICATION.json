@@ -1,15 +1,174 @@
 {
-  "generated_at": "2026-12-02T10:01:38.797695+00:00",
+  "generated_at": "2026-12-02T10:59:01.245594+00:00",
   "taxonomy": [
     "CONFIRMED_MISMATCH",
     "REPRESENTATION_DIFFERENCE",
     "CODE_DATA_AMBIGUITY",
     "ANALYSIS_SCOPE_DIFFERENCE",
+    "CFG_EDGE_DISAGREEMENT",
     "AMBIGUOUS",
     "UNRESOLVED"
   ],
-  "total_disagreements_recorded": 2,
+  "totals_by_category": {
+    "confirmed_instruction_mismatches": 0,
+    "representation_differences": 20800,
+    "ambiguous_or_code_data": 207,
+    "unresolved_instructions": 0,
+    "cfg_unmatched_edges": 0,
+    "function_boundary_overlaps": 2
+  },
+  "sampled_and_exact_items_recorded": 96,
   "items": [
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x40100e",
+      "capstone_mnemonic": "jge",
+      "other_mnemonic": "jnl"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401015",
+      "capstone_mnemonic": "cmovg",
+      "other_mnemonic": "cmovnle"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401188",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4011ba",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4011d7",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4011ff",
+      "capstone_mnemonic": "ja",
+      "other_mnemonic": "jnbe"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401273",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4012b6",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x40137a",
+      "capstone_mnemonic": "cmovne",
+      "other_mnemonic": "cmovnz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401400",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x40141b",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4014d7",
+      "capstone_mnemonic": "setne",
+      "other_mnemonic": "setnz"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401598",
+      "capstone_mnemonic": "ja",
+      "other_mnemonic": "jnbe"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401618",
+      "capstone_mnemonic": "ja",
+      "other_mnemonic": "jnbe"
+    },
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4016a2",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
     {
       "fixture": "native_core_msvc_x86_release",
       "scope": "function_boundary",
@@ -20,6 +179,342 @@
       "detail": "Engines disagree on exact entry boundary for overlapping function range."
     },
     {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001002",
+      "capstone_mnemonic": "jge",
+      "other_mnemonic": "jnl"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000100a",
+      "capstone_mnemonic": "cmovg",
+      "other_mnemonic": "cmovnle"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x1400011dc",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001225",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000125f",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000128b",
+      "capstone_mnemonic": "ja",
+      "other_mnemonic": "jnbe"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001308",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001357",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x1400013be",
+      "capstone_mnemonic": "cmovne",
+      "other_mnemonic": "cmovnz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000145e",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000147c",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x1400014e6",
+      "capstone_mnemonic": "setne",
+      "other_mnemonic": "setnz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001553",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001580",
+      "capstone_mnemonic": "ja",
+      "other_mnemonic": "jnbe"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000163b",
+      "capstone_mnemonic": "ja",
+      "other_mnemonic": "jnbe"
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x1400149e4",
+      "size": 1,
+      "bytes": "c7",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x1400149e8",
+      "size": 1,
+      "bytes": "ce",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x1400149ec",
+      "size": 1,
+      "bytes": "d5",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401018",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401058",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x40105d",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401119",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x40111f",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401165",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x40117b",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4011ad",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4011bd",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401252",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x40126c",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x401288",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_prefix_syntax",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x40129c",
+      "capstone": "lock cmpxchg dword ptr [esi], ecx",
+      "other": "lock cmpxchg dword [esi], ecx"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "standalone_prefix_split",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "llvm-objdump",
+      "address": "0x40129c",
+      "capstone": "lock cmpxchg dword ptr [esi], ecx",
+      "other_prefix": "lock"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x4012a2",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x40e3ff",
+      "size": 1,
+      "bytes": "00",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
       "fixture": "gui_dialog_msvc_x86_release",
       "scope": "function_boundary",
       "category": "function_boundary",
@@ -27,6 +522,441 @@
       "rizin_rva": "0xc3d8",
       "severity": "low",
       "detail": "Engines disagree on exact entry boundary for overlapping function range."
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_prefix_syntax",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001046",
+      "capstone": "lock cmpxchg qword ptr [rbx], rsi",
+      "other": "lock cmpxchg qword [rbx], rsi"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "standalone_prefix_split",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "llvm-objdump",
+      "address": "0x140001046",
+      "capstone": "lock cmpxchg qword ptr [rbx], rsi",
+      "other_prefix": "lock"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000104b",
+      "capstone_mnemonic": "sete",
+      "other_mnemonic": "setz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001052",
+      "capstone_mnemonic": "sete",
+      "other_mnemonic": "setz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001058",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_prefix_syntax",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001079",
+      "capstone": "lock cmpxchg qword ptr [rbx], rsi",
+      "other": "lock cmpxchg qword [rbx], rsi"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "standalone_prefix_split",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "llvm-objdump",
+      "address": "0x140001079",
+      "capstone": "lock cmpxchg qword ptr [rbx], rsi",
+      "other_prefix": "lock"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000107e",
+      "capstone_mnemonic": "sete",
+      "other_mnemonic": "setz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001082",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001087",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001096",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x1400010a0",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x1400010b0",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x1400010c4",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140001105",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009dbc",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009dec",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009e1c",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009e4c",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009e7f",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009e84",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009e89",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009f11",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x140009f83",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000a10d",
+      "capstone_mnemonic": "ja",
+      "other_mnemonic": "jnbe"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000a10f",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000a115",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000a11b",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000a124",
+      "capstone_mnemonic": "jne",
+      "other_mnemonic": "jnz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_representation_sample",
+      "category": "instruction_mnemonic_alias",
+      "classification": "REPRESENTATION_DIFFERENCE",
+      "engine": "rizin",
+      "address": "0x14000a152",
+      "capstone_mnemonic": "je",
+      "other_mnemonic": "jz"
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14000af74",
+      "size": 1,
+      "bytes": "37",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x140017518",
+      "size": 1,
+      "bytes": "06",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x140017519",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14001751a",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14001751b",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14001751c",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x140017584",
+      "size": 1,
+      "bytes": "d6",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x140017598",
+      "size": 1,
+      "bytes": "62",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x1400175fd",
+      "size": 1,
+      "bytes": "0e",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x1400181a4",
+      "size": 1,
+      "bytes": "1f",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14001ab26",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14001ab27",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14001ab28",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14001ab29",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
+    },
+    {
+      "fixture": "gui_arch_msvc_x64_release",
+      "scope": "instruction_ambiguous_sample",
+      "address": "0x14001ab2a",
+      "size": 1,
+      "bytes": "07",
+      "classification": "CODE_DATA_AMBIGUITY",
+      "reason": "Capstone skipdata byte inside executable section (likely inline jump-table or literal pool)."
     }
   ]
 }

@@ -96,6 +96,17 @@
         "confidence": "DIRECTLY_VERIFIED"
       },
       {
+        "va": "0x140009f80",
+        "rva": "0x9f80",
+        "callback_role": "WindowProcStruct",
+        "api": "USER32.dll!RegisterClassExW",
+        "callsite_va": "0x14000a429",
+        "pointer_load_va": "0x14000a3d4",
+        "mechanism": "x64_lea_rip_before_RegisterClassExW",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      },
+      {
         "va": "0x140009e70",
         "rva": "0x9e70",
         "callback_role": "DialogProc",

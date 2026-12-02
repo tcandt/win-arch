@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T10:02:39.601938+00:00",
+  "generated_at": "2026-12-02T10:59:01.234707+00:00",
   "fixtures": {
     "native_core_msvc_x86_release": {
       "ok": true,
@@ -7,15 +7,15 @@
         "ok": true,
         "engine": "capstone",
         "functions_analyzed": 590,
-        "total_edges": 9973,
+        "total_edges": 10761,
         "edge_counts": {
-          "DIRECT_BRANCH": 706,
-          "CONDITIONAL_BRANCH": 2686,
-          "FALLTHROUGH": 4227,
-          "DIRECT_CALL": 1351,
-          "INDIRECT_CALL": 221,
-          "INDIRECT_BRANCH": 20,
-          "RETURN": 762
+          "DIRECT_BRANCH": 788,
+          "CONDITIONAL_BRANCH": 2888,
+          "FALLTHROUGH": 4529,
+          "DIRECT_CALL": 1440,
+          "INDIRECT_CALL": 239,
+          "INDIRECT_BRANCH": 23,
+          "RETURN": 854
         },
         "indirect_calls_sample": [
           {
@@ -197,6 +197,22 @@
           {
             "function_rva": "0x2ee0",
             "from": "0x402ffb",
+            "to": "UNRESOLVED_INDIRECT_TARGET",
+            "operand": "esi",
+            "edge_type": "INDIRECT_CALL",
+            "confidence": "UNKNOWN"
+          },
+          {
+            "function_rva": "0x30d0",
+            "from": "0x4031bb",
+            "to": "UNRESOLVED_INDIRECT_TARGET",
+            "operand": "dword ptr [0x415118]",
+            "edge_type": "INDIRECT_CALL",
+            "confidence": "UNKNOWN"
+          },
+          {
+            "function_rva": "0x30d0",
+            "from": "0x4031c1",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "esi",
             "edge_type": "INDIRECT_CALL",
@@ -399,22 +415,6 @@
             "from": "0x4047eb",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "dword ptr [0x41505c]",
-            "edge_type": "INDIRECT_CALL",
-            "confidence": "UNKNOWN"
-          },
-          {
-            "function_rva": "0x4800",
-            "from": "0x40480f",
-            "to": "UNRESOLVED_INDIRECT_TARGET",
-            "operand": "dword ptr [0x415118]",
-            "edge_type": "INDIRECT_CALL",
-            "confidence": "UNKNOWN"
-          },
-          {
-            "function_rva": "0x4800",
-            "from": "0x404815",
-            "to": "UNRESOLVED_INDIRECT_TARGET",
-            "operand": "esi",
             "edge_type": "INDIRECT_CALL",
             "confidence": "UNKNOWN"
           }
@@ -966,6 +966,34 @@
             "from": "0x401310",
             "to": null,
             "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x12d0",
+            "from": "0x401327",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x12d0",
+            "from": "0x401343",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x12d0",
+            "from": "0x40134c",
+            "to": "0x401100",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x12d0",
+            "from": "0x40135a",
+            "to": "0x402440",
+            "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
@@ -1626,6 +1654,83 @@
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
+            "function_rva": "0x1810",
+            "from": "0x4019ab",
+            "to": "0x401f30",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019b2",
+            "to": "0x4019ef",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019b2",
+            "to": "0x4019b4",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019b8",
+            "to": "0x4019bf",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019b8",
+            "to": "0x4019ba",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019ba",
+            "to": "0x4074bc",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019da",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019dd",
+            "to": "0x401f10",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019e4",
+            "to": "0x401f10",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019ea",
+            "to": "0x407516",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1810",
+            "from": "0x4019f2",
+            "to": "0x4074da",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x1a10",
             "from": "0x401a19",
             "to": "0x401670",
@@ -2118,6 +2223,13 @@
           {
             "function_rva": "0x1bf0",
             "from": "0x401ca4",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1bf0",
+            "from": "0x401cc2",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
@@ -3721,6 +3833,13 @@
             "confidence": "UNKNOWN"
           },
           {
+            "function_rva": "0x2830",
+            "from": "0x4028dc",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x28e0",
             "from": "0x402902",
             "to": "0x403ec0",
@@ -3824,133 +3943,14 @@
             "to": "0x40296e",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x402976",
-            "to": null,
-            "edge_type": "RETURN",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x402980",
-            "to": "0x402990",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x402980",
-            "to": "0x402982",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x40298a",
-            "to": "0x402d70",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x40298a",
-            "to": "0x402990",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x402998",
-            "to": "0x402b47",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x402998",
-            "to": "0x40299e",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029a4",
-            "to": "0x402b47",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029a4",
-            "to": "0x4029aa",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029b0",
-            "to": "0x402b62",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029b0",
-            "to": "0x4029b6",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029ba",
-            "to": "0x4029c9",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029ba",
-            "to": "0x4029bc",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029cd",
-            "to": "0x4029e0",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029cd",
-            "to": "0x4029cf",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029e6",
-            "to": "0x402a4d",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2920",
-            "from": "0x4029e6",
-            "to": "0x4029e8",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
           }
         ]
       },
       "rizin_cfg_sample": {
-        "functions_queried": 6,
-        "basic_blocks": 16,
-        "direct_branch_edges_checked": 14,
-        "matched_with_capstone": 14,
+        "functions_queried": 20,
+        "basic_blocks": 1318,
+        "direct_branch_edges_checked": 1973,
+        "matched_with_capstone": 1973,
         "unmatched_edges": []
       },
       "status": "CROSS_VALIDATED"
@@ -3961,15 +3961,15 @@
         "ok": true,
         "engine": "capstone",
         "functions_analyzed": 550,
-        "total_edges": 10344,
+        "total_edges": 18386,
         "edge_counts": {
-          "DIRECT_BRANCH": 858,
-          "CONDITIONAL_BRANCH": 2855,
-          "FALLTHROUGH": 4415,
-          "DIRECT_CALL": 1433,
-          "INDIRECT_CALL": 169,
-          "INDIRECT_BRANCH": 35,
-          "RETURN": 579
+          "DIRECT_BRANCH": 1463,
+          "CONDITIONAL_BRANCH": 5042,
+          "FALLTHROUGH": 7896,
+          "DIRECT_CALL": 2597,
+          "INDIRECT_CALL": 303,
+          "INDIRECT_BRANCH": 56,
+          "RETURN": 1029
         },
         "indirect_calls_sample": [
           {
@@ -4021,7 +4021,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140001ffa",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x17020]",
@@ -4029,7 +4029,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x14000200a",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x17008]",
@@ -4037,7 +4037,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140002017",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16fe3]",
@@ -4045,7 +4045,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140002029",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16fe1]",
@@ -4053,7 +4053,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x140002176",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16ec4]",
@@ -4061,7 +4061,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x140002268",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16fea]",
@@ -4069,7 +4069,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022b8",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16f9a]",
@@ -4077,7 +4077,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2680",
+            "function_rva": "0x1b80",
             "from": "0x1400026b6",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16b9c]",
@@ -4085,7 +4085,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2680",
+            "function_rva": "0x1b80",
             "from": "0x1400026d0",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1697a]",
@@ -4093,7 +4093,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2680",
+            "function_rva": "0x1b80",
             "from": "0x140002713",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1693f]",
@@ -4101,7 +4101,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2730",
+            "function_rva": "0x1b80",
             "from": "0x140002769",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16ae9]",
@@ -4109,7 +4109,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2780",
+            "function_rva": "0x1b80",
             "from": "0x1400027b9",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16a99]",
@@ -4117,7 +4117,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2960",
+            "function_rva": "0x1b80",
             "from": "0x1400029c7",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16693]",
@@ -4125,7 +4125,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2ad0",
+            "function_rva": "0x1b80",
             "from": "0x140002b37",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16523]",
@@ -4133,7 +4133,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2eb0",
+            "function_rva": "0x1b80",
             "from": "0x140002fc0",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x160a2]",
@@ -4141,7 +4141,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2fe0",
+            "function_rva": "0x1b80",
             "from": "0x140003136",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x15f2c]",
@@ -4149,7 +4149,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x35b0",
+            "function_rva": "0x1b80",
             "from": "0x14000364e",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "rax",
@@ -4157,7 +4157,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x35b0",
+            "function_rva": "0x1b80",
             "from": "0x140003685",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x15f5d]",
@@ -4165,7 +4165,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x35b0",
+            "function_rva": "0x1b80",
             "from": "0x1400036c0",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x159a2]",
@@ -4173,7 +4173,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x35b0",
+            "function_rva": "0x1b80",
             "from": "0x1400037a3",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "r8",
@@ -4181,7 +4181,15 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3a20",
+            "function_rva": "0x1b80",
+            "from": "0x1400038b2",
+            "to": "UNRESOLVED_INDIRECT_TARGET",
+            "operand": "qword ptr [rip + 0x159a0]",
+            "edge_type": "INDIRECT_CALL",
+            "confidence": "UNKNOWN"
+          },
+          {
+            "function_rva": "0x1b80",
             "from": "0x140003a37",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x15633]",
@@ -4189,7 +4197,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3a20",
+            "function_rva": "0x1b80",
             "from": "0x140003a45",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1563d]",
@@ -4197,7 +4205,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3a20",
+            "function_rva": "0x1b80",
             "from": "0x140003a6a",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x15620]",
@@ -4205,7 +4213,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3a20",
+            "function_rva": "0x1b80",
             "from": "0x140003a93",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x155f7]",
@@ -4213,7 +4221,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3a20",
+            "function_rva": "0x1b80",
             "from": "0x140003aa0",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x155ea]",
@@ -4221,7 +4229,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3a20",
+            "function_rva": "0x1b80",
             "from": "0x140003aba",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x155b8]",
@@ -4229,7 +4237,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3a20",
+            "function_rva": "0x1b80",
             "from": "0x140003ad6",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x155b4]",
@@ -4237,7 +4245,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3a20",
+            "function_rva": "0x1b80",
             "from": "0x140003ae6",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1558c]",
@@ -4245,7 +4253,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3b00",
+            "function_rva": "0x1b80",
             "from": "0x140003b0b",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1556f]",
@@ -4253,7 +4261,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3b00",
+            "function_rva": "0x1b80",
             "from": "0x140003b25",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x15565]",
@@ -4261,7 +4269,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3b00",
+            "function_rva": "0x1b80",
             "from": "0x140003b4b",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x15547]",
@@ -4269,7 +4277,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3b70",
+            "function_rva": "0x1b80",
             "from": "0x140003b7f",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x15513]",
@@ -4277,7 +4285,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x3f80",
+            "function_rva": "0x1b80",
             "from": "0x140004006",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1524c]",
@@ -4285,7 +4293,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x4160",
+            "function_rva": "0x1b80",
             "from": "0x1400041e7",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1506b]",
@@ -4293,7 +4301,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x5030",
+            "function_rva": "0x1b80",
             "from": "0x1400050a2",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x13ff8]",
@@ -4301,7 +4309,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x5290",
+            "function_rva": "0x1b80",
             "from": "0x14000531a",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x13d80]",
@@ -4309,7 +4317,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x5860",
+            "function_rva": "0x1b80",
             "from": "0x140005a24",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1382e]",
@@ -4317,7 +4325,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x5a90",
+            "function_rva": "0x1b80",
             "from": "0x140005c7e",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x135d4]",
@@ -4325,7 +4333,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x5ec0",
+            "function_rva": "0x1b80",
             "from": "0x140006018",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x1303a]",
@@ -4333,7 +4341,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x60d0",
+            "function_rva": "0x1b80",
             "from": "0x14000627b",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x12dd7]",
@@ -4341,7 +4349,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x71a0",
+            "function_rva": "0x1b80",
             "from": "0x1400071d0",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x11ee2]",
@@ -4349,7 +4357,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x71a0",
+            "function_rva": "0x1b80",
             "from": "0x14000720a",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x11eb0]",
@@ -4357,18 +4365,10 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x7230",
+            "function_rva": "0x1b80",
             "from": "0x14000725a",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x11e60]",
-            "edge_type": "INDIRECT_CALL",
-            "confidence": "UNKNOWN"
-          },
-          {
-            "function_rva": "0x72c0",
-            "from": "0x1400072de",
-            "to": "UNRESOLVED_INDIRECT_TARGET",
-            "operand": "rax",
             "edge_type": "INDIRECT_CALL",
             "confidence": "UNKNOWN"
           }
@@ -4960,6 +4960,13 @@
             "function_rva": "0x1370",
             "from": "0x140001395",
             "to": "0x140001150",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1370",
+            "from": "0x1400013a6",
+            "to": "0x140002680",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
@@ -5963,6 +5970,27 @@
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
+            "function_rva": "0x1960",
+            "from": "0x140001aca",
+            "to": "0x140002150",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1960",
+            "from": "0x140001ad1",
+            "to": "0x14000a4e4",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1960",
+            "from": "0x140001ad9",
+            "to": "0x14000a49c",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x1b00",
             "from": "0x140001b09",
             "to": "0x140001710",
@@ -6356,581 +6384,588 @@
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d54",
             "to": "0x140002590",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d5b",
             "to": "0x140001d89",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d5b",
             "to": "0x140001d5d",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d75",
             "to": "0x140001d89",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d75",
             "to": "0x140001d77",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d7a",
             "to": "0x140001d90",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d7a",
             "to": "0x140001d7c",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d87",
             "to": "0x140001d77",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d87",
             "to": "0x140001d89",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d8f",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1d50",
+            "function_rva": "0x1b80",
             "from": "0x140001d96",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001da6",
             "to": "0x140001daf",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001da6",
             "to": "0x140001da8",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001daf",
             "to": "0x1400022e0",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001db4",
             "to": "0x1400037d0",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001dbb",
             "to": "0x140001dcd",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001dbb",
             "to": "0x140001dbd",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001dbd",
             "to": "0x14000ac08",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001dc4",
             "to": "0x140001dd4",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001dc4",
             "to": "0x140001dc6",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001dc8",
             "to": "0x140003800",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001dd3",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1da0",
+            "function_rva": "0x1b80",
             "from": "0x140001dda",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001def",
             "to": "0x140001e60",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001def",
             "to": "0x140001df1",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001df4",
             "to": "0x140001e68",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001df4",
             "to": "0x140001df6",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001df6",
             "to": "0x140002590",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001dfd",
             "to": "0x140001e2b",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001dfd",
             "to": "0x140001dff",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e01",
             "to": "0x140001e2b",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e01",
             "to": "0x140001e03",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e0a",
             "to": "0x14000aa6c",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e11",
             "to": "0x140001e23",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e11",
             "to": "0x140001e13",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e1a",
             "to": "0x14000aa6c",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e21",
             "to": "0x140001e59",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e21",
             "to": "0x140001e23",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e2a",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e67",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1de0",
+            "function_rva": "0x1b80",
             "from": "0x140001e6d",
             "to": "0x140002150",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001e93",
             "to": "0x140001f06",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001e93",
             "to": "0x140001e95",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001eac",
             "to": "0x140001f06",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001eac",
             "to": "0x140001eae",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001eb7",
             "to": "0x140001f06",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001eb7",
             "to": "0x140001eb9",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001eda",
             "to": "0x140001f02",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001eda",
             "to": "0x140001edc",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001ee2",
             "to": "0x140001efc",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001ee2",
             "to": "0x140001ee4",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001eec",
             "to": "0x140001efc",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001eec",
             "to": "0x140001eee",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001ef2",
             "to": "0x140001ef8",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001ef2",
             "to": "0x140001ef4",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001ef6",
             "to": "0x140001f0c",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001efa",
             "to": "0x140001f0c",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001f00",
             "to": "0x140001ed3",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001f04",
             "to": "0x140001f0c",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1e80",
+            "function_rva": "0x1b80",
             "from": "0x140001f08",
             "to": "0x140001f0c",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f20",
+            "function_rva": "0x1b80",
+            "from": "0x140001f10",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1b80",
             "from": "0x140001f29",
             "to": "0x140002590",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f20",
+            "function_rva": "0x1b80",
             "from": "0x140001f30",
             "to": "0x140001f3f",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f20",
+            "function_rva": "0x1b80",
             "from": "0x140001f30",
             "to": "0x140001f32",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f20",
+            "function_rva": "0x1b80",
             "from": "0x140001f34",
             "to": "0x140001f3f",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f20",
+            "function_rva": "0x1b80",
             "from": "0x140001f34",
             "to": "0x140001f36",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f20",
+            "function_rva": "0x1b80",
             "from": "0x140001f44",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f50",
+            "function_rva": "0x1b80",
             "from": "0x140001f60",
             "to": "0x140001f66",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f50",
+            "function_rva": "0x1b80",
             "from": "0x140001f60",
             "to": "0x140001f62",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f50",
+            "function_rva": "0x1b80",
             "from": "0x140001f64",
             "to": "0x140001f73",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f50",
+            "function_rva": "0x1b80",
             "from": "0x140001f64",
             "to": "0x140001f66",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f50",
+            "function_rva": "0x1b80",
             "from": "0x140001f66",
             "to": "0x14000ac1c",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f50",
+            "function_rva": "0x1b80",
             "from": "0x140001f6e",
             "to": "0x140003800",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f50",
+            "function_rva": "0x1b80",
             "from": "0x140001f7a",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f80",
+            "function_rva": "0x1b80",
             "from": "0x140001f91",
             "to": "0x140001f9a",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f80",
+            "function_rva": "0x1b80",
             "from": "0x140001f91",
             "to": "0x140001f93",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f80",
+            "function_rva": "0x1b80",
             "from": "0x140001f93",
             "to": "0x14000aa18",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f80",
+            "function_rva": "0x1b80",
             "from": "0x140001f98",
             "to": "0x140001fa9",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f80",
+            "function_rva": "0x1b80",
             "from": "0x140001fa4",
             "to": "0x14000aa94",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1f80",
+            "function_rva": "0x1b80",
             "from": "0x140001fbf",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140001fda",
             "to": "0x140001fec",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140001fda",
             "to": "0x140001fdc",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140001feb",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140001ffa",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x17020]",
@@ -6938,7 +6973,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x14000200a",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x17008]",
@@ -6946,7 +6981,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140002017",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16fe3]",
@@ -6954,7 +6989,7 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x140002029",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16fe1]",
@@ -6962,35 +6997,35 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x1fc0",
+            "function_rva": "0x1b80",
             "from": "0x14000207e",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2080",
+            "function_rva": "0x1b80",
             "from": "0x140002082",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2090",
+            "function_rva": "0x1b80",
             "from": "0x140002095",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x20a0",
+            "function_rva": "0x1b80",
             "from": "0x1400020a5",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x20b0",
+            "function_rva": "0x1b80",
             "from": "0x1400020b7",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16f6a]",
@@ -6998,84 +7033,91 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x20c0",
+            "function_rva": "0x1b80",
             "from": "0x1400020c2",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x20d0",
+            "function_rva": "0x1b80",
             "from": "0x1400020d0",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x20e0",
+            "function_rva": "0x1b80",
             "from": "0x1400020e7",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x20f0",
+            "function_rva": "0x1b80",
             "from": "0x1400020f4",
             "to": "0x1400013d0",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x20f0",
+            "function_rva": "0x1b80",
             "from": "0x1400020fd",
             "to": "0x1400020e0",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x20f0",
+            "function_rva": "0x1b80",
             "from": "0x14000210a",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2110",
+            "function_rva": "0x1b80",
             "from": "0x14000211b",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2120",
+            "function_rva": "0x1b80",
             "from": "0x140002127",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2130",
+            "function_rva": "0x1b80",
             "from": "0x140002137",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2140",
+            "function_rva": "0x1b80",
             "from": "0x14000214a",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2150",
+            "function_rva": "0x1b80",
             "from": "0x140002154",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
+            "from": "0x140002160",
+            "to": "0x140002080",
+            "edge_type": "DIRECT_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1b80",
             "from": "0x140002176",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16ec4]",
@@ -7083,91 +7125,91 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x14000217f",
             "to": "0x1400021be",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x14000217f",
             "to": "0x140002181",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x140002189",
             "to": "0x1400021be",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x140002189",
             "to": "0x14000218b",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x140002196",
             "to": "0x1400021be",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x140002196",
             "to": "0x140002198",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x1400021a2",
             "to": "0x1400021be",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x1400021a2",
             "to": "0x1400021a4",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x1400021ac",
             "to": "0x1400021be",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x1400021ac",
             "to": "0x1400021ae",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x1400021bd",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2170",
+            "function_rva": "0x1b80",
             "from": "0x1400021c4",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21d0",
+            "function_rva": "0x1b80",
             "from": "0x1400021d7",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16e52]",
@@ -7175,119 +7217,119 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x1400021f6",
             "to": "0x140002214",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x1400021f6",
             "to": "0x1400021f8",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x1400021fc",
             "to": "0x140002214",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x1400021fc",
             "to": "0x1400021fe",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x14000220a",
             "to": "0x140002221",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x14000220a",
             "to": "0x14000220c",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x140002212",
             "to": "0x140002221",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x140002212",
             "to": "0x140002214",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x140002220",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x140002221",
             "to": "0x1400039b0",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x14000222d",
             "to": "0x1400039d0",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x21e0",
+            "function_rva": "0x1b80",
             "from": "0x140002235",
             "to": "0x14000ac54",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x14000225b",
             "to": "0x140002277",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x14000225b",
             "to": "0x14000225d",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x140002266",
             "to": "0x14000226e",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x140002266",
             "to": "0x140002268",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x140002268",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16fea]",
@@ -7295,56 +7337,56 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x140002275",
             "to": "0x140002260",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x140002275",
             "to": "0x140002277",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2240",
+            "function_rva": "0x1b80",
             "from": "0x140002281",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022ab",
             "to": "0x1400022c7",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022ab",
             "to": "0x1400022ad",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022b6",
             "to": "0x1400022be",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022b6",
             "to": "0x1400022b8",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022b8",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "qword ptr [rip + 0x16f9a]",
@@ -7352,551 +7394,509 @@
             "confidence": "UNKNOWN"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022c5",
             "to": "0x1400022b0",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022c5",
             "to": "0x1400022c7",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2290",
+            "function_rva": "0x1b80",
             "from": "0x1400022d1",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000231b",
             "to": "0x14000237b",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000231b",
             "to": "0x14000231d",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000233d",
             "to": "0x140002367",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000233d",
             "to": "0x14000233f",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002344",
             "to": "0x140002367",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002344",
             "to": "0x140002346",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000234b",
             "to": "0x140002367",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000234b",
             "to": "0x14000234d",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002355",
             "to": "0x14000237b",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002355",
             "to": "0x140002357",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002365",
             "to": "0x14000237b",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002365",
             "to": "0x140002367",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002379",
             "to": "0x140002382",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002393",
             "to": "0x1400023ed",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002393",
             "to": "0x140002395",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023a7",
             "to": "0x1400023b4",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023a7",
             "to": "0x1400023a9",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023b7",
             "to": "0x1400023c8",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023b7",
             "to": "0x1400023b9",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023cc",
             "to": "0x1400023da",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023cc",
             "to": "0x1400023ce",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023de",
             "to": "0x1400023f2",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023de",
             "to": "0x1400023e0",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400023eb",
             "to": "0x1400023f2",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002421",
             "to": "0x140002442",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002421",
             "to": "0x140002423",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002446",
             "to": "0x140002578",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002446",
             "to": "0x14000244c",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002461",
             "to": "0x140002554",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002461",
             "to": "0x140002467",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002470",
             "to": "0x140002554",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002470",
             "to": "0x140002476",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002493",
             "to": "0x1400024fa",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002493",
             "to": "0x140002495",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400024c8",
             "to": "0x140002501",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400024c8",
             "to": "0x1400024ca",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400024d3",
             "to": "0x1400024fa",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400024d3",
             "to": "0x1400024d5",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x1400024f8",
             "to": "0x140002501",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002505",
             "to": "0x140002513",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002505",
             "to": "0x140002507",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002518",
             "to": "0x140002554",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002518",
             "to": "0x14000251a",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002523",
             "to": "0x140002554",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002523",
             "to": "0x140002525",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002547",
             "to": "0x140002554",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002547",
             "to": "0x140002549",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002559",
             "to": "0x140002578",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002559",
             "to": "0x14000255b",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000255f",
             "to": "0x140002578",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000255f",
             "to": "0x140002561",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000256b",
             "to": "0x140002578",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x14000256b",
             "to": "0x14000256d",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x22e0",
+            "function_rva": "0x1b80",
             "from": "0x140002587",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2590",
+            "function_rva": "0x1b80",
             "from": "0x14000259b",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025b4",
             "to": "0x140002620",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025b4",
             "to": "0x1400025b6",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025bc",
             "to": "0x140002620",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025bc",
             "to": "0x1400025be",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025da",
             "to": "0x1400025d0",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025da",
             "to": "0x1400025dc",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025e3",
             "to": "0x140009820",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025ee",
             "to": "0x140002605",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025ee",
             "to": "0x1400025f0",
             "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x1400025f9",
             "to": "0x14000acd0",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x14000261b",
             "to": "0x14000a6d0",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x25a0",
+            "function_rva": "0x1b80",
             "from": "0x140002634",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
-            "function_rva": "0x2640",
+            "function_rva": "0x1b80",
             "from": "0x14000264d",
             "to": "0x140002668",
             "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2640",
-            "from": "0x14000264d",
-            "to": "0x14000264f",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2640",
-            "from": "0x140002652",
-            "to": "0x14000a6d0",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2640",
-            "from": "0x140002667",
-            "to": null,
-            "edge_type": "RETURN",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2640",
-            "from": "0x140002678",
-            "to": null,
-            "edge_type": "RETURN",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2680",
-            "from": "0x14000269d",
-            "to": "0x1400026bc",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2680",
-            "from": "0x14000269d",
-            "to": "0x14000269f",
-            "edge_type": "FALLTHROUGH",
             "confidence": "DIRECTLY_VERIFIED"
           }
         ]
       },
       "rizin_cfg_sample": {
-        "functions_queried": 5,
-        "basic_blocks": 19,
-        "direct_branch_edges_checked": 16,
-        "matched_with_capstone": 16,
+        "functions_queried": 20,
+        "basic_blocks": 1379,
+        "direct_branch_edges_checked": 2008,
+        "matched_with_capstone": 2008,
         "unmatched_edges": []
       },
       "status": "CROSS_VALIDATED"
@@ -7907,15 +7907,15 @@
         "ok": true,
         "engine": "capstone",
         "functions_analyzed": 428,
-        "total_edges": 6346,
+        "total_edges": 6637,
         "edge_counts": {
-          "DIRECT_BRANCH": 384,
-          "CONDITIONAL_BRANCH": 1635,
-          "FALLTHROUGH": 2688,
-          "DIRECT_CALL": 873,
-          "INDIRECT_CALL": 203,
-          "INDIRECT_BRANCH": 17,
-          "RETURN": 546
+          "DIRECT_BRANCH": 411,
+          "CONDITIONAL_BRANCH": 1698,
+          "FALLTHROUGH": 2786,
+          "DIRECT_CALL": 910,
+          "INDIRECT_CALL": 207,
+          "INDIRECT_BRANCH": 19,
+          "RETURN": 606
         },
         "indirect_calls_sample": [
           {
@@ -8057,6 +8057,22 @@
           {
             "function_rva": "0x2410",
             "from": "0x40252b",
+            "to": "UNRESOLVED_INDIRECT_TARGET",
+            "operand": "esi",
+            "edge_type": "INDIRECT_CALL",
+            "confidence": "UNKNOWN"
+          },
+          {
+            "function_rva": "0x2580",
+            "from": "0x40266b",
+            "to": "UNRESOLVED_INDIRECT_TARGET",
+            "operand": "dword ptr [0x40f11c]",
+            "edge_type": "INDIRECT_CALL",
+            "confidence": "UNKNOWN"
+          },
+          {
+            "function_rva": "0x2580",
+            "from": "0x402671",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "esi",
             "edge_type": "INDIRECT_CALL",
@@ -8297,22 +8313,6 @@
           {
             "function_rva": "0x4610",
             "from": "0x404625",
-            "to": "UNRESOLVED_INDIRECT_TARGET",
-            "operand": "esi",
-            "edge_type": "INDIRECT_CALL",
-            "confidence": "UNKNOWN"
-          },
-          {
-            "function_rva": "0x4700",
-            "from": "0x404731",
-            "to": "UNRESOLVED_INDIRECT_TARGET",
-            "operand": "dword ptr [0x40f11c]",
-            "edge_type": "INDIRECT_CALL",
-            "confidence": "UNKNOWN"
-          },
-          {
-            "function_rva": "0x4700",
-            "from": "0x404737",
             "to": "UNRESOLVED_INDIRECT_TARGET",
             "operand": "esi",
             "edge_type": "INDIRECT_CALL",
@@ -9031,6 +9031,13 @@
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
+            "function_rva": "0x13b0",
+            "from": "0x401482",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x14b0",
             "from": "0x4014ba",
             "to": "0x4014c2",
@@ -9450,6 +9457,83 @@
             "from": "0x4017e3",
             "to": null,
             "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x4017e7",
+            "to": "0x401c20",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x4017ee",
+            "to": "0x40182b",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x4017ee",
+            "to": "0x4017f0",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x4017f4",
+            "to": "0x4017fb",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x4017f4",
+            "to": "0x4017f6",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x4017f6",
+            "to": "0x404bb2",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x401816",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x401819",
+            "to": "0x401bb0",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x401820",
+            "to": "0x401bb0",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x401826",
+            "to": "0x404c0c",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1650",
+            "from": "0x40182e",
+            "to": "0x404bd0",
+            "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
@@ -11753,99 +11837,14 @@
             "to": "0x402673",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x4025f8",
-            "to": "0x4025fa",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x4025ff",
-            "to": "0x402655",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x4025ff",
-            "to": "0x402601",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x40260c",
-            "to": "0x402690",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x402629",
-            "to": null,
-            "edge_type": "RETURN",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x402630",
-            "to": "0x4026a0",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x402638",
-            "to": null,
-            "edge_type": "RETURN",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x402654",
-            "to": null,
-            "edge_type": "RETURN",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2580",
-            "from": "0x402658",
-            "to": "0x402673",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x2690",
-            "from": "0x402696",
-            "to": "UNRESOLVED_INDIRECT_TARGET",
-            "operand": "dword ptr [ebp + 0xc]",
-            "edge_type": "INDIRECT_CALL",
-            "confidence": "UNKNOWN"
-          },
-          {
-            "function_rva": "0x2690",
-            "from": "0x40269a",
-            "to": null,
-            "edge_type": "RETURN",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x26a0",
-            "from": "0x4026a7",
-            "to": "0x4026d8",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
           }
         ]
       },
       "rizin_cfg_sample": {
-        "functions_queried": 13,
-        "basic_blocks": 80,
-        "direct_branch_edges_checked": 95,
-        "matched_with_capstone": 95,
+        "functions_queried": 20,
+        "basic_blocks": 915,
+        "direct_branch_edges_checked": 1329,
+        "matched_with_capstone": 1329,
         "unmatched_edges": []
       },
       "status": "CROSS_VALIDATED"
@@ -11856,15 +11855,15 @@
         "ok": true,
         "engine": "capstone",
         "functions_analyzed": 95,
-        "total_edges": 714,
+        "total_edges": 746,
         "edge_counts": {
-          "DIRECT_BRANCH": 43,
-          "CONDITIONAL_BRANCH": 173,
-          "FALLTHROUGH": 289,
-          "DIRECT_CALL": 89,
+          "DIRECT_BRANCH": 46,
+          "CONDITIONAL_BRANCH": 178,
+          "FALLTHROUGH": 299,
+          "DIRECT_CALL": 94,
           "INDIRECT_CALL": 33,
           "INDIRECT_BRANCH": 42,
-          "RETURN": 45
+          "RETURN": 54
         },
         "indirect_calls_sample": [
           {
@@ -12331,6 +12330,13 @@
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
+            "function_rva": "0x14a0",
+            "from": "0x1400015de",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x15e0",
             "from": "0x1400015ed",
             "to": "0x140001612",
@@ -12475,6 +12481,13 @@
             "function_rva": "0x1a00",
             "from": "0x140001a57",
             "to": "0x140001a40",
+            "edge_type": "DIRECT_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1a00",
+            "from": "0x140001a64",
+            "to": "0x140002450",
             "edge_type": "DIRECT_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
           },
@@ -13255,6 +13268,20 @@
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
+            "function_rva": "0x1d10",
+            "from": "0x140001ffc",
+            "to": "0x1400021c0",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1d10",
+            "from": "0x14000200c",
+            "to": "0x1400021c0",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x2220",
             "from": "0x140002222",
             "to": null,
@@ -13937,6 +13964,13 @@
             "confidence": "UNKNOWN"
           },
           {
+            "function_rva": "0x2450",
+            "from": "0x1400025e1",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x25f0",
             "from": "0x140002610",
             "to": "0x140002a50",
@@ -14058,6 +14092,13 @@
           {
             "function_rva": "0x2670",
             "from": "0x1400026a9",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2670",
+            "from": "0x1400026ac",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
@@ -14266,6 +14307,41 @@
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
+            "function_rva": "0x2750",
+            "from": "0x1400027af",
+            "to": "0x1400027b1",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2750",
+            "from": "0x1400027b8",
+            "to": "0x1400027a0",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2750",
+            "from": "0x1400027b8",
+            "to": "0x1400027ba",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2750",
+            "from": "0x1400027ba",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2750",
+            "from": "0x1400027bd",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x27c0",
             "from": "0x1400027ce",
             "to": "0x1400027eb",
@@ -14420,6 +14496,20 @@
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
+            "function_rva": "0x27f0",
+            "from": "0x140002846",
+            "to": "0x140002830",
+            "edge_type": "DIRECT_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x27f0",
+            "from": "0x14000284a",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
             "function_rva": "0x2850",
             "from": "0x14000285c",
             "to": "0x140002874",
@@ -14557,6 +14647,34 @@
             "from": "0x1400028f1",
             "to": "0x1400028f3",
             "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2880",
+            "from": "0x1400028fb",
+            "to": "0x1400028e0",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2880",
+            "from": "0x1400028fb",
+            "to": "0x1400028fd",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2880",
+            "from": "0x140002906",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2880",
+            "from": "0x140002909",
+            "to": null,
+            "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
           },
           {
@@ -14702,6 +14820,55 @@
           {
             "function_rva": "0x2910",
             "from": "0x1400029a0",
+            "to": null,
+            "edge_type": "RETURN",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2910",
+            "from": "0x1400029ba",
+            "to": "0x1400029c1",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2910",
+            "from": "0x1400029ba",
+            "to": "0x1400029bc",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2910",
+            "from": "0x1400029bf",
+            "to": "0x14000299f",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2910",
+            "from": "0x1400029bf",
+            "to": "0x1400029c1",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2910",
+            "from": "0x1400029c3",
+            "to": "0x1400029b0",
+            "edge_type": "CONDITIONAL_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2910",
+            "from": "0x1400029c3",
+            "to": "0x1400029c5",
+            "edge_type": "FALLTHROUGH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x2910",
+            "from": "0x1400029cf",
             "to": null,
             "edge_type": "RETURN",
             "confidence": "DIRECTLY_VERIFIED"
@@ -14886,6 +15053,27 @@
             "function_rva": "0x1640",
             "from": "0x1400016ae",
             "to": "0x140002ab0",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1640",
+            "from": "0x1400016b3",
+            "to": "0x140002ac0",
+            "edge_type": "DIRECT_CALL",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1640",
+            "from": "0x1400016bd",
+            "to": "0x140001656",
+            "edge_type": "DIRECT_BRANCH",
+            "confidence": "DIRECTLY_VERIFIED"
+          },
+          {
+            "function_rva": "0x1640",
+            "from": "0x1400016bf",
+            "to": "0x140002b00",
             "edge_type": "DIRECT_CALL",
             "confidence": "DIRECTLY_VERIFIED"
           },
@@ -15513,230 +15701,33 @@
             "to": "0x1400013a6",
             "edge_type": "CONDITIONAL_BRANCH",
             "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001096",
-            "to": "0x14000109c",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010a0",
-            "to": "0x14000112e",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010a0",
-            "to": "0x1400010a6",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010b0",
-            "to": "0x1400010b7",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010b0",
-            "to": "0x1400010b2",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010c4",
-            "to": "0x1400010d6",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010c4",
-            "to": "0x1400010c6",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010d0",
-            "to": "UNRESOLVED_INDIRECT_TARGET",
-            "operand": "qword ptr [rip + 0x267a]",
-            "edge_type": "INDIRECT_CALL",
-            "confidence": "UNKNOWN"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010dd",
-            "to": "0x1400022b0",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400010f9",
-            "to": "0x1400016d0",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001105",
-            "to": "0x1400013b0",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001105",
-            "to": "0x14000110b",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001112",
-            "to": "0x14000111d",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001112",
-            "to": "0x140001114",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001116",
-            "to": "0x140002b40",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x14000112d",
-            "to": null,
-            "edge_type": "RETURN",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x14000113a",
-            "to": "0x140002b10",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x14000114f",
-            "to": "0x140002bf0",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x14000115b",
-            "to": "0x140002b60",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001162",
-            "to": "0x1400013b7",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001162",
-            "to": "0x140001168",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001168",
-            "to": "0x140001d10",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001174",
-            "to": "0x140002b90",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x140001179",
-            "to": "0x140001c90",
-            "edge_type": "DIRECT_CALL",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400011b1",
-            "to": "0x1400011f0",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400011b1",
-            "to": "0x1400011b3",
-            "edge_type": "FALLTHROUGH",
-            "confidence": "DIRECTLY_VERIFIED"
-          },
-          {
-            "function_rva": "0x1020",
-            "from": "0x1400011be",
-            "to": "0x1400011f0",
-            "edge_type": "CONDITIONAL_BRANCH",
-            "confidence": "DIRECTLY_VERIFIED"
           }
         ]
       },
       "rizin_cfg_sample": {
-        "functions_queried": 15,
-        "basic_blocks": 56,
-        "direct_branch_edges_checked": 59,
-        "matched_with_capstone": 58,
-        "unmatched_edges": [
-          {
-            "block_start": "0x1400016ae",
-            "block_end": "0x1400016bf",
-            "edge_kind": "jump",
-            "rizin_target": "0x140001656"
-          }
-        ]
+        "functions_queried": 20,
+        "basic_blocks": 209,
+        "direct_branch_edges_checked": 269,
+        "matched_with_capstone": 269,
+        "unmatched_edges": []
       },
-      "status": "PARTIAL_CONFLICT"
+      "status": "CROSS_VALIDATED"
     },
     "gui_arch_msvc_x64_release": {
       "ok": true,
       "capstone_cfg": {
         "ok": true,
         "engine": "capstone",
-        "functions_analyzed": 1000,
-        "total_edges": 16359,
+        "functions_analyzed": 5948,
+        "total_edges": 51139,
         "edge_counts": {
-          "DIRECT_BRANCH": 1672,
-          "CONDITIONAL_BRANCH": 4032,
-          "FALLTHROUGH": 6774,
-          "DIRECT_CALL": 2685,
-          "INDIRECT_CALL": 91,
-          "INDIRECT_BRANCH": 31,
-          "RETURN": 1074
+          "DIRECT_BRANCH": 7648,
+          "CONDITIONAL_BRANCH": 13556,
+          "FALLTHROUGH": 19932,
+          "DIRECT_CALL": 6091,
+          "INDIRECT_CALL": 378,
+          "INDIRECT_BRANCH": 194,
+          "RETURN": 3340
         },
         "indirect_calls_sample": [
           {
@@ -19682,13 +19673,13 @@
         ]
       },
       "rizin_cfg_sample": {
-        "functions_queried": 0,
-        "basic_blocks": 0,
-        "direct_branch_edges_checked": 0,
-        "matched_with_capstone": 0,
+        "functions_queried": 20,
+        "basic_blocks": 826,
+        "direct_branch_edges_checked": 1248,
+        "matched_with_capstone": 1248,
         "unmatched_edges": []
       },
-      "status": "SINGLE_ENGINE_EVIDENCE"
+      "status": "CROSS_VALIDATED"
     }
   }
 }

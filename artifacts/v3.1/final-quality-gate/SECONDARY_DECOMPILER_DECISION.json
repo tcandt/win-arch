@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T10:16:08.618101+00:00",
+  "generated_at": "2026-12-02T11:11:30.975787+00:00",
   "current_provider": "Avast RetDec v5.0 (tools/retdec/bin/retdec-decompiler.exe)",
   "observed_runtime_blocker": "Imports libcrypto-1_1-x64.dll (OpenSSL 1.1 EOL), absent on modern Windows; exits 0xC0000135.",
   "retdec_pe_imports": [

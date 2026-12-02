@@ -1,10 +1,10 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2026-12-02T10:17:38.536101+00:00",
+  "generated_at": "2026-12-02T11:12:19.180628+00:00",
   "version": "3.1.0",
   "branch": "feat/win-arch-3.1",
-  "source_commit": "a81df11bb1fdbdc7d7f752b38a800838d375c11e",
-  "build_commit": "a81df11bb1fdbdc7d7f752b38a800838d375c11e",
+  "source_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+  "build_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
   "overall_release_status": "RELEASE_CANDIDATE",
   "release_promotion_blockers": [
     "Clean Windows VM / Sandbox verification: AVAILABLE_NOT_LAUNCHED on developer workstation (standalone execution verified from isolated Unicode temp directory with .venv stripped from PATH).",
@@ -15,13 +15,13 @@
   "binaries": {
     "portable_mcp_exe": {
       "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
-      "size_bytes": 116912192,
-      "sha256": "f291a5d1362133d0f7f1bcff5561b2794815defcd7736d34a25652d2fb0f6139"
+      "size_bytes": 116913711,
+      "sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf"
     },
     "isolated_emulator_worker": {
       "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\winarch-emulator.exe",
       "size_bytes": 29972705,
-      "sha256": "ffd5b89c1f17cbd2c44bb4e73330665fd23e1386161062176a102d66c8325460"
+      "sha256": "9c32ed8a1f115087f90a1b13f48d29abb9e855f871af3453b830b0e6009ff1ed"
     }
   },
   "unit_tests": {
@@ -32,7 +32,7 @@
     "exit_code": 0,
     "wrapper_exit_code": null,
     "ran": 108,
-    "duration_seconds": 43.765,
+    "duration_seconds": 44.474,
     "passed": 108,
     "skipped": 0,
     "failures": 0,
@@ -52,7 +52,7 @@
     "unique_tools_contract_only": 3,
     "unique_tools_contract_verified_any": 30,
     "unique_tools_output_validated": 24,
-    "unique_tools_cross_validated": 0,
+    "unique_tools_cross_validated": 6,
     "unique_tools_unavailable": 1,
     "unique_tools_source_mode_only": 2,
     "unique_tools_not_tested": 0,
@@ -213,7 +213,14 @@
         "wa_vmp_devirt",
         "wa_yara_scan"
       ],
-      "cross_validated": [],
+      "cross_validated": [
+        "wa_analyze_cpp_classes",
+        "wa_disassemble",
+        "wa_emulate_slice",
+        "wa_ghidra_export_c",
+        "wa_ghidra_query",
+        "wa_rizin_analyze"
+      ],
       "unavailable": [
         "wa_retdec_decompile"
       ],
@@ -230,7 +237,7 @@
       "status": "VERIFIED",
       "summary": {
         "unit_tests": "108/108 PASS (exit_code=0)",
-        "rc_closure_contradictions_diagnosed": 5
+        "rc_closure_contradictions_diagnosed": 6
       }
     },
     "FQ02_Large_Binary_Full_Decompilation": {
@@ -259,7 +266,7 @@
       "summary": {
         "pe64_hierarchy_rtti_on": "5/5 (direct=5, transitive=2, total=7, vftables=8)",
         "pe32_pe64_parity": true,
-        "type_checks": 4
+        "type_checks": 6
       }
     },
     "FQ05_GUI_Architecture_Benchmark": {
@@ -294,6 +301,7 @@
         "unique_contract_only": 3,
         "unique_source_mode_only": 2,
         "unique_unavailable": 1,
+        "unique_cross_validated": 6,
         "core_operational": 17
       }
     },

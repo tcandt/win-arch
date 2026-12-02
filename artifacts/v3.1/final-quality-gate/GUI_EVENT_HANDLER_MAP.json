@@ -61,10 +61,10 @@
     },
     {
       "component": "WindowProc (StatusPanelWndProc via WNDCLASSEXW)",
-      "discovered_rva": null,
+      "discovered_rva": "0x9f80",
       "api_source": "USER32.dll!RegisterClassExW",
-      "in_ghidra_inventory": false,
-      "verification_status": "INFERRED"
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
     },
     {
       "component": "INI Configuration Read/Write (IniConfigStore)",

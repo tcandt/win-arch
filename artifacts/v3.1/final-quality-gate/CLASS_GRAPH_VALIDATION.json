@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T09:25:37.878430+00:00",
+  "generated_at": "2026-12-02T10:33:38.181090+00:00",
   "schema_version": "2.0",
   "fixtures": {
     "pe64_class_hierarchy_rtti_on": {
@@ -644,7 +644,7 @@
             "edge_kind": "DIRECT",
             "is_direct": true,
             "is_virtual_base": false,
-            "inheritance_style": "multiple_nonvirtual",
+            "inheritance_style": "single_nonvirtual",
             "mdisp": 0,
             "pdisp": -1,
             "vdisp": 0,
@@ -996,7 +996,7 @@
             "edge_kind": "DIRECT",
             "is_direct": true,
             "is_virtual_base": false,
-            "inheritance_style": "multiple_nonvirtual",
+            "inheritance_style": "single_nonvirtual",
             "mdisp": 0,
             "pdisp": -1,
             "vdisp": 0,

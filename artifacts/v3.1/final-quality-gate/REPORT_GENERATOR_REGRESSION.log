@@ -9,6 +9,6 @@ test_utf16_le_and_crlf_double_cr_do_not_mutate_file_or_fail_ok (tests.test_repor
 test_utf8_lf_pass_with_exit_code_zero (tests.test_reporting_integrity.ReportingIntegrityTests.test_utf8_lf_pass_with_exit_code_zero) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.023s
+Ran 8 tests in 0.027s
 
 OK

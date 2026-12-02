@@ -1,32 +1,35 @@
 {
-  "checked_at": "2026-12-02T10:17:38.209618+00:00",
+  "checked_at": "2026-12-02T11:12:18.906403+00:00",
   "branch": "feat/win-arch-3.1",
-  "head_commit": "a81df11bb1fdbdc7d7f752b38a800838d375c11e",
-  "reported_source_commit": "a81df11bb1fdbdc7d7f752b38a800838d375c11e",
-  "build_commit": "a81df11bb1fdbdc7d7f752b38a800838d375c11e",
+  "head_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+  "reported_source_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+  "build_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
   "source_build_commit_mismatch": false,
   "reported_commit_mismatch": false,
   "dirty_src_or_test_files": [],
   "working_tree_clean_for_core": true,
   "build_artifact": {
     "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
-    "size_bytes": 116912192,
-    "sha256": "f291a5d1362133d0f7f1bcff5561b2794815defcd7736d34a25652d2fb0f6139",
-    "mtime_utc": "2026-12-02T10:06:04.198116+00:00"
+    "size_bytes": 116913711,
+    "sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf",
+    "mtime_utc": "2026-12-02T11:07:01.085359+00:00"
   },
   "baseline_rc_closure_commit": "0044955",
   "commit_history_since_rc_closure": [
+    "5b3c6c8 fix(fq): read rc_closure_contradictions_diagnosed dynamically from REPORT_CONSISTENCY_AUDIT.json",
+    "bb342d8 fix(fq): fix x64 WndProc callback window, uncapped FQ06 CV/CFG, canonical reporting parity, and FQ04/07/08 gaps",
+    "0f28aaa chore(fq): finalize v3.1 final quality gate artifacts and provenance",
     "a81df11 feat(fq): fix report consistency, add checkpoint/resume, callback seeds, canonical PE32/64 class graph, full instruction/CFG CV, and semantic benchmarks"
   ],
   "build_provenance": {
-    "build_commit": "a81df11bb1fdbdc7d7f752b38a800838d375c11e",
-    "timestamp_utc": "2026-12-02T10:06:32.577370+00:00",
-    "exe_path": "dist-v3.1\\winarch-mcp.exe",
-    "exe_size_bytes": 116912192,
-    "exe_sha256": "f291a5d1362133d0f7f1bcff5561b2794815defcd7736d34a25652d2fb0f6139",
-    "emulator_path": "tools\\winarch-emulator.exe",
+    "build_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+    "timestamp_utc": "2026-12-02T11:07:04.999031+00:00",
+    "exe_path": "dist-v3.1\\\\winarch-mcp.exe",
+    "exe_size_bytes": 116913711,
+    "exe_sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf",
+    "emulator_path": "tools\\\\winarch-emulator.exe",
     "emulator_size_bytes": 29972705,
-    "emulator_sha256": "ffd5b89c1f17cbd2c44bb4e73330665fd23e1386161062176a102d66c8325460"
+    "emulator_sha256": "9c32ed8a1f115087f90a1b13f48d29abb9e855f871af3453b830b0e6009ff1ed"
   },
   "ci_workflow": {
     "path": ".github/workflows/ci.yml",
@@ -38,15 +41,15 @@
     "main_executable": [
       {
         "path": "dist-v3.1/winarch-mcp.exe",
-        "size_bytes": 116912192,
-        "sha256": "f291a5d1362133d0f7f1bcff5561b2794815defcd7736d34a25652d2fb0f6139"
+        "size_bytes": 116913711,
+        "sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf"
       }
     ],
     "worker_executables": [
       {
         "path": "tools/winarch-emulator.exe",
         "size_bytes": 29972705,
-        "sha256": "ffd5b89c1f17cbd2c44bb4e73330665fd23e1386161062176a102d66c8325460"
+        "sha256": "9c32ed8a1f115087f90a1b13f48d29abb9e855f871af3453b830b0e6009ff1ed"
       }
     ],
     "locks_and_config": [
@@ -199,7 +202,7 @@
       {
         "path": "benchmarks/bin/semantic_bench_msvc_x64.dll",
         "size_bytes": 104960,
-        "sha256": "4b2f8e794f967b7b4b33d5705d4a9ccbf0faeb2424c60a58bc335bb94482d45c"
+        "sha256": "adfc73f8c787112b20c436345424d7163bfa978824037df90bfab12feeecb44e"
       },
       {
         "path": "benchmarks/bin/semantic_bench_msvc_x64.exe",

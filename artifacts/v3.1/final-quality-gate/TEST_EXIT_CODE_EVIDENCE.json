@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T08:54:15.828805+00:00",
+  "generated_at": "2026-12-02T11:07:07.439422+00:00",
   "direct_python_regression_run": {
     "command": [
       "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\.venv\\Scripts\\python.exe",
@@ -9,7 +9,7 @@
       "-v"
     ],
     "python_exit_code": 0,
-    "duration_seconds": 0.183,
+    "duration_seconds": 0.201,
     "parsed": {
       "log_file": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate\\REPORT_GENERATOR_REGRESSION.log",
       "exists": true,
@@ -18,7 +18,7 @@
       "exit_code": 0,
       "wrapper_exit_code": null,
       "ran": 8,
-      "duration_seconds": 0.023,
+      "duration_seconds": 0.027,
       "passed": 8,
       "skipped": 0,
       "failures": 0,
@@ -40,7 +40,7 @@
       "exit_code": 1,
       "wrapper_exit_code": 1,
       "ran": 8,
-      "duration_seconds": 0.022,
+      "duration_seconds": 0.023,
       "passed": 8,
       "skipped": 0,
       "failures": 0,
