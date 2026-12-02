@@ -345,8 +345,9 @@ def main() -> None:
 
     vcvars64 = find_vs_vcvars64()
     raw_dll = recon_dir / "ghidra_raw.dll"
-    raw_cmd = f'call "{vcvars64}" >nul && cl /nologo /TC /LD /Fe:"{raw_dll}" "{raw_c_path}"'
-    raw_proc = subprocess.run(raw_cmd, shell=True, capture_output=True, text=True)
+    raw_obj = recon_dir / "ghidra_raw_combined.obj"
+    raw_cmd = f'call "{vcvars64}" >nul && cl /nologo /TC /LD /Fo:"{raw_obj}" /Fe:"{raw_dll}" "{raw_c_path}"'
+    raw_proc = subprocess.run(raw_cmd, shell=True, cwd=str(recon_dir), capture_output=True, text=True)
     raw_compile_ok = raw_proc.returncode == 0
 
     # Mechanical C reconstruction (NO copying of original source!):
@@ -431,8 +432,9 @@ def main() -> None:
     adapted_c_path.write_text(adapted_tu, encoding="utf-8")
 
     recon_dll = recon_dir / "reconstructed_semantic_x64.dll"
-    adapt_cmd = f'call "{vcvars64}" >nul && cl /nologo /TC /O2 /LD /Fe:"{recon_dll}" "{adapted_c_path}"'
-    adapt_proc = subprocess.run(adapt_cmd, shell=True, capture_output=True, text=True)
+    adapt_obj = recon_dir / "ghidra_mechanically_adapted.obj"
+    adapt_cmd = f'call "{vcvars64}" >nul && cl /nologo /TC /O2 /LD /Fo:"{adapt_obj}" /Fe:"{recon_dll}" "{adapted_c_path}"'
+    adapt_proc = subprocess.run(adapt_cmd, shell=True, cwd=str(recon_dir), capture_output=True, text=True)
     recon_compile_ok = adapt_proc.returncode == 0
     recon_cdll = ctypes.CDLL(str(recon_dll)) if recon_compile_ok and recon_dll.is_file() else None
 

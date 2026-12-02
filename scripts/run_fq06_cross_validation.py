@@ -69,9 +69,13 @@ def main() -> None:
             "ghidra_decompile": gh_res,
         }
 
+        rz_inv_funcs: list[dict[str, Any]] = []
+        if rz_funcs.get("full_inventory_path") and Path(rz_funcs["full_inventory_path"]).is_file():
+            rz_inv_funcs = json.loads(Path(rz_funcs["full_inventory_path"]).read_text(encoding="utf-8"))
+
         sample_cv = cross_validate_instructions(phases, sp)
-        full_cv = full_cross_validate_instructions(exe, sp, rizin_bin=rizin_bin)
-        cfg_cv = cross_validate_cfg(exe, sp, inv_funcs, rizin_bin=rizin_bin, rizin_sample_functions=20)
+        full_cv = full_cross_validate_instructions(exe, sp, rizin_bin=rizin_bin, max_exec_bytes=0)
+        cfg_cv = cross_validate_cfg(exe, sp, inv_funcs, rizin_bin=rizin_bin, rizin_sample_functions=20, rizin_functions=rz_inv_funcs)
         fn_cv = cross_validate_functions(phases, sp)
 
         sample_insn_results[name] = sample_cv
@@ -81,6 +85,14 @@ def main() -> None:
 
         for d in full_cv.get("confirmed_mismatches", []):
             disagreements_all.append({"fixture": name, "scope": "instruction", **d})
+        for d in full_cv.get("representation_differences", [])[:15]:
+            disagreements_all.append({"fixture": name, "scope": "instruction_representation_sample", **d})
+        for d in full_cv.get("ambiguous_results", [])[:15]:
+            disagreements_all.append({"fixture": name, "scope": "instruction_ambiguous_sample", **d})
+        for d in full_cv.get("unresolved_results", [])[:15]:
+            disagreements_all.append({"fixture": name, "scope": "instruction_unresolved_sample", **d})
+        for d in cfg_cv.get("rizin_cfg_sample", {}).get("unmatched_edges", []):
+            disagreements_all.append({"fixture": name, "scope": "cfg_edge", "classification": "CFG_EDGE_DISAGREEMENT", **d})
         for d in fn_cv.get("disagreements", []):
             disagreements_all.append({"fixture": name, "scope": "function_boundary", **d})
 
@@ -92,6 +104,7 @@ def main() -> None:
                 "engines": full_cv.get("independent_engines"),
                 "total_executable_bytes": full_cv.get("total_executable_bytes"),
                 "scanned_executable_bytes": full_cv.get("scanned_executable_bytes"),
+                "truncated": full_cv.get("truncated", False),
                 "byte_coverage_ratio": round(
                     full_cv.get("scanned_executable_bytes", 0) / max(1, full_cv.get("total_executable_bytes", 1)), 4
                 ),
@@ -139,8 +152,16 @@ def main() -> None:
     (OUT_DIR / "DISAGREEMENT_CLASSIFICATION.json").write_text(
         json.dumps({
             "generated_at": datetime.now(timezone.utc).isoformat(),
-            "taxonomy": ["CONFIRMED_MISMATCH", "REPRESENTATION_DIFFERENCE", "CODE_DATA_AMBIGUITY", "ANALYSIS_SCOPE_DIFFERENCE", "AMBIGUOUS", "UNRESOLVED"],
-            "total_disagreements_recorded": len(disagreements_all),
+            "taxonomy": ["CONFIRMED_MISMATCH", "REPRESENTATION_DIFFERENCE", "CODE_DATA_AMBIGUITY", "ANALYSIS_SCOPE_DIFFERENCE", "CFG_EDGE_DISAGREEMENT", "AMBIGUOUS", "UNRESOLVED"],
+            "totals_by_category": {
+                "confirmed_instruction_mismatches": sum(c["full_profile"]["confirmed_mismatches_count"] for c in coverage_summary),
+                "representation_differences": sum(c["full_profile"]["representation_differences_count"] for c in coverage_summary),
+                "ambiguous_or_code_data": sum(c["full_profile"]["ambiguous_results_count"] for c in coverage_summary),
+                "unresolved_instructions": sum(c["full_profile"]["unresolved_results_count"] for c in coverage_summary),
+                "cfg_unmatched_edges": sum(len(cfg_results[c["fixture"]]["rizin_cfg_sample"]["unmatched_edges"]) for c in coverage_summary),
+                "function_boundary_overlaps": sum(c["function_crosscheck"]["range_overlaps"] for c in coverage_summary),
+            },
+            "sampled_and_exact_items_recorded": len(disagreements_all),
             "items": disagreements_all,
         }, indent=2),
         encoding="utf-8",

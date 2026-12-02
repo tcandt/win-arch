@@ -17,7 +17,7 @@ def extract_capstone_cfg_edges(
     addr_space: BinaryAddressSpace,
     functions: list[dict[str, Any]],
     *,
-    max_functions: int = 1000,
+    max_functions: int = 0,
 ) -> dict[str, Any]:
     """Extract typed CFG edges from Capstone over discovered function ranges without fabricating indirect targets."""
     if addr_space.architecture not in {"x86", "x64"}:
@@ -28,6 +28,7 @@ def extract_capstone_cfg_edges(
         capstone.CS_MODE_64 if addr_space.bitness == 64 else capstone.CS_MODE_32,
     )
     md.detail = True
+    md.skipdata = True
 
     edge_counts: dict[str, int] = {
         "DIRECT_BRANCH": 0,
@@ -42,7 +43,8 @@ def extract_capstone_cfg_edges(
     indirect_calls: list[dict[str, Any]] = []
     functions_analyzed = 0
 
-    for fn in functions[:max_functions]:
+    iter_funcs = functions if max_functions <= 0 else functions[:max_functions]
+    for fn in iter_funcs:
         if fn.get("is_external"):
             continue
         rva_raw = fn.get("rva")
@@ -54,12 +56,18 @@ def extract_capstone_cfg_edges(
             prov = addr_space.resolve_rva(rva)
             if not prov.get("executable"):
                 continue
-            code = addr_space.read_mapped_bytes(prov, min(size, 65536))
+            base_va = int(prov["va"], 16)
+            span = size
+            end_raw = fn.get("end_address")
+            if end_raw:
+                end_int = int(str(end_raw), 16) if isinstance(end_raw, str) else int(end_raw)
+                if end_int >= base_va:
+                    span = max(span, end_int - base_va + 1)
+            code = addr_space.read_mapped_bytes(prov, min(span, 65536))
         except Exception:
             continue
 
         functions_analyzed += 1
-        base_va = int(prov["va"], 16)
         insns = list(md.disasm(code, base_va))
         for idx, ins in enumerate(insns):
             mnem = ins.mnemonic.lower()
@@ -169,9 +177,10 @@ def cross_validate_cfg(
     *,
     rizin_bin: Path | None = None,
     rizin_sample_functions: int = 20,
+    rizin_functions: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Cross-validate Capstone CFG edges against Rizin `agj` CFG blocks on sampled/discovered functions."""
-    cap_cfg = extract_capstone_cfg_edges(addr_space, functions)
+    """Cross-validate Capstone CFG edges against Rizin `afbj` CFG blocks on sampled/discovered functions."""
+    cap_cfg = extract_capstone_cfg_edges(addr_space, functions, max_functions=0)
     rz_checked = 0
     rz_blocks = 0
     rz_edges_total = 0
@@ -179,13 +188,19 @@ def cross_validate_cfg(
     rz_mismatches: list[dict[str, Any]] = []
 
     if rizin_bin and rizin_bin.is_file():
-        # Query Rizin agj for up to rizin_sample_functions non-external user functions in a single Rizin session
+        rz_vas = {
+            int(rf["offset"]) for rf in (rizin_functions or []) if isinstance(rf.get("offset"), int)
+        }
         non_ext = [
             f for f in functions
             if not f.get("is_external") and f.get("rva") and int(f.get("size", 0) or 0) > 0
         ]
-        # Prioritize user_candidate / export_or_entry
-        non_ext.sort(key=lambda f: (0 if f.get("category") in {"export_or_entry", "user_candidate"} else 1, int(str(f["rva"]), 16)))
+        # Prioritize user_candidate / export_or_entry that Rizin also discovered when available
+        non_ext.sort(key=lambda f: (
+            0 if (not rz_vas or (addr_space.image_base + int(str(f["rva"]), 16)) in rz_vas) else 1,
+            0 if f.get("category") in {"export_or_entry", "user_candidate"} else 1,
+            -int(f.get("size", 0) or 0),
+        ))
         selected = non_ext[:rizin_sample_functions]
         if selected:
             cmds = ["aaa"]

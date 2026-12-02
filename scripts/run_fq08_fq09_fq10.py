@@ -268,6 +268,18 @@ def main() -> None:
             else:
                 status = "CONTRACT_VERIFIED" if (not is_err and isinstance(sc, dict)) else f"FAILED (isError={is_err})"
 
+            cv_ok = False
+            if status == "VERIFIED_OPERATIONAL":
+                if tname == "wa_auto_analyze":
+                    cv_phase = (sc.get("phases") or {}).get("cross_validation") or {}
+                    cv_ok = bool(sc.get("cross_validation") or cv_phase or "cross_validation" in (sc.get("phases_completed") or []))
+                elif tname in {"wa_disassemble", "wa_rizin_analyze", "wa_ghidra_query", "wa_ghidra_export_c"}:
+                    cv_ok = (OUT_DIR / "CROSS_VALIDATION_COVERAGE.json").is_file()
+                elif tname == "wa_analyze_cpp_classes":
+                    cv_ok = (OUT_DIR / "CLASS_GRAPH_VALIDATION.json").is_file()
+                elif tname == "wa_emulate_slice":
+                    cv_ok = (OUT_DIR / "SEMANTIC_VALIDATION_RESULTS.json").is_file()
+
             rec: dict[str, Any] = {
                 "tool": tname,
                 "classification": TOOL_CLASSIFICATION.get(tname, "unknown"),
@@ -278,6 +290,7 @@ def main() -> None:
                 "error_code": err_code,
                 "status": status,
                 "output_validated": (status == "VERIFIED_OPERATIONAL"),
+                "cross_validated": cv_ok,
             }
             if tname in {"wa_decompile_apk", "wa_unpack_apk_resources"} and ok_val:
                 rec["apk_output_dir"] = sc.get("output_dir")

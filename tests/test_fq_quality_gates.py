@@ -70,6 +70,13 @@ class FQQualityGateTests(unittest.TestCase):
         self.assertIn("0x1000", init_rvas) # ??__Eg_controller@@YAXXZ
         self.assertIn("0xe210", init_rvas) # ??__Fg_controller@@YAXXZ
 
+        gui_arch_x64 = BENCH_BIN / "gui_arch_msvc_x64_release.exe"
+        if gui_arch_x64.is_file():
+            res64 = discover_validated_function_seeds(gui_arch_x64)
+            self.assertTrue(res64["ok"])
+            roles64 = {c["callback_role"] for c in res64["callbacks"]}
+            self.assertTrue({"DialogProc", "ThreadProc", "TimerProc", "WindowProcStruct"}.issubset(roles64), roles64)
+
     def test_full_instruction_cross_validation_and_cfg_edges(self) -> None:
         exe = BENCH_BIN / "native_core_msvc_x64_release.exe"
         if not exe.is_file():
@@ -83,6 +90,14 @@ class FQQualityGateTests(unittest.TestCase):
         cfg_res = extract_capstone_cfg_edges(sp, [{"rva": "0x1620", "size": 64, "is_external": False}])
         self.assertTrue(cfg_res["ok"])
         self.assertGreaterEqual(cfg_res["edge_counts"]["RETURN"], 1)
+
+        # Non-contiguous function body (size < end - start + 1) must still decode tail jmp edge
+        clang_exe = BENCH_BIN / "native_core_clang_x64_release.exe"
+        if clang_exe.is_file():
+            csp = BinaryAddressSpace.from_file(clang_exe)
+            ccfg = extract_capstone_cfg_edges(csp, [{"rva": "0x1640", "end_address": "1400016c4", "size": 119, "is_external": False}])
+            self.assertTrue(ccfg["ok"])
+            self.assertGreaterEqual(ccfg["edge_counts"]["DIRECT_BRANCH"], 2)
 
 
 if __name__ == "__main__":

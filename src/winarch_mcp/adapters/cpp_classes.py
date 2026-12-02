@@ -103,6 +103,17 @@ def _canonical_graph_payload(
 ) -> dict[str, Any]:
     classes_sorted = sorted(classes, key=lambda c: c["name"])
     edges_sorted = sorted(edges, key=lambda e: (e["derived"], e["edge_kind"], e["base"]))
+    direct_bases_per_derived: dict[str, int] = {}
+    for e in edges_sorted:
+        if e["edge_kind"] == "DIRECT":
+            direct_bases_per_derived[e["derived"]] = direct_bases_per_derived.get(e["derived"], 0) + 1
+    for e in edges_sorted:
+        if e["is_virtual_base"]:
+            e["inheritance_style"] = "virtual"
+        elif direct_bases_per_derived.get(e["derived"], 0) > 1:
+            e["inheritance_style"] = "multiple_nonvirtual"
+        else:
+            e["inheritance_style"] = "single_nonvirtual"
     concrete_count = sum(1 for c in classes_sorted if c.get("has_complete_object_locator"))
     base_only_count = sum(1 for c in classes_sorted if not c.get("has_complete_object_locator"))
     direct_edges = sum(1 for e in edges_sorted if e["edge_kind"] == "DIRECT")

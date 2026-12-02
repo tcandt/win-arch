@@ -310,7 +310,7 @@ def full_cross_validate_instructions(
     *,
     rizin_bin: Path | None = None,
     llvm_objdump_bin: str | None = None,
-    max_exec_bytes: int = 512_000,
+    max_exec_bytes: int = 0,
 ) -> dict[str, Any]:
     """FULL_CROSS_VALIDATION profile across entire executable sections using Capstone, Rizin, and LLVM objdump."""
     if addr_space.architecture not in {"x86", "x64"}:
@@ -331,7 +331,7 @@ def full_cross_validate_instructions(
     padding_bytes = 0
     skipdata_bytes = 0
 
-    budget_left = max_exec_bytes
+    budget_left = max_exec_bytes if max_exec_bytes > 0 else total_executable_bytes
     for sec in exec_sections:
         if budget_left <= 0:
             break
@@ -379,6 +379,7 @@ def full_cross_validate_instructions(
     total_comparable = len(comparable)
     total_compared = 0
     matched = 0
+    rep_diff_count = 0
     confirmed_mismatches: list[dict[str, Any]] = []
     representation_diffs: list[dict[str, Any]] = []
     unresolved_results: list[dict[str, Any]] = []
@@ -419,6 +420,7 @@ def full_cross_validate_instructions(
                     and o_mnem in {"lock", "rep", "repe", "repz", "repne", "repnz", "data16", "bnd", "notrack"}
                     and c_bytes.startswith(o_bytes)
                 ):
+                    rep_diff_count += 1
                     if len(representation_diffs) < 200:
                         representation_diffs.append({
                             "category": "standalone_prefix_split",
@@ -455,6 +457,7 @@ def full_cross_validate_instructions(
             if c_mnem == o_mnem:
                 pass
             elif _norm_mnemonic(c_mnem) == _norm_mnemonic(o_mnem):
+                rep_diff_count += 1
                 if len(representation_diffs) < 200:
                     representation_diffs.append({
                         "category": "instruction_mnemonic_alias",
@@ -465,6 +468,7 @@ def full_cross_validate_instructions(
                         "other_mnemonic": o_mnem,
                     })
             elif c_mnem in o_disasm.lower() or o_mnem in (c_mnem + " " + ins["op_str"]).lower():
+                rep_diff_count += 1
                 if len(representation_diffs) < 200:
                     representation_diffs.append({
                         "category": "instruction_prefix_syntax",
@@ -479,6 +483,7 @@ def full_cross_validate_instructions(
                 c_root = _norm_mnemonic(c_mnem.rstrip("bwlq"))
                 o_root = _norm_mnemonic(o_mnem.rstrip("bwlq"))
                 if c_root == o_root:
+                    rep_diff_count += 1
                     if len(representation_diffs) < 200:
                         representation_diffs.append({
                             "category": "width_suffix_alias",
@@ -522,12 +527,14 @@ def full_cross_validate_instructions(
     status = "CONFLICTING" if confirmed_mismatches else (
         "CROSS_VALIDATED" if (len(engines_used) >= 2 and matched > 0) else "SINGLE_ENGINE_EVIDENCE"
     )
+    scanned_bytes = sum(sz for _, sz in scan_ranges)
     return {
         "profile": "FULL_CROSS_VALIDATION",
         "status": status,
         "independent_engines": engines_used,
         "total_executable_bytes": total_executable_bytes,
-        "scanned_executable_bytes": sum(sz for _, sz in scan_ranges),
+        "scanned_executable_bytes": scanned_bytes,
+        "truncated": scanned_bytes < total_executable_bytes,
         "padding_or_alignment_bytes": padding_bytes,
         "skipdata_bytes": skipdata_bytes,
         "total_discovered_instructions": total_discovered,
@@ -535,7 +542,7 @@ def full_cross_validate_instructions(
         "total_compared_instructions": total_compared,
         "matched_instructions": matched,
         "confirmed_mismatches_count": len(confirmed_mismatches),
-        "representation_differences_count": len(representation_diffs),
+        "representation_differences_count": rep_diff_count,
         "ambiguous_results_count": len(ambiguous_items),
         "unresolved_results_count": len(unresolved_results),
         "confirmed_mismatches": confirmed_mismatches[:100],

@@ -109,7 +109,7 @@ def parse_unittest_execution(
     ran = int(m_ran.group(1)) if m_ran else 0
     dur = float(m_ran.group(2)) if m_ran else 0.0
 
-    # Strip trailing whitespace on each line cleanly
+    # Strip trailing whitespace on each line cleanly; scan all lines so both OK and FAILED in a malformed log are detected
     lines = [ln.strip() for ln in txt.splitlines()]
     ok_match = None
     fail_match = None
@@ -118,12 +118,12 @@ def parse_unittest_execution(
             m = re.fullmatch(r"OK(?:\s*\(([^)]+)\))?", ln)
             if m:
                 ok_match = m
-                break
+                continue
         if fail_match is None:
             m = re.fullmatch(r"FAILED\s*\(([^)]+)\)", ln)
             if m:
                 fail_match = m
-                break
+                continue
 
     skipped = failures = errors = 0
     if ok_match and ok_match.group(1):
@@ -472,7 +472,7 @@ def audit_report_consistency(
             "detail": "unit_tests lacks independent process exit_code evidence.",
         })
 
-    # Gate B / RTTI edge count parity between JSON and Markdown
+    # Gate B / RTTI edge count parity between JSON and Markdown (legacy RC + canonical FQ04)
     gates = report_json.get("gates", {})
     gate_b = gates.get("Gate_B_PE64_Cpp_Class_Graph", {}).get("summary", {})
     json_rtti = str(gate_b.get("pe64_hierarchy_rtti_on", ""))
@@ -487,10 +487,40 @@ def audit_report_consistency(
                 "detail": f"JSON reports edges={json_edges} while Markdown reports {m_md_edges.group(1)} edges.",
             })
 
-    # Gate D / Unique tool vs call count check
+    # Canonical FQ v2.0 JSON vs Markdown parity checks
+    if report_md is not None and "overall_release_status" in report_json:
+        rel_dec = str(report_json["overall_release_status"])
+        m_md_dec = re.search(r"\*\*Release Decision\*\*:\s*`([^`]+)`", report_md)
+        if m_md_dec and m_md_dec.group(1) != rel_dec:
+            findings.append({
+                "id": "JSON_VS_MD_RELEASE_DECISION_MISMATCH",
+                "severity": "critical",
+                "detail": f"JSON overall_release_status={rel_dec} while Markdown reports {m_md_dec.group(1)}.",
+            })
+        m_md_ut = re.search(r"\*\*Unit Test Suite\*\*:\s*\*\*`(\d+)/(\d+)\s+([A-Z_]+)`\*\*", report_md)
+        if m_md_ut:
+            md_passed, md_ran, md_verdict = int(m_md_ut.group(1)), int(m_md_ut.group(2)), m_md_ut.group(3)
+            if md_passed != passed or md_ran != ran or md_verdict != str(ut.get("verdict", "")):
+                findings.append({
+                    "id": "JSON_VS_MD_UNIT_TEST_MISMATCH",
+                    "severity": "critical",
+                    "detail": f"JSON unit_tests={passed}/{ran} {ut.get('verdict')} while Markdown reports {md_passed}/{md_ran} {md_verdict}.",
+                })
+        fq04_rtti = str(gates.get("FQ04_Class_Graph_And_Type_Recovery", {}).get("summary", {}).get("pe64_hierarchy_rtti_on", ""))
+        m_fq04_tot = re.search(r"total=(\d+)", fq04_rtti)
+        m_md_fq04 = re.search(r"`FQ04_Class_Graph_And_Type_Recovery`[^\n]*?total=(\d+)", report_md)
+        if m_fq04_tot and m_md_fq04 and int(m_fq04_tot.group(1)) != int(m_md_fq04.group(1)):
+            findings.append({
+                "id": "JSON_VS_MD_INHERITANCE_EDGE_MISMATCH",
+                "severity": "high",
+                "detail": f"FQ04 JSON total={m_fq04_tot.group(1)} while Markdown reports total={m_md_fq04.group(1)}.",
+            })
+
+    # Gate D / FQ08 Unique tool vs call count check
     gate_d = gates.get("Gate_D_Portable_30_Tool_Runtime", {}).get("summary", {})
     if tool_matrix is not None:
-        summary = summarize_unique_tools(tool_matrix.get("results", []))
+        raw_rows = tool_matrix.get("results") if "results" in tool_matrix else tool_matrix.get("raw_call_records", [])
+        summary = summarize_unique_tools(raw_rows)
         json_op = gate_d.get("verified_operational_calls")
         if json_op is not None and json_op != summary["unique_tools_operational_verified"]:
             findings.append({
@@ -501,6 +531,17 @@ def audit_report_consistency(
                     f"{summary['unique_tools_operational_verified']} (duplicates={list(summary['duplicate_tool_calls'].keys())})."
                 ),
             })
+        tsum_json = report_json.get("tool_summary")
+        if isinstance(tsum_json, dict) and tsum_json:
+            if tsum_json.get("unique_tools_operational_verified") != summary["unique_tools_operational_verified"]:
+                findings.append({
+                    "id": "TOOL_SUMMARY_OP_COUNT_MISMATCH",
+                    "severity": "high",
+                    "detail": (
+                        f"tool_summary.unique_tools_operational_verified={tsum_json.get('unique_tools_operational_verified')} "
+                        f"!= matrix unique operational={summary['unique_tools_operational_verified']}."
+                    ),
+                })
 
     if sha256sums_path is not None:
         hash_res = verify_sha256sums(sha256sums_path)

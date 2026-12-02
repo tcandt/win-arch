@@ -216,6 +216,7 @@ def main() -> None:
                 "unique_contract_only": tsum["unique_tools_contract_only"],
                 "unique_source_mode_only": tsum["unique_tools_source_mode_only"],
                 "unique_unavailable": tsum["unique_tools_unavailable"],
+                "unique_cross_validated": tsum["unique_tools_cross_validated"],
                 "core_operational": port_mat["distribution_profiles"]["WinArch_Portable_Core"]["operational_count"],
             },
         },
@@ -288,7 +289,7 @@ def main() -> None:
     fqg_md = canon.render_markdown()
 
     # Self-audit consistency before writing!
-    self_audit = audit_report_consistency(fqg_json, fqg_md)
+    self_audit = audit_report_consistency(fqg_json, fqg_md, tool_matrix=port_mat, provenance=prov)
     if not self_audit["consistent"]:
         raise RuntimeError(f"Canonical final report failed self-consistency audit: {self_audit}")
 

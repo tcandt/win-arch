@@ -118,6 +118,13 @@ class ReportingIntegrityTests(unittest.TestCase):
         self.assertFalse(r_bad["ok"])
         self.assertEqual(r_bad["verdict"], "MALFORMED_LOG")
 
+        both_log = self.root / "both.log"
+        both_log.write_text("Ran 5 tests in 0.2s\n\nFAILED (failures=1)\nOK\n", encoding="utf-8")
+        r_both = parse_unittest_execution(both_log, exit_code=0)
+        self.assertFalse(r_both["ok"])
+        self.assertEqual(r_both["verdict"], "MALFORMED_LOG")
+        self.assertTrue(r_both["contradictions"])
+
     def test_contradictory_report_duplicate_tools_stale_artifact_and_commit_mismatch(self) -> None:
         # Build contradictory JSON + MD + tool matrix + SHA256SUMS + provenance
         art_dir = self.root / "arts"
@@ -199,6 +206,12 @@ class ReportingIntegrityTests(unittest.TestCase):
         self.assertIn("100/100 PASS", md)
         audit = audit_report_consistency(j, md)
         self.assertTrue(audit["consistent"], audit)
+        bad_fq_md = md.replace("RELEASE_CANDIDATE", "WINDOWS_CORE_RELEASE_READY").replace("100/100 PASS", "99/100 PASS")
+        bad_audit = audit_report_consistency(j, bad_fq_md)
+        self.assertFalse(bad_audit["consistent"])
+        bad_ids = {f["id"] for f in bad_audit["findings"]}
+        self.assertIn("JSON_VS_MD_RELEASE_DECISION_MISMATCH", bad_ids)
+        self.assertIn("JSON_VS_MD_UNIT_TEST_MISMATCH", bad_ids)
 
 
 if __name__ == "__main__":

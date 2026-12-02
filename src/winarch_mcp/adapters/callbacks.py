@@ -173,8 +173,8 @@ def discover_validated_function_seeds(target: str | Path) -> dict[str, Any]:
         if cb_role is None:
             continue
 
-        # Look backward up to 14 instructions within the same call-site window for .text pointer arguments
-        for back in range(1, 15):
+        # Look backward up to 31 instructions within the same call-site basic block for .text pointer arguments
+        for back in range(1, 32):
             if idx - back < 0:
                 break
             prev = insns[idx - back]
