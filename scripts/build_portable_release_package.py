@@ -53,20 +53,20 @@ def build_engine_manifest() -> dict:
     ]
 
     ext_meta = {
-        "ghidra": ("core_required_deep", "tools/jdk25/bin/java.exe (pinned JDK 25)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "jdk25": ("core_required_deep", "None (portable JDK archive)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "rizin": ("core_required", "None (static portable zip)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "capa": ("core_required", "None (standalone binary)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "floss": ("core_required", "None (standalone binary)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "diec": ("core_required", "None (installed via install_analysis_tools.ps1)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_analysis_tools.ps1 -Phase Core"),
-        "ilspycmd": ("extended_dotnet", ".NET runtime / dotnet tool", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_analysis_tools.ps1 -Phase Core"),
-        "jadx": ("extended_android", "Portable Java", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "apktool": ("extended_android", "Portable Java", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "jdk21": ("extended_java", "None", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "pe_sieve32": ("extended_dynamic", "None (standalone binary)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "pe_sieve64": ("extended_dynamic", "None (standalone binary)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "x64dbg": ("extended_optional_debugger", "GUI / x64dbg-MCP-Server plugin", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
-        "x64dbg_mcp": ("extended_optional_debugger", "x64dbg", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile"),
+        "ghidra": ("core_required_deep", "tools/jdk25/bin/java.exe (pinned JDK 25)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1"),
+        "jdk25": ("core_required_deep", "None (portable JDK ZIP)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1"),
+        "rizin": ("core_required", "None (static portable zip)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1"),
+        "capa": ("core_required", "None (standalone binary)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1"),
+        "floss": ("core_required", "None (standalone binary)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1"),
+        "diec": ("core_required", "None (portable DIE 3.21 ZIP)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1"),
+        "ilspycmd": ("extended_dotnet", ".NET runtime / dotnet tool", "dotnet tool install ilspycmd --tool-path .\\tools\\ilspy"),
+        "jadx": ("extended_android", "Portable Java", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite Android -UseLockfile"),
+        "apktool": ("extended_android", "Portable Java", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite Android -UseLockfile"),
+        "jdk21": ("extended_java", "None", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite Android -UseLockfile"),
+        "pe_sieve32": ("extended_dynamic", "None (standalone binary)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite AllExternal -UseLockfile"),
+        "pe_sieve64": ("extended_dynamic", "None (standalone binary)", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite AllExternal -UseLockfile"),
+        "x64dbg": ("extended_optional_debugger", "GUI / x64dbg-MCP-Server plugin", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_analysis_tools.ps1 -Phase Debugger"),
+        "x64dbg_mcp": ("extended_optional_debugger", "x64dbg", "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_analysis_tools.ps1 -Phase Debugger"),
         "retdec": ("optional_unavailable_decompiler", "External OpenSSL 1.1 libcrypto-1_1-x64.dll (EOL; not redistributed)", "Optional only; omitted from mandatory Windows Core"),
     }
 
@@ -132,7 +132,7 @@ def main() -> None:
     shutil.copytree(ROOT / "skills", pkg_dir / "skills")
     shutil.copytree(ROOT / "rules", pkg_dir / "rules")
     (pkg_dir / "scripts").mkdir(parents=True, exist_ok=True)
-    for sname in ("install_all_engines.ps1", "install_analysis_tools.ps1"):
+    for sname in ("install_portable_core.ps1", "install_all_engines.ps1", "install_analysis_tools.ps1"):
         shutil.copy2(ROOT / "scripts" / sname, pkg_dir / "scripts" / sname)
 
     # Generate SHA256SUMS.txt for the portable package directory
@@ -168,7 +168,7 @@ def main() -> None:
             "wa_yara_scan (YARA-X)", "wa_extract_resources (pefile)", "wa_disassemble (Capstone)",
             "wa_analyze_cpp_classes (PE32/PE64 RTTI)", "wa_emulate_slice (Unicorn worker)", "wa_query_evidence (SQLite)",
         ],
-        "external_engines_install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+        "external_engines_install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1",
         "files_count": len(files_meta) + 1,
         "files": files_meta,
     }

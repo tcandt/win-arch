@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-02T11:26:03.361018+00:00",
+  "generated_at": "2026-12-02T12:18:59.091159+00:00",
   "winarch_version": "3.1.0",
   "package_profile": "WinArch_Windows_Core_Slim_Zip_Plus_Pinned_External_Installers",
   "standalone_claim_disclaimer": "The core ZIP bundles winarch-mcp.exe and tools/winarch-emulator.exe (running bundled inspection, disassembly, YARA-X, RTTI, PE resources, SQLite Evidence DB, and Unicorn emulation offline), while external CLI engines (Ghidra, JDK25, Rizin, DIE, capa, FLOSS, ILSpy, JADX, Apktool, pe-sieve, x64dbg) are NOT redistributed inside the ZIP and require scripts/install_all_engines.ps1 (internet) or pre-populated tools/ offline.",
@@ -39,7 +39,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/ghidra/support/analyzeHeadless.bat",
       "prerequisites": "tools/jdk25/bin/java.exe (pinned JDK 25)",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
@@ -53,11 +53,11 @@
       "upstream_repository": "https://github.com/adoptium/temurin25-binaries",
       "redistributed_in_zip": false,
       "expected_install_path": "tools/jdk25/bin/java.exe",
-      "prerequisites": "None (portable JDK archive)",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "prerequisites": "None (portable JDK ZIP)",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1",
       "offline_available": false,
       "internet_required": true,
-      "provenance_status": "UPSTREAM_DIGEST_PUBLISHED"
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
     },
     {
       "id": "rizin",
@@ -69,7 +69,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/rizin/bin/rizin.exe",
       "prerequisites": "None (static portable zip)",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
@@ -84,7 +84,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/capa/capa.exe",
       "prerequisites": "None (standalone binary)",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
@@ -99,7 +99,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/floss/floss.exe",
       "prerequisites": "None (standalone binary)",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
@@ -108,16 +108,16 @@
       "id": "diec",
       "role": "core_required",
       "package_type": "external_portable_provider",
-      "version": "pinned_in_installer",
-      "license": "See THIRD_PARTY_NOTICES.md",
-      "upstream_repository": null,
+      "version": "3.21",
+      "license": "MIT",
+      "upstream_repository": "https://github.com/horsicq/DIE-engine",
       "redistributed_in_zip": false,
-      "expected_install_path": "tools/diec",
-      "prerequisites": "None (installed via install_analysis_tools.ps1)",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_analysis_tools.ps1 -Phase Core",
+      "expected_install_path": "tools/die/diec.exe",
+      "prerequisites": "None (portable DIE 3.21 ZIP)",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_portable_core.ps1",
       "offline_available": false,
       "internet_required": true,
-      "provenance_status": "INSTALLER_PINNED"
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
     },
     {
       "id": "ilspycmd",
@@ -129,7 +129,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/ilspycmd",
       "prerequisites": ".NET runtime / dotnet tool",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_analysis_tools.ps1 -Phase Core",
+      "install_command": "dotnet tool install ilspycmd --tool-path .\\tools\\ilspy",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "INSTALLER_PINNED"
@@ -144,7 +144,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/jadx/bin/jadx.bat",
       "prerequisites": "Portable Java",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite Android -UseLockfile",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
@@ -159,7 +159,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/apktool/apktool.jar",
       "prerequisites": "Portable Java",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite Android -UseLockfile",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
@@ -174,10 +174,10 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/jdk/bin/java.exe",
       "prerequisites": "None",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite Android -UseLockfile",
       "offline_available": false,
       "internet_required": true,
-      "provenance_status": "UPSTREAM_DIGEST_PUBLISHED"
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
     },
     {
       "id": "pe_sieve32",
@@ -189,7 +189,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/pe-sieve/pe-sieve32.exe",
       "prerequisites": "None (standalone binary)",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite AllExternal -UseLockfile",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_PUBLISHED"
@@ -204,7 +204,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/pe-sieve/pe-sieve64.exe",
       "prerequisites": "None (standalone binary)",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite AllExternal -UseLockfile",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_PUBLISHED"
@@ -219,7 +219,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/x64dbg/release/x64/x64dbg.exe",
       "prerequisites": "GUI / x64dbg-MCP-Server plugin",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_analysis_tools.ps1 -Phase Debugger",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_VERIFIED"
@@ -234,7 +234,7 @@
       "redistributed_in_zip": false,
       "expected_install_path": "tools/x64dbg/release/x64/plugins/x64dbg-MCP-Server.dp64",
       "prerequisites": "x64dbg",
-      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+      "install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_analysis_tools.ps1 -Phase Debugger",
       "offline_available": false,
       "internet_required": true,
       "provenance_status": "UPSTREAM_DIGEST_VERIFIED"

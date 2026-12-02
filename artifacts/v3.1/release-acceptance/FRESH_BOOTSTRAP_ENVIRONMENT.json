@@ -1,0 +1,40 @@
+﻿{
+    "checked_at_utc":  "2026-12-02T12:21:37.6464602Z",
+    "scenario":  "Scenario_B_Fresh_Online_Bootstrap",
+    "os_caption":  "Microsoft Windows 11 Enterprise",
+    "os_version":  "10.0.26100",
+    "os_build":  "26100",
+    "architecture":  "64-bit",
+    "user_name":  "WDAGUtilityAccount",
+    "networking_enabled":  true,
+    "host_tools_premapped":  false,
+    "python_available_in_guest":  false,
+    "py_launcher_available_in_guest":  false,
+    "global_java_available_in_guest":  false,
+    "visual_studio_cl_available_in_guest":  false,
+    "visual_studio_program_files_present":  false,
+    "venv_in_path":  false,
+    "zip_sha256":  "ac0ab8eaf93b554aca27d52b8dde43efeb923af7d6c137c97b510a7667d86f0b",
+    "pre_bootstrap_tools":  [
+                                "frida_scripts",
+                                "pyinstxtractor.py",
+                                "winarch-emulator.exe"
+                            ],
+    "post_bootstrap_tools":  [
+                                 ".downloads",
+                                 "capa",
+                                 "die",
+                                 "floss",
+                                 "frida_scripts",
+                                 "ghidra",
+                                 "jdk25",
+                                 "rizin",
+                                 "pyinstxtractor.py",
+                                 "winarch-emulator.exe"
+                             ],
+    "installer_exit_code":  0,
+    "verify_only_exit_code":  0,
+    "installer_duration_seconds":  63.45,
+    "winarch_version_output":  "WinArch-MCP 3.1.0\r\nAuthor: tcandt \u003ctinhyt2018@gmail.com\u003e\r\nLicense: MIT",
+    "winarch_check_exit_code":  0
+}

@@ -1,10 +1,17 @@
 param(
-    [ValidateSet('All', 'Static', 'Decompilers', 'Android', 'Python')]
-    [string]$Suite = 'All',
+    [ValidateSet('PortableCore', 'AllExternal', 'All', 'Static', 'Decompilers', 'Android', 'SourceDev', 'Python')]
+    [string]$Suite = 'PortableCore',
     [switch]$UseLockfile = $true,
     [switch]$VerifyOnly = $false,
-    [switch]$Reinstall = $false
+    [switch]$Reinstall = $false,
+    [switch]$IncludePython = $false
 )
+
+if ($Suite -eq 'PortableCore') {
+    $coreScript = Join-Path $PSScriptRoot 'install_portable_core.ps1'
+    & $coreScript -VerifyOnly:$VerifyOnly -Reinstall:$Reinstall
+    exit $LASTEXITCODE
+}
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -129,17 +136,20 @@ function Install-Archive($Asset, [string]$Destination, [string]$RequiredRelPath,
     }
 }
 
-if ($Suite -in @('All', 'Static')) {
+if ($Suite -in @('All', 'AllExternal', 'Static')) {
     Install-Archive (Get-AssetSpec 'capa' 'mandiant/capa' '^capa-.*-windows\.zip$') (Join-Path $toolRoot 'capa') 'capa.exe' $false
     Install-Archive (Get-AssetSpec 'floss' 'mandiant/flare-floss' '^floss-.*-windows\.zip$') (Join-Path $toolRoot 'floss') 'floss.exe' $false
     Install-Archive (Get-AssetSpec 'rizin' 'rizinorg/rizin' '^rizin-windows-static-.*\.zip$') (Join-Path $toolRoot 'rizin') 'bin\rizin.exe' $true
+    Install-Archive (Get-AssetSpec 'diec' 'horsicq/DIE-engine' '^die_win64_portable_.*\.zip$') (Join-Path $toolRoot 'die') 'diec.exe' $true
+    Install-Archive (Get-AssetSpec 'jdk25' 'adoptium/temurin25-binaries' '^OpenJDK25U-jdk_x64_windows_hotspot_.*\.zip$') (Join-Path $toolRoot 'jdk25') 'bin\java.exe' $true
+    Install-Archive (Get-AssetSpec 'ghidra' 'NationalSecurityAgency/ghidra' '^ghidra_.*_PUBLIC_.*\.zip$') (Join-Path $toolRoot 'ghidra') 'support\analyzeHeadless.bat' $true
 }
 
-if ($Suite -in @('All', 'Decompilers')) {
+if ($Suite -in @('All', 'AllExternal', 'Decompilers')) {
     Install-Archive (Get-AssetSpec 'retdec' 'avast/retdec' '^RetDec-.*-Windows-Release\.7z$') (Join-Path $toolRoot 'retdec') 'bin\retdec-decompiler.exe' $true
 }
 
-if ($Suite -in @('All', 'Android')) {
+if ($Suite -in @('All', 'AllExternal', 'Android')) {
     Install-Archive (Get-AssetSpec 'jadx' 'skylot/jadx' '^jadx-\d.*\.zip$') (Join-Path $toolRoot 'jadx') 'bin\jadx.bat' $false
     $apkSpec = Get-AssetSpec 'apktool' 'iBotPeaches/Apktool' '^apktool_.*\.jar$'
     $apkDir = Join-Path $toolRoot 'apktool'
@@ -154,7 +164,8 @@ if ($Suite -in @('All', 'Android')) {
     }
 }
 
-if ($Suite -in @('All', 'Python')) {
+# Source Development Python profile ONLY when explicitly requested (-Suite SourceDev / Python or -IncludePython)
+if ($IncludePython -or ($Suite -in @('SourceDev', 'Python'))) {
     $python = Join-Path $projectRoot '.venv\Scripts\python.exe'
     $reqLock = Join-Path $projectRoot 'requirements.lock'
     if (-not (Test-Path -LiteralPath $python)) { throw "Missing .venv at $python" }

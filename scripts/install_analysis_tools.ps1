@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory=$true)]
     [ValidateSet('JavaGhidra', 'Debugger')]
-    [string]$Phase
+    [string]$Phase,
+    [switch]$UseLockfile = $true
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,8 +11,15 @@ $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $toolRoot = Join-Path $projectRoot 'tools'
 $downloadRoot = Join-Path $toolRoot '.downloads'
 $recordRoot = Join-Path $projectRoot 'workspace\tool-install-2026-11-30'
+$lockPath = Join-Path $projectRoot 'engines.lock.json'
 New-Item -ItemType Directory -Force -Path $downloadRoot, $recordRoot | Out-Null
 $headers = @{ 'User-Agent' = 'WinArch-MCP-Portable-Setup' }
+
+if ($UseLockfile -and $Phase -eq 'JavaGhidra' -and (Test-Path -LiteralPath $lockPath)) {
+    Write-Output "Delegating pinned Java+Ghidra installation to scripts\install_portable_core.ps1..."
+    & (Join-Path $PSScriptRoot 'install_portable_core.ps1')
+    exit $LASTEXITCODE
+}
 
 function Get-Release([string]$Repository) {
     $release = Invoke-RestMethod "https://api.github.com/repos/$Repository/releases/latest" -Headers $headers

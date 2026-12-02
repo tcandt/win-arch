@@ -1,0 +1,78 @@
+﻿{
+    "generated_at_utc":  "2026-12-02T12:21:23.5564767Z",
+    "profile":  "PortableCore",
+    "python_required":  false,
+    "venv_required":  false,
+    "lockfile":  "C:\\FreshWinArch\\WinArch-3.1.0-Windows-x64-Portable\\engines.lock.json",
+    "verify_only":  false,
+    "all_core_engines_verified":  true,
+    "failures":  0,
+    "engines":  [
+                    {
+                        "engine_id":  "jdk25",
+                        "release_tag":  "jdk-25.0.5.1+2",
+                        "executable":  "C:\\FreshWinArch\\WinArch-3.1.0-Windows-x64-Portable\\tools\\jdk25\\bin\\java.exe",
+                        "exists":  true,
+                        "hash_verified":  true,
+                        "callable":  true,
+                        "observed_version":  "java.exe : openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+                        "exit_code":  0,
+                        "status":  "VERIFIED_CALLABLE"
+                    },
+                    {
+                        "engine_id":  "ghidra",
+                        "release_tag":  "Ghidra_12.2_build",
+                        "executable":  "C:\\FreshWinArch\\WinArch-3.1.0-Windows-x64-Portable\\tools\\ghidra\\support\\analyzeHeadless.bat",
+                        "exists":  true,
+                        "hash_verified":  true,
+                        "callable":  true,
+                        "observed_version":  "ghidra=12.2",
+                        "exit_code":  1,
+                        "status":  "VERIFIED_CALLABLE"
+                    },
+                    {
+                        "engine_id":  "diec",
+                        "release_tag":  "3.21",
+                        "executable":  "C:\\FreshWinArch\\WinArch-3.1.0-Windows-x64-Portable\\tools\\die\\diec.exe",
+                        "exists":  true,
+                        "hash_verified":  true,
+                        "callable":  true,
+                        "observed_version":  "die 3.21",
+                        "exit_code":  0,
+                        "status":  "VERIFIED_CALLABLE"
+                    },
+                    {
+                        "engine_id":  "rizin",
+                        "release_tag":  "v0.9.1",
+                        "executable":  "C:\\FreshWinArch\\WinArch-3.1.0-Windows-x64-Portable\\tools\\rizin\\bin\\rizin.exe",
+                        "exists":  true,
+                        "hash_verified":  true,
+                        "callable":  true,
+                        "observed_version":  "rizin 0.9.1 @ windows-x86-64",
+                        "exit_code":  0,
+                        "status":  "VERIFIED_CALLABLE"
+                    },
+                    {
+                        "engine_id":  "capa",
+                        "release_tag":  "v10.0.0",
+                        "executable":  "C:\\FreshWinArch\\WinArch-3.1.0-Windows-x64-Portable\\tools\\capa\\capa.exe",
+                        "exists":  true,
+                        "hash_verified":  true,
+                        "callable":  true,
+                        "observed_version":  "capa.exe 10.0.0",
+                        "exit_code":  0,
+                        "status":  "VERIFIED_CALLABLE"
+                    },
+                    {
+                        "engine_id":  "floss",
+                        "release_tag":  "v3.2.0",
+                        "executable":  "C:\\FreshWinArch\\WinArch-3.1.0-Windows-x64-Portable\\tools\\floss\\floss.exe",
+                        "exists":  true,
+                        "hash_verified":  true,
+                        "callable":  true,
+                        "observed_version":  "floss.exe v3.2.0-0-g69e8ea2",
+                        "exit_code":  0,
+                        "status":  "VERIFIED_CALLABLE"
+                    }
+                ]
+}

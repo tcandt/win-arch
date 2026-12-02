@@ -34,9 +34,9 @@ jobs:
           .venv\Scripts\winarch.exe --version
           .venv\Scripts\winarch.exe check
 
-      - name: Run unit, regression, reporting, address-space, cross-validation, and MCP protocol tests
+      - name: Run unit, regression, reporting, installer, address-space, cross-validation, and MCP protocol tests
         run: |
-          .venv\Scripts\python.exe -m unittest tests.test_core tests.test_p0_regressions tests.test_reporting_integrity tests.test_rc_closure tests.test_registry_and_address_space tests.test_cross_validation_and_evidence tests.test_protocol -v
+          .venv\Scripts\python.exe -m unittest tests.test_core tests.test_p0_regressions tests.test_reporting_integrity tests.test_installer_contracts tests.test_rc_closure tests.test_registry_and_address_space tests.test_cross_validation_and_evidence tests.test_protocol -v
 
       - name: Verify PyInstaller portable build
         run: |
