@@ -7,6 +7,7 @@ import json
 import os
 import re
 import tempfile
+import time
 import math
 from collections import Counter
 from pathlib import Path
@@ -14,6 +15,7 @@ from typing import Any
 
 import anyio
 
+from ..artifacts import validate_artifact
 from ..config import AppConfig, bundled_path
 from ..workspace import WorkspaceManager, file_sha256, safe_name
 from .common import failure, missing_tool, run_command, target_file
@@ -101,6 +103,28 @@ def prepare_section_scope(path, allowed_sections=None, skip_high_entropy_section
                                "evidence": row.get("evidence", []),
                                "create_function": bool(row.get("create_function", True))})
         return policy, normalized
+
+
+def ghidra_release_version(launcher: Path) -> str:
+    """Read Ghidra application.version from application.properties."""
+    props = launcher.parent.parent / "Ghidra" / "application.properties"
+    if props.is_file():
+        m = re.search(r"(?m)^application\.version=(.+)$", props.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1).strip()
+    return "unknown"
+
+
+def java_release_version(java_home: str | None) -> str:
+    """Read JAVA_VERSION from portable JDK release file."""
+    if not java_home:
+        return "unknown"
+    rel = Path(java_home) / "release"
+    if rel.is_file():
+        m = re.search(r'JAVA_VERSION="([^"]+)"', rel.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1).strip()
+    return "unknown"
 
 
 def java_environment(
@@ -302,10 +326,17 @@ def _headless_export_c(
             "export_c", options, "0", str(max_functions), str(report), str(source), str(timeout_seconds),
         ]
         java_env = java_environment(config, launcher, output / "ghidra-state")
+        t0 = time.perf_counter()
         result = run_command(command, timeout=config.headless_timeout, cwd=output, logs_dir=output,
                              env=java_env)
+        duration = round(time.perf_counter() - t0, 4)
+        ghidra_ver = ghidra_release_version(launcher)
+        java_ver = java_release_version(java_env["JAVA_HOME"] if java_env else None)
         result.update(
-            backend="headless", target=str(path), output_dir=str(source),
+            backend="headless", engine="ghidra", engine_version=ghidra_ver,
+            java_version=java_ver, command=command, duration_seconds=duration,
+            output_level="LEVEL_B_DECOMPILER_PSEUDOCODE",
+            target=str(path), output_dir=str(source), run_dir=str(output),
             report=str(report), max_functions=max_functions, sha256=digest,
             target_binding="imported_selected_file",
             auto_analysis_budget_seconds=analysis_budget,
@@ -319,33 +350,61 @@ def _headless_export_c(
         if uses_prescript:
             receipt_path = output / "analysis-options.json"
             if not receipt_path.is_file() or not json.loads(receipt_path.read_text()).get("completed"):
-                result.update(ok=False, error={"code": "section_scope_not_applied",
+                result.update(ok=False, status="FAILED", error={"code": "section_scope_not_applied",
                               "message": "PreScript did not complete; automatic analysis was disabled."})
+        artifacts: list[dict[str, Any]] = []
         if result.get("ok") and report.is_file():
-            data = json.loads(report.read_text(encoding="utf-8"))
-            result["ok"] = bool(data.get("ok"))
-            if not result["ok"]:
-                result["error"] = {"code": "export_failed",
-                                   "message": data.get("error", "Ghidra export reported failure.")}
-            result["data"] = {key: value for key, value in data.items() if key != "functions"}
-            result["index"] = str(source / "index.json")
-            from .pcode_z3 import simplify_raw_pcode
-            fallbacks = []
-            for row in data.get("functions", []):
-                if row.get("raw_pcode") and len(fallbacks) < 64:
-                    raw_path = Path(row["raw_pcode"])
-                    if raw_path.resolve().is_relative_to(source.resolve()) and raw_path.is_file():
-                        raw_data = json.loads(raw_path.read_text(encoding="utf8"))
-                        simplified = raw_path.with_suffix(".simplified.json")
-                        workspace_result = simplify_raw_pcode(raw_data)
-                        WorkspaceManager(config).write_json(simplified, workspace_result)
-                        fallbacks.append({"address": row["address"], "raw_pcode": str(raw_path),
-                                          "assembly": row.get("assembly"), "simplified": str(simplified),
-                                          "complete_for_analyzed_body": raw_data.get("complete_for_analyzed_body")})
-            result["fallbacks"] = fallbacks
+            report_art = validate_artifact(
+                report, artifact_type="ghidra_export_report", engine_producer="ghidra",
+                engine_version=ghidra_ver, run_id=output.name, base_dir=output, require_json=True,
+            )
+            artifacts.append(report_art)
+            if not report_art["valid"]:
+                result.update(ok=False, status="INVALID_OUTPUT", error={
+                    "code": "invalid_output", "message": report_art.get("error", "Invalid export.json")})
+            else:
+                data = json.loads(report.read_text(encoding="utf-8"))
+                result["ok"] = bool(data.get("ok"))
+                result["status"] = "SUCCESS" if result["ok"] else "FAILED"
+                if not result["ok"]:
+                    result["error"] = {"code": "export_failed",
+                                       "message": data.get("error", "Ghidra export reported failure.")}
+                result["data"] = {key: value for key, value in data.items() if key != "functions"}
+                result["functions"] = data.get("functions", [])
+                result["index"] = str(source / "index.json")
+                if (source / "index.json").is_file():
+                    artifacts.append(validate_artifact(
+                        source / "index.json", artifact_type="ghidra_function_index",
+                        engine_producer="ghidra", engine_version=ghidra_ver,
+                        run_id=output.name, base_dir=output, require_json=True,
+                    ))
+                from .pcode_z3 import simplify_raw_pcode
+                fallbacks = []
+                for row in data.get("functions", []):
+                    if row.get("raw_pcode") and len(fallbacks) < 64:
+                        raw_path = Path(row["raw_pcode"])
+                        if raw_path.resolve().is_relative_to(source.resolve()) and raw_path.is_file():
+                            raw_data = json.loads(raw_path.read_text(encoding="utf8"))
+                            simplified = raw_path.with_suffix(".simplified.json")
+                            workspace_result = simplify_raw_pcode(raw_data)
+                            WorkspaceManager(config).write_json(simplified, workspace_result)
+                            fallbacks.append({"address": row["address"], "raw_pcode": str(raw_path),
+                                              "assembly": row.get("assembly"), "simplified": str(simplified),
+                                              "complete_for_analyzed_body": raw_data.get("complete_for_analyzed_body")})
+                result["fallbacks"] = fallbacks
         elif result.get("ok"):
-            result.update(ok=False, error={"code": "output_missing",
+            result.update(ok=False, status="INVALID_OUTPUT", error={"code": "output_missing",
                                            "message": "Export completed without export.json."})
+        else:
+            result["status"] = "TIMEOUT" if result.get("timed_out") else "FAILED"
+        for log_name in ("stdout.log", "stderr.log"):
+            lp = output / log_name
+            if lp.is_file():
+                artifacts.append(validate_artifact(
+                    lp, artifact_type=f"ghidra_{log_name}", engine_producer="ghidra",
+                    engine_version=ghidra_ver, run_id=output.name, base_dir=output, min_bytes=0,
+                ))
+        result["artifacts"] = artifacts
         WorkspaceManager(config).write_json(output / "result.json", result)
         return result
     except (OSError, ValueError, json.JSONDecodeError) as exc:

@@ -1,11 +1,15 @@
-"""Autonomous multi-engine reverse engineering orchestrator for AI agents."""
+"""Autonomous multi-engine reverse engineering orchestrator V2 for AI agents."""
 
 from __future__ import annotations
 
 import json
+import os
+import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from .adapters.android import decompile_apk_jadx, unpack_apk_resources
 from .adapters.capa_analyzer import capa_analyze
@@ -14,7 +18,7 @@ from .adapters.cpp_classes import analyze_cpp_classes
 from .adapters.disasm import disassemble
 from .adapters.dotnet import extract_dotnet_source
 from .adapters.floss_strings import extract_strings
-from .adapters.ghidra import ghidra_export_c
+from .adapters.ghidra import _headless_export_c
 from .adapters.lief_analyzer import inspect_binary_lief
 from .adapters.resources import extract_resources
 from .adapters.retdec import retdec_decompile
@@ -22,24 +26,43 @@ from .adapters.rizin import rizin_analyze
 from .adapters.script_apps import PYINSTALLER_COOKIE, extract_script_app
 from .adapters.triage import inspect_pe
 from .adapters.yara_scanner import yara_scan
+from .artifacts import validate_artifact, write_artifact_manifest
 from .config import AppConfig
+from .pipeline_models import PhaseExecution, classify_engine_result, compute_pipeline_verdict
 from .workspace import WorkspaceManager, file_sha256
 
 
+def _read_head_and_tail(path: Path, head_size: int = 64, tail_size: int = 4096) -> tuple[bytes, bytes]:
+    """Bounded file read for magic/cookie detection without loading entire binaries into RAM."""
+    size = path.stat().st_size
+    with path.open("rb") as fh:
+        head = fh.read(head_size)
+        if size <= tail_size:
+            fh.seek(0)
+            tail = fh.read(size)
+        else:
+            fh.seek(max(0, size - tail_size), os.SEEK_SET)
+            tail = fh.read(tail_size)
+    return head, tail
+
+
 def detect_target_kind(path: Path) -> str:
-    """Classify target artifact from magic bytes and container structure."""
+    """Classify target artifact using bounded header/tail reads and container signatures."""
     suffix = path.suffix.lower()
     if suffix == ".asar":
         return "electron_asar"
-    head = path.read_bytes()[:64]
+    head, tail = _read_head_and_tail(path)
     if head[:2] == b"MZ":
-        tail = path.read_bytes()[-4096:]
         if PYINSTALLER_COOKIE in tail:
             return "pyinstaller_pe"
         return "pe"
     if head[:4] == b"\x7fELF":
         return "elf"
-    if head[:4] in {b"\xfe\xed\xfa\xce", b"\xce\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe"}:
+    if head[:4] in {
+        b"\xfe\xed\xfa\xce", b"\xce\xfa\xed\xfe",
+        b"\xfe\xed\xfa\xcf", b"\xcf\xfa\xed\xfe",
+        b"\xca\xfe\xba\xbe", b"\xbe\xba\xfe\xca",
+    }:
         return "macho"
     if head[:4] == b"dex\n":
         return "android_dex"
@@ -57,13 +80,17 @@ def detect_target_kind(path: Path) -> str:
     return "unknown"
 
 
-def _build_recommendations(kind: str, phases: dict[str, Any]) -> list[str]:
+def _build_recommendations(kind: str, phases: dict[str, Any], verdict: dict[str, Any]) -> list[str]:
     recs: list[str] = []
     pe_info = phases.get("pe_triage", {}).get("pe", {})
     sections = pe_info.get("sections", [])
     high_entropy = [s["name"] for s in sections if s.get("entropy", 0) >= 7.2]
     yara_rules = [m.get("rule", "") for m in phases.get("yara", {}).get("matches", [])]
 
+    if verdict.get("status") != "SUCCESS":
+        recs.append(
+            f"Pipeline status is {verdict.get('status')}: inspect telemetry/errors for failed or unavailable engines before trusting completeness."
+        )
     if high_entropy:
         recs.append(
             f"High-entropy sections detected ({', '.join(high_entropy[:5])}): check packing/virtualization "
@@ -71,38 +98,48 @@ def _build_recommendations(kind: str, phases: dict[str, Any]) -> list[str]:
         )
     if any("VMProtect" in r or "Themida" in r or "UPX" in r for r in yara_rules):
         recs.append(
-            f"Packer/protector signature matched ({', '.join(yara_rules[:5])}): run unpacking or runtime memory dump before static decompilation."
+            f"Packer/protector signature matched ({', '.join(yara_rules[:5])}): unpack or dump memory before static decompilation."
         )
     if pe_info.get("is_dotnet"):
         recs.append("Target is a .NET assembly: inspect C# output from wa_extract_dotnet_source or debug interactively with wa_launch_dnspy.")
     if kind in {"pe", "elf", "macho"} and not pe_info.get("is_dotnet"):
         if phases.get("cpp_classes", {}).get("type_count", 0) > 0:
             recs.append(
-                f"Recovered {phases['cpp_classes']['type_count']} C++ RTTI classes: pass top business_seeds to wa_ghidra_export_c for targeted decompilation."
+                f"Recovered {phases['cpp_classes']['type_count']} C++ RTTI classes: inspect vftables and pass top business_seeds to wa_ghidra_export_c."
             )
-        if "ghidra_export" not in phases:
-            recs.append("Run wa_ghidra_query / wa_ghidra_export_c and cross-check critical routines with wa_retdec_decompile or wa_rizin_analyze.")
-        recs.append("For obfuscated logic or key/license checks, use wa_pcode_z3_simplify, wa_symbolic_analyze (angr), wa_triton_analyze (Triton), or wa_emulate_slice (Unicorn).")
+        if not phases.get("ghidra_decompile", {}).get("ok"):
+            recs.append("Run depth='deep' (or wa_ghidra_export_c) to run Ghidra Headless primary decompilation and cross-validate against Rizin/Capstone.")
+        recs.append("For obfuscated logic or branch solving, use wa_pcode_z3_simplify, wa_symbolic_analyze (angr), wa_triton_analyze (Triton), or wa_emulate_slice (Unicorn).")
     if kind in {"android_apk", "android_dex"}:
         recs.append("Inspect decompiled Java sources from wa_decompile_apk and manifest/native .so libraries from wa_unpack_apk_resources.")
     if kind == "pyinstaller_pe":
         recs.append("Inspect extracted PyInstaller archive and bytecode from wa_extract_script_app.")
-    if not recs:
-        recs.append("Review analysis_report.json and invoke specialized engine tools for deeper inspection.")
-    return recs
+    return recs or ["Review analysis_report.json and invoke specialized engine tools for deeper inspection."]
 
 
 def _render_markdown_report(report: dict[str, Any]) -> str:
+    verdict = report["verdict"]
     lines = [
-        f"# Win-Arch Autonomous Analysis Report: `{Path(report['target']).name}`",
+        f"# Win-Arch 3.1 Autonomous Analysis Report: `{Path(report['target']).name}`",
         "",
+        f"- **Run ID**: `{report['run_id']}`",
         f"- **Target**: `{report['target']}`",
         f"- **SHA-256**: `{report['sha256']}`",
         f"- **Detected Kind**: `{report['detected_kind']}`",
-        f"- **Depth**: `{report['depth']}`",
-        f"- **Engines Executed**: {', '.join(report['engines_run'])}",
+        f"- **Depth Profile**: `{report['depth']}`",
+        f"- **Pipeline Status**: `{verdict['status']}` (`ok={verdict['ok']}`, `analysis_completed={verdict['analysis_completed']}`, `report_generated=True`)",
+        f"- **Engine Counts**: required=`{verdict['required_engines']}`, attempted=`{verdict['engines_attempted']}`, succeeded=`{verdict['engines_succeeded']}`, failed=`{verdict['engines_failed']}`, skipped=`{verdict['engines_skipped']}`, unavailable=`{verdict['engines_unavailable']}`",
         "",
+        "## Phase Telemetry",
+        "",
+        "| Phase | Engine | Required | Status | Duration (s) |",
+        "| --- | --- | --- | --- | --- |",
     ]
+    for item in report.get("telemetry", []):
+        lines.append(
+            f"| `{item['phase_id']}` | `{item['engine_id']}` | `{item['required']}` | `{item['status']}` | {item['duration_seconds']} |"
+        )
+    lines.append("")
 
     pe = report["phases"].get("pe_triage", {}).get("pe")
     if pe:
@@ -114,59 +151,34 @@ def _render_markdown_report(report: dict[str, Any]) -> str:
             "",
         ])
 
-    lief_bin = report["phases"].get("lief", {}).get("binary")
-    if lief_bin:
+    ghidra = report["phases"].get("ghidra_decompile", {})
+    if ghidra:
         lines.extend([
-            "## LIEF Security Mitigations & Metadata",
-            f"- Format: `{lief_bin.get('format')}`, Machine: `{lief_bin.get('machine')}`",
-            f"- Mitigations: `{json.dumps(lief_bin.get('mitigations', {}))}`",
+            "## Primary Decompiler — Ghidra Headless (LEVEL B Pseudocode)",
+            f"- Status: `{ghidra.get('status', 'UNKNOWN')}`, Ghidra: `{ghidra.get('engine_version', 'unknown')}`, Java: `{ghidra.get('java_version', 'unknown')}`",
+            f"- Auto-analysis completed: `{ghidra.get('auto_analysis_completed')}`, Output dir: `{ghidra.get('output_dir')}`",
             "",
         ])
 
-    yara = report["phases"].get("yara", {})
-    if yara.get("ok"):
-        matched = [m["rule"] for m in yara.get("matches", [])]
+    cv = report.get("cross_validation")
+    if isinstance(cv, dict):
         lines.extend([
-            "## YARA Signatures",
-            f"- Matches ({yara.get('match_count', 0)}): {', '.join(matched) if matched else 'None'}",
+            "## Cross-Validation Summary",
+            f"- Overall status: `{cv.get('status')}`, Disagreements: `{cv.get('disagreement_count', 0)}`",
             "",
         ])
 
-    capa = report["phases"].get("capa", {})
-    if capa.get("ok"):
-        caps = [c["name"] for c in capa.get("capabilities", [])[:25]]
-        lines.extend([
-            "## capa Behavioral Capabilities",
-            f"- Capabilities detected: `{capa.get('capability_count', 0)}`",
-            f"- Highlights: {', '.join(caps) if caps else 'None'}",
-            "",
-        ])
+    if verdict.get("errors"):
+        lines.append("## Errors (Required Phases)")
+        for err in verdict["errors"]:
+            lines.append(f"- `{err.get('phase_id')}` ({err.get('engine_id')}): `{err.get('status')}` — {err.get('message') or err.get('errors')}")
+        lines.append("")
 
-    strings = report["phases"].get("strings", {})
-    if strings.get("ok"):
-        lines.extend([
-            "## String Analysis (FLOSS / Static)",
-            f"- Engine: `{strings.get('engine')}` — counts: `{json.dumps(strings.get('counts', {}))}`",
-            f"- Indicators found: `{list(strings.get('indicators', {}).keys())}`",
-            "",
-        ])
-
-    cpp = report["phases"].get("cpp_classes", {})
-    if cpp.get("ok"):
-        lines.extend([
-            "## C++ RTTI Class Topology",
-            f"- Classes: `{cpp.get('type_count', 0)}`, Vftables: `{cpp.get('vftable_count', 0)}`, Seeds: `{cpp.get('candidate_count', 0)}`",
-            f"- Classification breakdown: `{json.dumps(cpp.get('classification_counts', {}))}`",
-            "",
-        ])
-
-    rizin = report["phases"].get("rizin_functions", {})
-    if rizin.get("ok"):
-        lines.extend([
-            "## Rizin Independent Analysis",
-            f"- Functions discovered: `{rizin.get('total', 0)}`",
-            "",
-        ])
+    if verdict.get("warnings"):
+        lines.append("## Warnings (Optional / Missing Engines)")
+        for warn in verdict["warnings"]:
+            lines.append(f"- {warn}")
+        lines.append("")
 
     lines.append("## Recommended Next Steps for AI Agent")
     for idx, rec in enumerate(report.get("recommendations", []), start=1):
@@ -183,112 +195,274 @@ def auto_analyze(
     depth: str = "standard",
     enable_decompile: bool = False,
     yara_rules_path: str | None = None,
+    max_ghidra_functions: int = 200,
+    ghidra_decompile_timeout: int = 10,
+    max_concurrency: int = 4,
+    enable_cross_validation: bool = True,
+    enable_evidence_db: bool = True,
 ) -> dict[str, Any]:
-    """Run an autonomous multi-engine reverse engineering pipeline and synthesize a unified report.
+    """Run Autonomous Multi-Engine Pipeline V2 with strict status contracts & Ghidra Headless.
 
-    depth:
-      - "fast": Triage (pefile/DIE + LIEF) + YARA + fast strings + PE resources + entry disassembly.
+    Profiles:
+      - "fast": Triage (pefile/DIE + LIEF) + YARA-X + static strings + entry disassembly + PE resources.
       - "standard": fast + FLOSS + capa + Rizin functions + C++ RTTI + format unpack (.NET/APK/script).
-      - "deep": standard + Ghidra C export + RetDec cross-check decompilation (when enable_decompile or deep).
+      - "deep": standard + Ghidra Headless primary decompilation (REQUIRED for native binaries)
+                + RetDec secondary decompiler (optional) + Cross-Validation + Evidence SQLite DB.
     """
     if depth not in {"fast", "standard", "deep"}:
-        return failure("invalid_argument", "depth must be 'fast', 'standard', or 'deep'.")
+        return failure("invalid_argument", "depth must be 'fast', 'standard', or 'deep'.", status="FAILED")
+    if not 1 <= max_concurrency <= 8:
+        return failure("invalid_argument", "max_concurrency must be between 1 and 8.", status="FAILED")
     try:
         path = target_file(target)
     except (OSError, ValueError) as exc:
-        return failure("invalid_target", str(exc), target=str(target))
+        return failure("invalid_target", str(exc), target=str(target), status="FAILED")
 
+    target_sha = file_sha256(path)
     kind = detect_target_kind(path)
     run_dir = workspace.new_run(path, f"auto_analyze_{depth}")
+    run_id = run_dir.name
     phases: dict[str, Any] = {}
-    engines_run: list[str] = []
+    telemetry: list[PhaseExecution] = []
+    all_artifacts: list[dict[str, Any]] = []
 
-    def _run_phase(name: str, fn: Any) -> dict[str, Any]:
-        engines_run.append(name)
+    def _execute_phase(
+        phase_id: str,
+        engine_id: str,
+        required: bool,
+        fn: Callable[[], dict[str, Any]],
+    ) -> dict[str, Any]:
+        started_at = datetime.now(timezone.utc).isoformat()
+        t0 = time.perf_counter()
         try:
             res = fn()
         except Exception as exc:
-            res = failure("engine_exception", str(exc))
-        phases[name] = res
+            res = failure("engine_exception", str(exc), status="FAILED")
+        duration = time.perf_counter() - t0
+        ended_at = datetime.now(timezone.utc).isoformat()
+        status = classify_engine_result(res)
+        res["status"] = status
+        res.setdefault("duration_seconds", round(duration, 4))
+        errs = [res["error"]] if res.get("error") else []
+        warns = list(res.get("warnings", [])) if isinstance(res.get("warnings"), list) else []
+        arts = list(res.get("artifacts", [])) if isinstance(res.get("artifacts"), list) else []
+        all_artifacts.extend(arts)
+        pe_exec = PhaseExecution(
+            phase_id=phase_id,
+            engine_id=engine_id,
+            required=required,
+            started_at=started_at,
+            ended_at=ended_at,
+            duration_seconds=duration,
+            status=status,
+            exit_code=res.get("returncode"),
+            timed_out=bool(res.get("timed_out", False)),
+            input_sha256=target_sha,
+            artifacts=arts,
+            warnings=warns,
+            errors=errs,
+        )
+        phases[phase_id] = res
+        telemetry.append(pe_exec)
         return res
 
-    # Phase 1: Universal Structural & Signature Triage
+    def _record_unavailable(phase_id: str, engine_id: str, required: bool, reason: str, missing: str = "") -> None:
+        now = datetime.now(timezone.utc).isoformat()
+        res = {
+            "ok": False,
+            "available": False,
+            "status": "UNAVAILABLE",
+            "engine": engine_id,
+            "error": {"code": "tool_missing", "message": reason},
+            "missing": missing,
+        }
+        phases[phase_id] = res
+        telemetry.append(PhaseExecution(
+            phase_id=phase_id,
+            engine_id=engine_id,
+            required=required,
+            started_at=now,
+            ended_at=now,
+            duration_seconds=0.0,
+            status="UNAVAILABLE",
+            input_sha256=target_sha,
+            errors=[res["error"]],
+        ))
+
+    # --- Stage 1: Format Triage (must run first so .NET detection refines target kind) ---
     if kind in {"pe", "pyinstaller_pe"}:
-        pe_res = _run_phase("pe_triage", lambda: inspect_pe(path, config, max_imports=300, max_exports=200))
+        pe_res = _execute_phase("pe_triage", "pefile_die", True, lambda: inspect_pe(path, config, max_imports=300, max_exports=200))
         if pe_res.get("ok") and pe_res.get("pe", {}).get("is_dotnet"):
             kind = "dotnet_pe"
+
+    # --- Stage 2: Parallel Independent Structural / Signature / String / Resource Triage ---
+    stage2_tasks: list[tuple[str, str, bool, Callable[[], dict[str, Any]]]] = []
     if kind in {"pe", "dotnet_pe", "pyinstaller_pe", "elf", "macho"}:
-        _run_phase("lief", lambda: inspect_binary_lief(path, max_imports=300, max_exports=200))
-
-    _run_phase("yara", lambda: yara_scan(path, config, rules_path=yara_rules_path))
-
-    # Phase 2: Strings, Capabilities, Resources
+        stage2_tasks.append(("lief", "lief", True, lambda: inspect_binary_lief(path, max_imports=300, max_exports=200)))
+    stage2_tasks.append(("yara", "yara_x", True, lambda: yara_scan(path, config, rules_path=yara_rules_path)))
     string_mode = "fast" if depth == "fast" else "auto"
-    _run_phase("strings", lambda: extract_strings(path, config, workspace, mode=string_mode, limit=250))
-
+    stage2_tasks.append(("strings", "floss" if string_mode != "fast" else "static_strings", True,
+                         lambda: extract_strings(path, config, workspace, mode=string_mode, limit=250)))
     if kind in {"pe", "dotnet_pe", "pyinstaller_pe"}:
-        _run_phase("resources", lambda: extract_resources(path, config, workspace, dump_files=(depth != "fast")))
-
-    if depth in {"standard", "deep"} and kind in {"pe", "dotnet_pe", "elf"}:
-        if config.tool_path("capa").is_file():
-            _run_phase("capa", lambda: capa_analyze(path, config, workspace))
-        else:
-            phases["capa"] = {"ok": False, "skipped": True, "reason": "capa not installed"}
-
-    # Phase 3: Format-Specific Independent Engines
+        stage2_tasks.append(("resources", "pe_resources", False,
+                             lambda: extract_resources(path, config, workspace, dump_files=(depth != "fast"))))
     if kind in {"pe", "elf", "macho"}:
-        _run_phase("entry_disasm", lambda: disassemble(target=path, size=128, max_instructions=40))
+        stage2_tasks.append(("entry_disasm", "capstone", True,
+                             lambda: disassemble(target=path, size=128, max_instructions=40)))
 
-    if depth in {"standard", "deep"} and kind == "pe":
-        pe_bits = phases.get("pe_triage", {}).get("pe", {}).get("bitness")
-        if pe_bits == 32:
-            _run_phase("cpp_classes", lambda: analyze_cpp_classes(path, config, workspace, max_seeds=50, max_classes=100))
+    if max_concurrency > 1 and len(stage2_tasks) > 1:
+        def _worker(spec: tuple[str, str, bool, Callable[[], dict[str, Any]]]) -> tuple[str, str, bool, str, str, float, dict[str, Any]]:
+            pid, eid, req, fn = spec
+            st = datetime.now(timezone.utc).isoformat()
+            t0 = time.perf_counter()
+            try:
+                out = fn()
+            except Exception as exc:
+                out = failure("engine_exception", str(exc), status="FAILED")
+            dur = time.perf_counter() - t0
+            en = datetime.now(timezone.utc).isoformat()
+            return pid, eid, req, st, en, dur, out
 
-    if depth in {"standard", "deep"} and kind in {"pe", "elf", "macho"}:
-        if config.tool_path("rizin").is_file():
-            _run_phase("rizin_functions", lambda: rizin_analyze(path, config, workspace, operation="functions", limit=150))
-        else:
-            phases["rizin_functions"] = {"ok": False, "skipped": True, "reason": "rizin not installed"}
+        with ThreadPoolExecutor(max_workers=min(max_concurrency, len(stage2_tasks))) as pool:
+            for pid, eid, req, st, en, dur, res in pool.map(_worker, stage2_tasks):
+                status = classify_engine_result(res)
+                res["status"] = status
+                res.setdefault("duration_seconds", round(dur, 4))
+                arts = list(res.get("artifacts", [])) if isinstance(res.get("artifacts"), list) else []
+                all_artifacts.extend(arts)
+                phases[pid] = res
+                telemetry.append(PhaseExecution(
+                    phase_id=pid, engine_id=eid, required=req,
+                    started_at=st, ended_at=en, duration_seconds=dur, status=status,
+                    exit_code=res.get("returncode"), timed_out=bool(res.get("timed_out", False)),
+                    input_sha256=target_sha, artifacts=arts,
+                    warnings=list(res.get("warnings", [])) if isinstance(res.get("warnings"), list) else [],
+                    errors=[res["error"]] if res.get("error") else [],
+                ))
+    else:
+        for pid, eid, req, fn in stage2_tasks:
+            _execute_phase(pid, eid, req, fn)
 
-    if depth in {"standard", "deep"} and kind == "dotnet_pe":
-        if config.tool_path("ilspycmd").is_file():
-            _run_phase("dotnet_decompile", lambda: extract_dotnet_source(path, config, workspace))
-        else:
-            phases["dotnet_decompile"] = {"ok": False, "skipped": True, "reason": "ilspycmd not installed"}
+    # --- Stage 3: Standard Format-Specific Independent Engines ---
+    if depth in {"standard", "deep"}:
+        if kind in {"pe", "dotnet_pe", "elf"}:
+            if config.tool_path("capa").is_file():
+                _execute_phase("capa", "capa", False, lambda: capa_analyze(path, config, workspace))
+            else:
+                _record_unavailable("capa", "capa", False, "capa executable not installed", str(config.tool_path("capa")))
 
-    if depth in {"standard", "deep"} and kind in {"electron_asar", "pyinstaller_pe"}:
-        extract_kind = "asar" if kind == "electron_asar" else "pyinstaller"
-        _run_phase("script_extract", lambda: extract_script_app(path, config, workspace, kind=extract_kind))
+        if kind == "pe":
+            _execute_phase(
+                "cpp_classes", "cpp_rtti_analyzer", False,
+                lambda: analyze_cpp_classes(path, config, workspace, max_seeds=50, max_classes=100),
+            )
 
-    if depth in {"standard", "deep"} and kind in {"android_apk", "android_dex"}:
-        if config.tool_path("jadx").is_file():
-            _run_phase("jadx_decompile", lambda: decompile_apk_jadx(path, config, workspace))
-        if kind == "android_apk" and config.tool_path("apktool").is_file():
-            _run_phase("apktool_unpack", lambda: unpack_apk_resources(path, config, workspace))
+        if kind in {"pe", "elf", "macho"}:
+            if config.tool_path("rizin").is_file():
+                _execute_phase(
+                    "rizin_functions", "rizin", False,
+                    lambda: rizin_analyze(path, config, workspace, operation="functions", limit=250),
+                )
+            else:
+                _record_unavailable("rizin_functions", "rizin", False, "rizin executable not installed", str(config.tool_path("rizin")))
 
-    # Phase 4: Deep Cross-Check Decompilation (Ghidra + RetDec)
+        if kind == "dotnet_pe":
+            if config.tool_path("ilspycmd").is_file():
+                _execute_phase("dotnet_decompile", "ilspycmd", True, lambda: extract_dotnet_source(path, config, workspace))
+            else:
+                _record_unavailable("dotnet_decompile", "ilspycmd", True, "ilspycmd not installed", str(config.tool_path("ilspycmd")))
+
+        if kind in {"electron_asar", "pyinstaller_pe"}:
+            extract_kind = "asar" if kind == "electron_asar" else "pyinstaller"
+            _execute_phase("script_extract", extract_kind, True, lambda: extract_script_app(path, config, workspace, kind=extract_kind))
+
+        if kind in {"android_apk", "android_dex"}:
+            if config.tool_path("jadx").is_file():
+                _execute_phase("jadx_decompile", "jadx", True, lambda: decompile_apk_jadx(path, config, workspace))
+            else:
+                _record_unavailable("jadx_decompile", "jadx", True, "jadx not installed", str(config.tool_path("jadx")))
+            if kind == "android_apk":
+                if config.tool_path("apktool").is_file():
+                    _execute_phase("apktool_unpack", "apktool", False, lambda: unpack_apk_resources(path, config, workspace))
+                else:
+                    _record_unavailable("apktool_unpack", "apktool", False, "apktool not installed", str(config.tool_path("apktool")))
+
+    # --- Stage 4: Deep Native Decompilation — Ghidra Headless (Primary, REQUIRED) + RetDec (Secondary, Optional) ---
     if (depth == "deep" or enable_decompile) and kind in {"pe", "elf", "macho"}:
-        if config.tool_path("retdec").is_file():
-            _run_phase("retdec_decompile", lambda: retdec_decompile(path, config, workspace, max_preview_chars=8000))
+        ghidra_bin = config.tool_path("ghidra_headless")
+        if ghidra_bin.is_file():
+            ghidra_rel_out = str((run_dir / "decompiled" / "ghidra").relative_to(config.workspace_dir.resolve()))
+            _execute_phase(
+                "ghidra_decompile", "ghidra", True,
+                lambda: _headless_export_c(
+                    str(path), config,
+                    max_functions=max_ghidra_functions,
+                    timeout_seconds=ghidra_decompile_timeout,
+                    output_dir=ghidra_rel_out,
+                ),
+            )
         else:
-            phases["retdec_decompile"] = {"ok": False, "skipped": True, "reason": "retdec not installed"}
+            _record_unavailable(
+                "ghidra_decompile", "ghidra", True,
+                "Ghidra Headless is required for deep native decompilation but is not installed.",
+                str(ghidra_bin),
+            )
 
-    recommendations = _build_recommendations(kind, phases)
+        retdec_bin = config.tool_path("retdec")
+        if retdec_bin.is_file():
+            _execute_phase(
+                "retdec_decompile", "retdec", False,
+                lambda: retdec_decompile(path, config, workspace, max_preview_chars=8000),
+            )
+        else:
+            _record_unavailable("retdec_decompile", "retdec", False, "RetDec not installed", str(retdec_bin))
+
+    # --- Stage 5: Optional Cross-Validation Engine (hooked dynamically once cross_validation module exists) ---
+    cross_validation_result: dict[str, Any] | None = None
+    cross_validation_completed = False
+    if enable_cross_validation and kind in {"pe", "dotnet_pe", "elf", "macho"}:
+        try:
+            from .cross_validation import run_cross_validation
+            cross_validation_result = run_cross_validation(path, phases, run_dir / "cross_validation")
+            cross_validation_completed = bool(cross_validation_result.get("ok"))
+        except ImportError:
+            cross_validation_result = None
+
+    verdict = compute_pipeline_verdict(telemetry, cross_validation_completed=cross_validation_completed)
+    recommendations = _build_recommendations(kind, phases, verdict)
+
     report: dict[str, Any] = {
-        "ok": True,
+        "schema_version": "1.0",
+        "run_id": run_id,
+        "ok": verdict["ok"],
         "available": True,
-        "framework": "WinArch-MCP Autonomous Multi-Engine Pipeline",
+        "status": verdict["status"],
+        "report_generated": True,
+        "analysis_completed": verdict["analysis_completed"],
+        "required_engines_completed": verdict["required_engines_completed"],
+        "cross_validation_completed": cross_validation_completed,
+        "framework": "WinArch-MCP Autonomous Multi-Engine Pipeline V2",
         "target": str(path),
-        "sha256": file_sha256(path),
+        "sha256": target_sha,
         "size": path.stat().st_size,
         "detected_kind": kind,
         "depth": depth,
         "run_dir": str(run_dir),
-        "engines_run": engines_run,
+        "engines_run": [t.phase_id for t in telemetry],
         "engine_status": {
-            name: {"ok": bool(val.get("ok")), "skipped": bool(val.get("skipped", False))}
-            for name, val in phases.items()
+            t.phase_id: {
+                "engine": t.engine_id,
+                "required": t.required,
+                "status": t.status,
+                "ok": t.status == "SUCCESS",
+                "skipped": t.status in {"SKIPPED", "NOT_APPLICABLE"},
+                "duration_seconds": round(t.duration_seconds, 4),
+            }
+            for t in telemetry
         },
+        "verdict": verdict,
+        "telemetry": [t.to_dict() for t in telemetry],
+        "cross_validation": cross_validation_result,
         "recommendations": recommendations,
         "phases": phases,
     }
@@ -298,17 +472,59 @@ def auto_analyze(
     report_json.write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     report_md.write_text(_render_markdown_report(report), encoding="utf-8")
 
+    # Validate report artifacts & write artifact manifest
+    all_artifacts.append(validate_artifact(
+        report_json, artifact_type="analysis_report_json", engine_producer="winarch_orchestrator",
+        run_id=run_id, base_dir=run_dir, require_json=True,
+    ))
+    all_artifacts.append(validate_artifact(
+        report_md, artifact_type="analysis_report_md", engine_producer="winarch_orchestrator",
+        run_id=run_id, base_dir=run_dir, require_nonempty_text=True,
+    ))
+    manifest_path = write_artifact_manifest(
+        run_dir / "evidence" / "artifact_manifest.json",
+        all_artifacts, run_id=run_id, target_sha256=target_sha,
+    )
+
+    # --- Stage 6: Persist to Unified Evidence SQLite Database (when available) ---
+    evidence_db_path: str | None = None
+    if enable_evidence_db:
+        try:
+            from .evidence_db import EvidenceDatabase
+            db = EvidenceDatabase(config.workspace_dir / "evidence.sqlite")
+            db.ingest_pipeline_report(report, all_artifacts)
+            evidence_db_path = str(db.db_path)
+        except ImportError:
+            evidence_db_path = None
+
     return {
-        "ok": True,
+        "schema_version": "1.0",
+        "run_id": run_id,
+        "status": verdict["status"],
+        "ok": verdict["ok"],
         "available": True,
+        "report_generated": True,
+        "analysis_completed": verdict["analysis_completed"],
+        "required_engines_completed": verdict["required_engines_completed"],
+        "cross_validation_completed": cross_validation_completed,
+        "required_engines": verdict["required_engines"],
+        "engines_attempted": verdict["engines_attempted"],
+        "engines_succeeded": verdict["engines_succeeded"],
+        "engines_failed": verdict["engines_failed"],
+        "engines_skipped": verdict["engines_skipped"],
+        "engines_unavailable": verdict["engines_unavailable"],
+        "errors": verdict["errors"],
+        "warnings": verdict["warnings"],
         "target": str(path),
-        "sha256": report["sha256"],
+        "sha256": target_sha,
         "detected_kind": kind,
         "depth": depth,
         "run_dir": str(run_dir),
         "report_json": str(report_json),
         "report_markdown": str(report_md),
-        "engines_run": engines_run,
+        "artifact_manifest": str(manifest_path),
+        "evidence_db": evidence_db_path,
+        "engines_run": [t.phase_id for t in telemetry],
         "engine_status": report["engine_status"],
         "recommendations": recommendations,
         "summary": {
@@ -321,5 +537,7 @@ def auto_analyze(
             "resource_count": phases.get("resources", {}).get("resource_count", 0) if "resources" in phases else 0,
             "cpp_rtti_classes": phases.get("cpp_classes", {}).get("type_count", 0) if "cpp_classes" in phases else 0,
             "rizin_functions": phases.get("rizin_functions", {}).get("total", 0) if "rizin_functions" in phases else 0,
+            "ghidra_functions": len(phases.get("ghidra_decompile", {}).get("functions", [])) if "ghidra_decompile" in phases else 0,
+            "cross_validation_status": cross_validation_result.get("status") if isinstance(cross_validation_result, dict) else None,
         },
     }
