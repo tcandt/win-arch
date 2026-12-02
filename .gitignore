@@ -5,6 +5,7 @@ __pycache__/
 build/
 dist/
 dist-staging/
+dist-v3.1/
 *.spec
 workspace/
 targets/

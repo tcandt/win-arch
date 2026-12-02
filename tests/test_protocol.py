@@ -84,8 +84,8 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(all(tool.name.startswith("wa_") for tool in tools))
             prompts = await client.list_prompts()
             resources = await client.list_resources()
-            self.assertEqual(len(prompts), 7)
-            self.assertEqual(len(resources), 7)
+            self.assertEqual(len(prompts), 8)
+            self.assertEqual(len(resources), 8)
             for prompt in prompts:
                 self.assertFalse(prompt.arguments)
                 result = await client.get_prompt(prompt.name)
@@ -209,8 +209,8 @@ class StdioTests(unittest.TestCase):
                 process.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
                 process.stdin.flush()
                 self.assertEqual(len(request("tools/list", {}, 2)["tools"]), 30)
-                self.assertEqual(len(request("prompts/list", {}, 3)["prompts"]), 7)
-                self.assertEqual(len(request("resources/list", {}, 4)["resources"]), 7)
+                self.assertEqual(len(request("prompts/list", {}, 3)["prompts"]), 8)
+                self.assertEqual(len(request("resources/list", {}, 4)["resources"]), 8)
                 call = request("tools/call", {"name": "wa_get_server_info", "arguments": {}}, 5)
                 self.assertFalse(call.get("isError", False))
                 call = request("tools/call", {
