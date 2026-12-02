@@ -156,18 +156,33 @@ def main() -> None:
     )
 
     ci_verified = ci_run.get("status") == "completed" and ci_run.get("conclusion") == "success"
+    fresh_op_calls = [c for c in fresh_mat.get("calls", []) if c.get("mode") in {"info", "fast_x86", "deep_x64", "sqlite_runs", "sqlite_functions"}]
     fresh_bootstrap_verified = (
         fresh_env.get("python_available_in_guest") is False
         and fresh_env.get("global_java_available_in_guest") is False
         and fresh_env.get("visual_studio_cl_available_in_guest") is False
-        and inst_rep.get("installer_exit_code") == 0
-        and inst_rep.get("verify_only_exit_code") == 0
+        and fresh_env.get("networking_enabled") is True
+        and fresh_env.get("host_tools_premapped") is False
+        and fresh_env.get("installer_exit_code") == 0
+        and fresh_env.get("verify_only_exit_code") == 0
+        and fresh_env.get("winarch_check_exit_code") == 0
+        and inst_rep.get("all_core_engines_verified") is True
+        and inst_rep.get("failures") == 0
         and fresh_mat.get("tools_listed_count") == 30
-        and fresh_mat.get("engine_smoke_checks_all_passed") is True
+        and fresh_mat.get("sqlite_evidence_db_exists") is True
+        and len(fresh_op_calls) == 5
+        and all(c.get("ok") is True and c.get("mcp_is_error") is False for c in fresh_op_calls)
     )
     import re
-    m_ci = re.search(r"Ran (\d+) tests? in ([0-9.]+)s\s+((?:OK|FAILED)(?:\s*\([^\)]*\))?)", ci_log_text)
-    remote_ci_summary = m_ci.group(0).replace("\r", "").replace("\n", " ") if m_ci else f"status={ci_run.get('status')} conclusion={ci_run.get('conclusion')}"
+    m_ci = re.search(
+        r"Ran (\d+) tests? in ([0-9.]+)s(?:[^\n]*\r?\n){1,4}[^\n]*\b(OK(?:\s*\([^\)]*\))?|FAILED(?:\s*\([^\)]*\))?)",
+        ci_log_text,
+    )
+    remote_ci_summary = (
+        f"Ran {m_ci.group(1)} tests in {m_ci.group(2)}s -> {m_ci.group(3).strip()} (windows-latest)"
+        if m_ci
+        else f"status={ci_run.get('status')} conclusion={ci_run.get('conclusion')}"
+    )
 
     # 6. Evaluate RELEASE.07 Mandatory Windows Core Gates 1..10
     gates = {
@@ -316,14 +331,16 @@ def main() -> None:
         },
         "fresh_online_bootstrap_sandbox": {
             "os": f"{fresh_env.get('os_caption')} {fresh_env.get('os_version')} (build {fresh_env.get('os_build')})",
-            "networking": fresh_env.get("networking"),
+            "networking_enabled": fresh_env.get("networking_enabled"),
+            "host_tools_premapped": fresh_env.get("host_tools_premapped"),
             "developer_tools_absent": True,
-            "installer_exit_code": inst_rep.get("installer_exit_code"),
-            "verify_only_exit_code": inst_rep.get("verify_only_exit_code"),
-            "bootstrap_duration_seconds": inst_rep.get("duration_seconds"),
+            "installer_exit_code": fresh_env.get("installer_exit_code"),
+            "verify_only_exit_code": fresh_env.get("verify_only_exit_code"),
+            "bootstrap_duration_seconds": fresh_env.get("installer_duration_seconds"),
             "engines_installed_and_callable": f"{sum(1 for e in inst_rep.get('engines', []) if e.get('callable'))}/{len(inst_rep.get('engines', []))}",
             "tools_listed": fresh_mat.get("tools_listed_count"),
-            "smoke_checks_all_passed": fresh_mat.get("engine_smoke_checks_all_passed"),
+            "operational_smoke_calls_ok": f"{sum(1 for c in fresh_op_calls if c.get('ok'))}/{len(fresh_op_calls)}",
+            "sqlite_evidence_db_bytes": fresh_mat.get("sqlite_evidence_db_bytes"),
         },
         "ide_live_mcp_verification": {
             "status": mcp_live.get("status"),
@@ -358,7 +375,7 @@ def main() -> None:
         f"- **Local Unit Tests**: **`{test_summary['passed']}/{test_summary['ran']} {test_summary['verdict']}`** (`exit_code={test_summary['exit_code']}`, `0` skipped, `{test_summary['duration_seconds']}s`)",
         f"- **Remote GitHub Actions CI**: Run ID `{ci_run.get('run_id')}` @ `{ci_run.get('head_sha')}` -> **`{ci_run.get('conclusion')}`** ({ci_run.get('html_url')})",
         f"- **Clean Windows Sandbox (Scenario A Offline)**: `{sb_env['os_caption']}` (build `{sb_env['os_build']}`, `Networking=Disable`, `python={sb_env['python_available_in_guest']}`, `java={sb_env['global_java_available_in_guest']}`, `cl={sb_env['visual_studio_cl_available_in_guest']}`) -> `17/17` Core operational + `deep` `551/551` + `export_c` `590/590` + Unicorn `0xd2d09372` + SQLite `{sb_mat['sqlite_evidence_db_size']}` bytes",
-        f"- **Clean Windows Sandbox (Scenario B Fresh Online Bootstrap)**: `{fresh_env.get('os_caption')}` (build `{fresh_env.get('os_build')}`, `Networking=Default`, `python={fresh_env.get('python_available_in_guest')}`, `java={fresh_env.get('global_java_available_in_guest')}`, `cl={fresh_env.get('visual_studio_cl_available_in_guest')}`) -> `install_portable_core.ps1` exit `{inst_rep.get('installer_exit_code')}` (`{inst_rep.get('duration_seconds')}s`) + `-VerifyOnly` exit `{inst_rep.get('verify_only_exit_code')}` + `30` MCP tools + `6/6` Core external engines callable",
+        f"- **Clean Windows Sandbox (Scenario B Fresh Online Bootstrap)**: `{fresh_env.get('os_caption')}` (build `{fresh_env.get('os_build')}`, `networking_enabled={fresh_env.get('networking_enabled')}`, `host_tools_premapped={fresh_env.get('host_tools_premapped')}`, `python={fresh_env.get('python_available_in_guest')}`, `java={fresh_env.get('global_java_available_in_guest')}`, `cl={fresh_env.get('visual_studio_cl_available_in_guest')}`) -> `install_portable_core.ps1` exit `{fresh_env.get('installer_exit_code')}` (`{fresh_env.get('installer_duration_seconds')}s`) + `-VerifyOnly` exit `{fresh_env.get('verify_only_exit_code')}` + `30` MCP tools + `6/6` Core external engines callable + `{sum(1 for c in fresh_op_calls if c.get('ok'))}/{len(fresh_op_calls)}` smoke calls OK",
         f"- **IDE Live MCP Config**: Updated `mcp_config.json` -> `dist-v3.1\\winarch-mcp.exe` (in-session status: `{mcp_live.get('status')}`, candidate stdio `3.1.0` ready)",
         "",
         "## 10 Mandatory Windows Core Acceptance Gates",

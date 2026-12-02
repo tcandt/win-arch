@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-02T12:07:21.899998+00:00",
+  "checked_at_utc": "2026-12-02T12:36:00.675838+00:00",
   "final_quality_gate": {
     "exists": true,
     "total_files": 40,
@@ -18,8 +18,8 @@
   },
   "portable_package_extracted": {
     "exists": true,
-    "total_files": 23,
-    "matched": 23,
+    "total_files": 24,
+    "matched": 24,
     "mismatched": [],
     "extra_unlisted_files": [],
     "all_hashes_valid": true
