@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02T08:42:11.546915+00:00",
+  "version": "3.1.0-rc-closure",
+  "branch": "feat/win-arch-3.1",
+  "base_head_commit_before_closure_commit": "aca1f1487eaa434970a44c028ca3e56274a66998",
+  "overall_release_status": "RELEASE_CANDIDATE",
+  "release_promotion_blockers": [
+    "Clean Windows VM deployment verification is NOT_TESTED on this workstation",
+    "Remote GitHub Actions CI run is NOT_TESTED until user authorizes push",
+    "RetDec Windows v5.0 binary is UNAVAILABLE due to missing EOL libcrypto-1_1-x64.dll",
+    "Android APK, Mach-O, and ARM64 live compiled fixtures are NOT_TESTED (toolchains absent)"
+  ],
+  "binaries": {
+    "portable_mcp_exe": {
+      "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+      "size_bytes": 116884990,
+      "sha256": "31c4b61d471e3b0b396a06380cc7eac7000bb08ef3467d06357f8a5b87a3aac9"
+    },
+    "isolated_emulator_worker": {
+      "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\winarch-emulator.exe",
+      "size_bytes": 29971053,
+      "sha256": "c0ce4e2ab8adb112e44ff7ff006c2e0a30a85c5b809ff79030989963f9c1bd5c"
+    }
+  },
+  "unit_tests": {
+    "log_file": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\rc-closure\\RC_TEST_RAW.log",
+    "ran": 96,
+    "duration_seconds": 44.335,
+    "passed": 96,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "ok": false
+  },
+  "gates": {
+    "Gate_A_Full_Decompilation_No_Truncation": {
+      "status": "VERIFIED",
+      "evidence": [
+        "artifacts/v3.1/rc-closure/FULL_DECOMPILATION_COVERAGE.md",
+        "artifacts/v3.1/rc-closure/FUNCTION_RECOVERY_BEFORE_AFTER.json",
+        "artifacts/v3.1/rc-closure/FUNCTION_ENUMERATION_REPORT.json",
+        "artifacts/v3.1/rc-closure/FULL_FUNCTION_INVENTORY.json",
+        "artifacts/v3.1/rc-closure/FUNCTION_PAGINATION_TEST.json",
+        "artifacts/v3.1/rc-closure/FUNCTION_TRUNCATION_REGRESSION.log"
+      ],
+      "summary": {
+        "core_benchmarks_100pct_decompiled": true,
+        "many_1024_ghidra_discovered": 1533,
+        "many_1024_rizin_discovered": 1030,
+        "many_1024_truncated": false
+      }
+    },
+    "Gate_B_PE64_Cpp_Class_Graph": {
+      "status": "VERIFIED",
+      "evidence": [
+        "artifacts/v3.1/rc-closure/PE64_CLASS_RECOVERY_REPORT.json"
+      ],
+      "summary": {
+        "native_core_x64_before_after": "1/4 -> 4/4",
+        "pe64_hierarchy_rtti_on": "5/5 (edges=6, vftables=8)",
+        "pe64_hierarchy_rtti_off_false_positives": 0
+      }
+    },
+    "Gate_C_Independent_Cross_Validation": {
+      "status": "VERIFIED",
+      "evidence": [
+        "artifacts/v3.1/rc-closure/FUNCTION_RECOVERY_BEFORE_AFTER.json",
+        "artifacts/v3.1/rc-closure/PROCESS_TREE_PERFORMANCE.json"
+      ],
+      "summary": {
+        "instruction_crosscheck": "Capstone vs Rizin boundaries, lengths, normalized mnemonics, branch targets (0 confirmed mismatches across all 4 core benchmarks)",
+        "semantic_validation_unicorn": {
+          "function": "wa_bench_arithmetic",
+          "rva": "0x1620",
+          "end_rva": "0x162e",
+          "inputs": {
+            "rcx": 10,
+            "rdx": 16
+          },
+          "expected_uint32": 3536884594,
+          "emulated_uint32": 3536884594,
+          "match": true,
+          "emulator_ok": true,
+          "stop_reason": "range_end",
+          "status": "DIRECTLY_VERIFIED"
+        }
+      }
+    },
+    "Gate_D_Portable_30_Tool_Runtime": {
+      "status": "VERIFIED",
+      "evidence": [
+        "artifacts/v3.1/rc-closure/PORTABLE_30_TOOL_MATRIX.json"
+      ],
+      "summary": {
+        "registered_tools": 30,
+        "unique_tools_exercised": 30,
+        "verified_operational_calls": 19,
+        "contract_verified_calls": 10,
+        "unavailable_or_source_only_verified_calls": 3,
+        "failed_calls": 0
+      }
+    },
+    "Gate_E_Live_Format_Coverage": {
+      "status": "PARTIAL",
+      "evidence": [
+        "artifacts/v3.1/rc-closure/LIVE_FORMAT_BENCHMARK_REPORT.json"
+      ],
+      "summary": {
+        "pe32_pe64_msvc_clang": "VERIFIED",
+        "dotnet_ilspy": "VERIFIED",
+        "elf64_lief_capstone_rizin_ghidra": "VERIFIED",
+        "android_apk": "NOT_TESTED",
+        "macho_arm64": "NOT_TESTED"
+      }
+    },
+    "Gate_F_Reproducibility_And_Clean_Env": {
+      "status": "PARTIAL_HOST_VERIFIED_CLEAN_VM_NOT_TESTED",
+      "evidence": [
+        "artifacts/v3.1/rc-closure/RC_TEST_RAW.log",
+        "artifacts/v3.1/rc-closure/PROCESS_TREE_PERFORMANCE.json",
+        "artifacts/v3.1/rc-closure/RELEASE_BLOCKERS.md",
+        "artifacts/v3.1/rc-closure/SHA256SUMS.txt"
+      ],
+      "summary": {
+        "host_unit_tests_passed": "96/96 (0 skipped, 0 failed)",
+        "process_tree_rss_measured_with_psutil": true,
+        "clean_vm_verification": "NOT_TESTED",
+        "remote_ci_execution": "NOT_TESTED"
+      }
+    }
+  }
+}

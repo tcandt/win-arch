@@ -1,0 +1,658 @@
+{
+  "generated_at": "2026-12-02T08:40:00.814785+00:00",
+  "executable": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+  "total_mcp_tools_registered": 30,
+  "unique_tools_exercised": 30,
+  "all_30_tools_exercised": true,
+  "distribution_profiles": {
+    "WinArch_Portable_Core": {
+      "description": "Bundled frozen EXE (Capstone, LIEF, YARA-X, Frida, Z3, pefile, PE32/PE64 RTTI, SQLite Evidence DB, Cross-Validation) + tools/winarch-emulator.exe (Unicorn) + external portable CLI engines (Ghidra, Rizin, capa, FLOSS, DIE, ILSpy, JADX, Apktool).",
+      "operational_in_frozen_mode": true
+    },
+    "WinArch_Portable_Full": {
+      "description": "Core + angr symbolic execution + Triton DBA + RetDec (with OpenSSL 1.1).",
+      "operational_in_frozen_mode": false,
+      "reason": "angr and triton-library are source-mode (.venv) only; RetDec requires external OpenSSL 1.1 DLL."
+    }
+  },
+  "results": [
+    {
+      "tool": "wa_get_server_info",
+      "classification": "bundled",
+      "test_mode": "operational",
+      "duration_seconds": 0.016,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "name",
+        "description",
+        "version",
+        "author",
+        "email",
+        "license",
+        "server_ready",
+        "tools",
+        "engine_registry_summary"
+      ]
+    },
+    {
+      "tool": "wa_engine_registry",
+      "classification": "bundled",
+      "test_mode": "operational",
+      "duration_seconds": 0.006,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "total_entries",
+        "third_party_engines",
+        "internal_analyzers",
+        "by_format",
+        "engines"
+      ]
+    },
+    {
+      "tool": "wa_inspect_pe",
+      "classification": "bundled_plus_external_portable",
+      "test_mode": "operational_unicode_path",
+      "duration_seconds": 0.491,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "target",
+        "sha256",
+        "size",
+        "pe",
+        "diec",
+        "limitations"
+      ]
+    },
+    {
+      "tool": "wa_inspect_binary",
+      "classification": "bundled",
+      "test_mode": "operational_elf64",
+      "duration_seconds": 0.004,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "engine",
+        "engine_version",
+        "target",
+        "sha256",
+        "size",
+        "binary"
+      ]
+    },
+    {
+      "tool": "wa_yara_scan",
+      "classification": "bundled",
+      "test_mode": "operational",
+      "duration_seconds": 0.013,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "engine",
+        "target",
+        "sha256",
+        "rules_loaded",
+        "rule_sources",
+        "compile_errors",
+        "warnings",
+        "match_count"
+      ]
+    },
+    {
+      "tool": "wa_extract_strings",
+      "classification": "bundled_plus_external_portable",
+      "test_mode": "operational",
+      "duration_seconds": 0.012,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "engine",
+        "floss_installed",
+        "target",
+        "sha256",
+        "counts",
+        "decoded",
+        "tight",
+        "stack"
+      ]
+    },
+    {
+      "tool": "wa_extract_resources",
+      "classification": "bundled",
+      "test_mode": "operational_unicode_path",
+      "duration_seconds": 0.074,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "engine",
+        "resource_hacker_installed",
+        "target",
+        "sha256",
+        "version_info",
+        "manifests",
+        "type_counts",
+        "resource_count"
+      ]
+    },
+    {
+      "tool": "wa_disassemble",
+      "classification": "bundled",
+      "test_mode": "operational_elf64",
+      "duration_seconds": 0.006,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "status",
+        "engine",
+        "engine_version",
+        "output_level",
+        "source",
+        "arch",
+        "endianness",
+        "base_address"
+      ]
+    },
+    {
+      "tool": "wa_analyze_cpp_classes",
+      "classification": "bundled",
+      "test_mode": "operational_pe64_rtti",
+      "duration_seconds": 0.15,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "status",
+        "rtti_found",
+        "engine",
+        "bitness",
+        "target",
+        "sha256",
+        "run_dir",
+        "output_dir"
+      ]
+    },
+    {
+      "tool": "wa_rizin_analyze",
+      "classification": "external_portable_provider",
+      "test_mode": "operational",
+      "duration_seconds": 0.237,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "status",
+        "engine",
+        "operation",
+        "target",
+        "sha256",
+        "run_dir",
+        "full_inventory_path",
+        "data"
+      ]
+    },
+    {
+      "tool": "wa_capa_analyze",
+      "classification": "external_portable_provider",
+      "test_mode": "operational",
+      "duration_seconds": 74.495,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "engine",
+        "target",
+        "sha256",
+        "run_dir",
+        "report_json",
+        "meta",
+        "capability_count",
+        "capabilities"
+      ]
+    },
+    {
+      "tool": "wa_extract_dotnet_source",
+      "classification": "external_portable_provider",
+      "test_mode": "operational_dotnet",
+      "duration_seconds": 0.472,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "returncode",
+        "timed_out",
+        "stdout",
+        "stderr",
+        "output_truncated",
+        "target",
+        "output_dir",
+        "run_dir"
+      ]
+    },
+    {
+      "tool": "wa_auto_analyze",
+      "classification": "bundled_plus_external_portable",
+      "test_mode": "operational_fast_unicode",
+      "duration_seconds": 0.872,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "schema_version",
+        "run_id",
+        "status",
+        "ok",
+        "available",
+        "report_generated",
+        "analysis_completed",
+        "required_engines_completed",
+        "cross_validation_completed",
+        "required_engines"
+      ]
+    },
+    {
+      "tool": "wa_auto_analyze",
+      "classification": "bundled_plus_external_portable",
+      "test_mode": "operational_standard",
+      "duration_seconds": 67.36,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "schema_version",
+        "run_id",
+        "status",
+        "ok",
+        "available",
+        "report_generated",
+        "analysis_completed",
+        "required_engines_completed",
+        "cross_validation_completed",
+        "required_engines"
+      ]
+    },
+    {
+      "tool": "wa_auto_analyze",
+      "classification": "bundled_plus_external_portable",
+      "test_mode": "operational_deep_ghidra_frozen",
+      "duration_seconds": 19.68,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "schema_version",
+        "run_id",
+        "status",
+        "ok",
+        "available",
+        "report_generated",
+        "analysis_completed",
+        "required_engines_completed",
+        "cross_validation_completed",
+        "required_engines"
+      ]
+    },
+    {
+      "tool": "wa_query_evidence",
+      "classification": "bundled",
+      "test_mode": "operational_sqlite",
+      "duration_seconds": 0.009,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "db_path",
+        "schema_version",
+        "entity",
+        "total",
+        "offset",
+        "limit",
+        "truncated",
+        "items"
+      ]
+    },
+    {
+      "tool": "wa_ghidra_query",
+      "classification": "external_portable_provider",
+      "test_mode": "operational_ghidra_headless",
+      "duration_seconds": 13.521,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "returncode",
+        "timed_out",
+        "stdout",
+        "stderr",
+        "output_truncated",
+        "backend",
+        "target",
+        "target_binding"
+      ]
+    },
+    {
+      "tool": "wa_ghidra_export_c",
+      "classification": "external_portable_provider",
+      "test_mode": "operational_ghidra_export",
+      "duration_seconds": 15.663,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "returncode",
+        "timed_out",
+        "stdout",
+        "stderr",
+        "output_truncated",
+        "backend",
+        "engine",
+        "engine_version"
+      ]
+    },
+    {
+      "tool": "wa_emulate_slice",
+      "classification": "separate_worker",
+      "test_mode": "operational_worker_isolation",
+      "duration_seconds": 1.386,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "VERIFIED_OPERATIONAL",
+      "summary_keys": [
+        "ok",
+        "available",
+        "completed",
+        "steps",
+        "stop_reason",
+        "error",
+        "target",
+        "sha256",
+        "architecture",
+        "image_base"
+      ]
+    },
+    {
+      "tool": "wa_frida_trace",
+      "classification": "bundled",
+      "test_mode": "contract_dry_run",
+      "duration_seconds": 0.005,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "executed",
+        "preset",
+        "script",
+        "report",
+        "target",
+        "duration",
+        "events",
+        "script_errors"
+      ]
+    },
+    {
+      "tool": "wa_memory_dump",
+      "classification": "external_portable_provider",
+      "test_mode": "contract_dry_run",
+      "duration_seconds": 0.038,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "process_inspection_error",
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error"
+      ]
+    },
+    {
+      "tool": "wa_x64dbg_bridge",
+      "classification": "optional_mcp_bridge",
+      "test_mode": "contract_no_active_debugger",
+      "duration_seconds": 0.003,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "authentication_missing",
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "target_binding",
+        "debugger"
+      ]
+    },
+    {
+      "tool": "wa_retdec_decompile",
+      "classification": "external_portable_provider_blocked_dll",
+      "test_mode": "contract_missing_openssl_dll",
+      "duration_seconds": 0.038,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "missing_runtime_dll",
+      "status": "UNAVAILABLE_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "status",
+        "engine",
+        "returncode",
+        "target",
+        "run_dir",
+        "duration_seconds"
+      ]
+    },
+    {
+      "tool": "wa_symbolic_analyze",
+      "classification": "source_mode_only",
+      "test_mode": "contract_source_mode_only",
+      "duration_seconds": 0.003,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "dependency_missing",
+      "status": "SOURCE_MODE_ONLY_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "missing"
+      ]
+    },
+    {
+      "tool": "wa_triton_analyze",
+      "classification": "source_mode_only",
+      "test_mode": "contract_source_mode_only",
+      "duration_seconds": 0.004,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "dependency_missing",
+      "status": "SOURCE_MODE_ONLY_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "missing"
+      ]
+    },
+    {
+      "tool": "wa_pcode_z3_simplify",
+      "classification": "bundled_plus_external_portable",
+      "test_mode": "contract_validation",
+      "duration_seconds": 0.003,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "pcode_error",
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error"
+      ]
+    },
+    {
+      "tool": "wa_extract_script_app",
+      "classification": "external_portable_provider",
+      "test_mode": "contract_non_script_pe",
+      "duration_seconds": 0.003,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "unsupported_format",
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "target"
+      ]
+    },
+    {
+      "tool": "wa_launch_dnspy",
+      "classification": "optional_gui",
+      "test_mode": "contract_safe_no_gui_spawn",
+      "duration_seconds": 0.003,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "launch_error",
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "target"
+      ]
+    },
+    {
+      "tool": "wa_decompile_apk",
+      "classification": "external_portable_provider",
+      "test_mode": "contract_invalid_target",
+      "duration_seconds": 0.002,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "invalid_target",
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "target"
+      ]
+    },
+    {
+      "tool": "wa_unpack_apk_resources",
+      "classification": "external_portable_provider",
+      "test_mode": "contract_invalid_target",
+      "duration_seconds": 0.003,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "invalid_target",
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "target"
+      ]
+    },
+    {
+      "tool": "wa_vmp_unpack",
+      "classification": "external_portable_provider",
+      "test_mode": "contract_dry_run",
+      "duration_seconds": 0.081,
+      "mcp_is_error": false,
+      "ok": false,
+      "error_code": "unsupported_static_target",
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "error",
+        "target",
+        "architecture",
+        "managed",
+        "image_base",
+        "next_tool",
+        "executed"
+      ]
+    },
+    {
+      "tool": "wa_vmp_devirt",
+      "classification": "external_portable_provider",
+      "test_mode": "contract_dry_run",
+      "duration_seconds": 0.08,
+      "mcp_is_error": false,
+      "ok": true,
+      "error_code": null,
+      "status": "CONTRACT_VERIFIED",
+      "summary_keys": [
+        "ok",
+        "available",
+        "executed",
+        "architecture",
+        "managed",
+        "image_base",
+        "route",
+        "target",
+        "steps",
+        "note"
+      ]
+    }
+  ]
+}

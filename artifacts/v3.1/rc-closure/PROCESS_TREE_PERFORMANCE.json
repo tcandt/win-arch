@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-02T08:10:23.422761+00:00",
+  "measurement_method": "psutil recursive child process-tree RSS / PrivateBytes / wall-clock sampling (distinct from Python tracemalloc)",
+  "records": [
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "size_bytes": 119808,
+      "mode": "deep_full_uncapped",
+      "wall_clock_seconds": 106.518,
+      "python_self_cpu_seconds": 7.828,
+      "peak_python_rss_mb": 100.09,
+      "peak_children_rss_mb": 943.92,
+      "peak_process_tree_rss_mb": 1038.51,
+      "peak_process_tree_private_mb": 2379.11,
+      "observed_child_processes": [
+        "capa.exe",
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "diec.exe",
+        "floss.exe",
+        "java.exe",
+        "rizin.exe"
+      ]
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "size_bytes": 156672,
+      "mode": "deep_full_uncapped",
+      "wall_clock_seconds": 91.09,
+      "python_self_cpu_seconds": 6.719,
+      "peak_python_rss_mb": 103.81,
+      "peak_children_rss_mb": 1029.61,
+      "peak_process_tree_rss_mb": 1131.74,
+      "peak_process_tree_private_mb": 1234.76,
+      "observed_child_processes": [
+        "capa.exe",
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "diec.exe",
+        "floss.exe",
+        "java.exe",
+        "rizin.exe"
+      ]
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "size_bytes": 89088,
+      "mode": "deep_full_uncapped",
+      "wall_clock_seconds": 90.603,
+      "python_self_cpu_seconds": 6.656,
+      "peak_python_rss_mb": 104.96,
+      "peak_children_rss_mb": 999.59,
+      "peak_process_tree_rss_mb": 1103.27,
+      "peak_process_tree_private_mb": 2384.5,
+      "observed_child_processes": [
+        "capa.exe",
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "diec.exe",
+        "floss.exe",
+        "java.exe",
+        "rizin.exe"
+      ]
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "size_bytes": 92160,
+      "mode": "deep_full_uncapped",
+      "wall_clock_seconds": 47.173,
+      "python_self_cpu_seconds": 3.281,
+      "peak_python_rss_mb": 104.68,
+      "peak_children_rss_mb": 993.41,
+      "peak_process_tree_rss_mb": 1097.91,
+      "peak_process_tree_private_mb": 1237.52,
+      "observed_child_processes": [
+        "capa.exe",
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "diec.exe",
+        "floss.exe",
+        "java.exe",
+        "rizin.exe"
+      ]
+    },
+    {
+      "fixture": "many_functions_1024_msvc_x64",
+      "size_bytes": 183296,
+      "mode": "ghidra_full_inventory_plus_bounded_25_decompile",
+      "wall_clock_seconds": 40.581,
+      "python_self_cpu_seconds": 3.203,
+      "peak_python_rss_mb": 89.54,
+      "peak_children_rss_mb": 1049.87,
+      "peak_process_tree_rss_mb": 1136.21,
+      "peak_process_tree_private_mb": 1229.29,
+      "observed_child_processes": [
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "java.exe"
+      ]
+    }
+  ],
+  "semantic_validation": {
+    "function": "wa_bench_arithmetic",
+    "rva": "0x1620",
+    "end_rva": "0x162e",
+    "inputs": {
+      "rcx": 10,
+      "rdx": 16
+    },
+    "expected_uint32": 3536884594,
+    "emulated_uint32": 3536884594,
+    "match": true,
+    "emulator_ok": true,
+    "stop_reason": "range_end",
+    "status": "DIRECTLY_VERIFIED"
+  }
+}

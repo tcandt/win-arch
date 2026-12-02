@@ -1,0 +1,15 @@
+{
+  "function": "wa_bench_arithmetic",
+  "rva": "0x1620",
+  "end_rva": "0x162e",
+  "inputs": {
+    "rcx": 10,
+    "rdx": 16
+  },
+  "expected_uint32": 3536884594,
+  "emulated_uint32": 3536884594,
+  "match": true,
+  "emulator_ok": true,
+  "stop_reason": "range_end",
+  "status": "DIRECTLY_VERIFIED"
+}

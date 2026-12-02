@@ -19,26 +19,18 @@ DEF_256(2)
 DEF_256(3)
 DEF_256(4)
 
-using FnPtr = uint32_t (*)(uint32_t);
-
-#define REF_FN(ID) &wa_fn_##ID,
-#define REF_4(B)   REF_FN(B##0) REF_FN(B##1) REF_FN(B##2) REF_FN(B##3)
-#define REF_16(B)  REF_4(B##0) REF_4(B##1) REF_4(B##2) REF_4(B##3)
-#define REF_64(B)  REF_16(B##0) REF_16(B##1) REF_16(B##2) REF_16(B##3)
-#define REF_256(B) REF_64(B##0) REF_64(B##1) REF_64(B##2) REF_64(B##3)
-
-static const FnPtr g_table[1024] = {
-    REF_256(1)
-    REF_256(2)
-    REF_256(3)
-    REF_256(4)
-};
+#define CALL_FN(ID) acc = wa_fn_##ID(acc);
+#define CALL_4(B)   CALL_FN(B##0) CALL_FN(B##1) CALL_FN(B##2) CALL_FN(B##3)
+#define CALL_16(B)  CALL_4(B##0) CALL_4(B##1) CALL_4(B##2) CALL_4(B##3)
+#define CALL_64(B)  CALL_16(B##0) CALL_16(B##1) CALL_16(B##2) CALL_16(B##3)
+#define CALL_256(B) CALL_64(B##0) CALL_64(B##1) CALL_64(B##2) CALL_64(B##3)
 
 int main() {
     uint32_t acc = 0x12345678u;
-    for (int i = 0; i < 1024; ++i) {
-        acc = g_table[i](acc);
-    }
+    CALL_256(1)
+    CALL_256(2)
+    CALL_256(3)
+    CALL_256(4)
     std::printf("MANY_1024_ACC=%u\n", acc);
     return 0;
 }

@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-02T07:52:44.621579+00:00",
+  "test_log_verification": {
+    "reported_total": 93,
+    "raw_log_ran": 93,
+    "raw_log_ok_lines": 87,
+    "raw_log_skipped": 0,
+    "raw_log_fail": 0,
+    "raw_log_error": 0,
+    "matches_claim": true
+  },
+  "mcp_tools_reported": 30,
+  "skills_on_disk": [
+    "01_binary_triage.md",
+    "02_architecture_blueprint.md",
+    "03_runtime_diagnostics.md",
+    "04_evidence_re_workflow.md",
+    "04_full_reconstruction.md",
+    "05_vmp_pcode_z3.md",
+    "06_autonomous_multi_engine.md",
+    "07_cross_validation_and_evidence.md"
+  ],
+  "benchmark_truncation_confirmed": [
+    {
+      "fixture": "native_core_msvc_x86_release",
+      "ghidra_exported": 150,
+      "all_map_functions": 623,
+      "truncated_at_150": true
+    },
+    {
+      "fixture": "native_core_msvc_x64_release",
+      "ghidra_exported": 150,
+      "all_map_functions": 569,
+      "truncated_at_150": true
+    },
+    {
+      "fixture": "gui_dialog_msvc_x86_release",
+      "ghidra_exported": 150,
+      "all_map_functions": 468,
+      "truncated_at_150": true
+    },
+    {
+      "fixture": "native_core_clang_x64_release",
+      "ghidra_exported": null,
+      "all_map_functions": null,
+      "truncated_at_150": false
+    }
+  ],
+  "identified_rc_gaps": [
+    "Ghidra export capped at max_ghidra_functions=150 in benchmarks and maxFunctions in WinArchExportC.java (no separate full function inventory).",
+    "Rizin analyze_functions capped at limit=250 without saving uncapped full inventory to disk.",
+    "PE64 RTTI scanner only created class entries for standalone COLs (1/4 concrete on x64 fixture) instead of building a full class graph including BaseClassDescriptors/TypeDescriptors.",
+    "Instruction cross-validation checked Capstone bytes == disk bytes instead of independent Capstone vs Rizin instruction boundary/length/mnemonic/branch cross-check.",
+    "Portable EXE verified 6 tools live, not full 30-tool operational matrix including Frozen Ghidra Headless Deep Pipeline.",
+    "Performance used Python tracemalloc only instead of full process-tree RSS/WorkingSet/CPU measurement.",
+    "Live .NET (ILSpy), ELF64, and Android fixtures not yet benchmarked end-to-end.",
+    "Commit drift: acceptance report generated at df3eb0e before docs commit 96b4593 and protocol fix 8bc7995."
+  ]
+}

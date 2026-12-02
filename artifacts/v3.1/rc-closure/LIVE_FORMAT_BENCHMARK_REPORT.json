@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-02T08:10:23.420960+00:00",
+  "dotnet": {
+    "console_exe": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\DotNetBench.exe",
+    "class_library_dll": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\DotNetBenchLib.dll",
+    "ilspy_exe_ok": true,
+    "ilspy_dll_ok": true,
+    "expected_symbols": [
+      "ITokenValidator",
+      "LicenseEngine",
+      "ComputeChecksum",
+      "VerifyRule",
+      "WINARCH_DOTNET_31"
+    ],
+    "recovered_symbols": [
+      "ITokenValidator",
+      "LicenseEngine",
+      "ComputeChecksum",
+      "VerifyRule",
+      "WINARCH_DOTNET_31"
+    ],
+    "recovery_ratio": "5/5",
+    "status": "VERIFIED"
+  },
+  "elf64": {
+    "binary": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\freestanding_elf64.elf",
+    "sha256": "cde4b2a03a0884bb678f9af241c87b5ce3025f1f0fed6ed3a2efd51c5f5c1247",
+    "entry_point_provenance": {
+      "module_sha256": "cde4b2a03a0884bb678f9af241c87b5ce3025f1f0fed6ed3a2efd51c5f5c1247",
+      "format": "ELF64",
+      "address_kind": "entry_point",
+      "rva": "0x11b0",
+      "va": "0x2011b0",
+      "file_offset": "0x1b0",
+      "image_base": "0x200000",
+      "section": ".text",
+      "architecture": "x64",
+      "bitness": 64,
+      "endianness": "little",
+      "executable": true,
+      "max_readable_bytes": 54,
+      "mapping_status": "VERIFIED"
+    },
+    "lief_ok": true,
+    "capstone_ok": true,
+    "capstone_instructions": 15,
+    "rizin_ok": true,
+    "rizin_functions": 3,
+    "ghidra_ok": true,
+    "ghidra_discovered": 3,
+    "ghidra_decompiled": 3,
+    "status": "VERIFIED"
+  },
+  "android_apk": {
+    "jadx_callable": true,
+    "apktool_callable": true,
+    "live_apk_benchmark_status": "NOT_TESTED",
+    "reason": "Android SDK build-tools (aapt2/d8/apksigner) not installed on this host to compile an owned ground-truth APK."
+  },
+  "macho_and_arm64": {
+    "live_benchmark_status": "NOT_TESTED",
+    "reason": "No macOS/Mach-O or ARM64 linker toolchain provisioned on this Windows x64 host."
+  }
+}
