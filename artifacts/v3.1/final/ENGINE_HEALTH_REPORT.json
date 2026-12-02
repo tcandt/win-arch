@@ -1,0 +1,1066 @@
+{
+  "total_entries": 25,
+  "third_party_engines": 23,
+  "internal_analyzers": 2,
+  "health_counts": {
+    "L3_CALLABLE": 20,
+    "L1_DETECTED": 4,
+    "NOT_DETECTED": 1
+  },
+  "engines": [
+    {
+      "engine_id": "ghidra",
+      "display_name": "Ghidra Headless",
+      "provider": "NSA",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/NationalSecurityAgency/ghidra",
+      "expected_version": ">=11.0",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O",
+        "DEX",
+        "RAW"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64",
+        "MIPS"
+      ],
+      "supported_operations": [
+        "functions",
+        "strings",
+        "pseudocode",
+        "references",
+        "export_c",
+        "pcode"
+      ],
+      "dependencies": [
+        "jdk25"
+      ],
+      "execution_mode": "jvm_cli",
+      "license": "Apache-2.0",
+      "timeout_seconds": 600,
+      "config_tool_key": "ghidra_headless",
+      "python_package": null,
+      "version_probe_args": [],
+      "artifact_contract": {
+        "required": [
+          "export.json"
+        ],
+        "output_level": "LEVEL_B_DECOMPILER_PSEUDOCODE"
+      },
+      "installed_version": "12.2",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\ghidra\\support\\analyzeHeadless.bat",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "java_probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)"
+        }
+      }
+    },
+    {
+      "engine_id": "ghidra_mcp",
+      "display_name": "GhidraMCP Bridge",
+      "provider": "LaurieWired",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/LaurieWired/GhidraMCP",
+      "expected_version": ">=1.0",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64"
+      ],
+      "supported_operations": [
+        "functions",
+        "strings",
+        "pseudocode"
+      ],
+      "dependencies": [
+        "ghidra"
+      ],
+      "execution_mode": "mcp_bridge",
+      "license": "Apache-2.0",
+      "timeout_seconds": 30,
+      "config_tool_key": null,
+      "python_package": null,
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": null,
+      "executable_path": null,
+      "health_status": "L1_DETECTED",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "url": "http://127.0.0.1:8766/mcp",
+        "backend": "headless",
+        "transport": "http"
+      }
+    },
+    {
+      "engine_id": "lief",
+      "display_name": "LIEF",
+      "provider": "Quarkslab",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/lief-project/LIEF",
+      "expected_version": ">=0.14",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64",
+        "MIPS"
+      ],
+      "supported_operations": [
+        "headers",
+        "sections",
+        "imports",
+        "exports",
+        "mitigations",
+        "signatures",
+        "rich_header"
+      ],
+      "dependencies": [],
+      "execution_mode": "python_lib",
+      "license": "Apache-2.0",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "lief",
+      "version_probe_args": [],
+      "artifact_contract": {
+        "output_level": "LEVEL_A_ORIGINAL_EVIDENCE"
+      },
+      "installed_version": "1.0.0",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "lief",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "engine_id": "pefile",
+      "display_name": "pefile",
+      "provider": "erocarrera",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/erocarrera/pefile",
+      "expected_version": ">=2023.2.7",
+      "supported_formats": [
+        "PE"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64"
+      ],
+      "supported_operations": [
+        "pe_headers",
+        "imports",
+        "exports",
+        "resources",
+        "version_info",
+        "manifest"
+      ],
+      "dependencies": [],
+      "execution_mode": "python_lib",
+      "license": "MIT",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "pefile",
+      "version_probe_args": [],
+      "artifact_contract": {
+        "output_level": "LEVEL_A_ORIGINAL_EVIDENCE"
+      },
+      "installed_version": "2024.8.26",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "pefile",
+        "version": "2024.8.26"
+      }
+    },
+    {
+      "engine_id": "diec",
+      "display_name": "Detect It Easy (DIE)",
+      "provider": "horsicq",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/horsicq/DIE-engine",
+      "expected_version": ">=3.0",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O",
+        "APK",
+        "DEX"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64"
+      ],
+      "supported_operations": [
+        "compiler_id",
+        "packer_id",
+        "linker_id"
+      ],
+      "dependencies": [],
+      "execution_mode": "portable_cli",
+      "license": "MIT",
+      "timeout_seconds": 300,
+      "config_tool_key": "diec",
+      "python_package": null,
+      "version_probe_args": [
+        "--version"
+      ],
+      "artifact_contract": {},
+      "installed_version": "4.0.0",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\die\\diec.exe",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "die 4.0.0"
+        }
+      }
+    },
+    {
+      "engine_id": "capstone",
+      "display_name": "Capstone Disassembler",
+      "provider": "capstone-engine",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/capstone-engine/capstone",
+      "expected_version": ">=5.0",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O",
+        "RAW"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64",
+        "MIPS"
+      ],
+      "supported_operations": [
+        "disassemble",
+        "instruction_verification"
+      ],
+      "dependencies": [],
+      "execution_mode": "python_lib",
+      "license": "BSD-3-Clause",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "capstone",
+      "version_probe_args": [],
+      "artifact_contract": {
+        "output_level": "LEVEL_A_ORIGINAL_EVIDENCE"
+      },
+      "installed_version": "5.0.9",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "capstone",
+        "version": "5.0.9"
+      }
+    },
+    {
+      "engine_id": "rizin",
+      "display_name": "Rizin",
+      "provider": "rizinorg",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/rizinorg/rizin",
+      "expected_version": ">=0.7",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O",
+        "RAW"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64",
+        "MIPS"
+      ],
+      "supported_operations": [
+        "info",
+        "sections",
+        "imports",
+        "exports",
+        "strings",
+        "functions",
+        "disasm",
+        "xrefs",
+        "cfg"
+      ],
+      "dependencies": [],
+      "execution_mode": "portable_cli",
+      "license": "LGPL-3.0",
+      "timeout_seconds": 300,
+      "config_tool_key": "rizin",
+      "python_package": null,
+      "version_probe_args": [
+        "-v"
+      ],
+      "artifact_contract": {
+        "output_level": "LEVEL_A_ORIGINAL_EVIDENCE"
+      },
+      "installed_version": "0.9.1",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\rizin\\bin\\rizin.exe",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "rizin 0.9.1 @ windows-x86-64\ncommit: c3a90e9226d977f58f4e9c75f78fa6b07afe13c7"
+        }
+      }
+    },
+    {
+      "engine_id": "retdec",
+      "display_name": "Avast RetDec",
+      "provider": "Avast",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/avast/retdec",
+      "expected_version": ">=5.0",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "MIPS"
+      ],
+      "supported_operations": [
+        "decompile_c"
+      ],
+      "dependencies": [
+        "openssl-1.1-runtime"
+      ],
+      "execution_mode": "portable_cli",
+      "license": "MIT",
+      "timeout_seconds": 600,
+      "config_tool_key": "retdec",
+      "python_package": null,
+      "version_probe_args": [
+        "--help"
+      ],
+      "artifact_contract": {
+        "required": [
+          "*.c"
+        ],
+        "output_level": "LEVEL_B_DECOMPILER_PSEUDOCODE"
+      },
+      "installed_version": null,
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\retdec\\bin\\retdec-decompiler.exe",
+      "health_status": "L1_DETECTED",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": false,
+          "returncode": 3221225781,
+          "error_code": "missing_runtime_dll",
+          "output": ""
+        }
+      }
+    },
+    {
+      "engine_id": "capa",
+      "display_name": "FLARE capa",
+      "provider": "Mandiant",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/mandiant/capa",
+      "expected_version": ">=7.0",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        ".NET"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "capabilities",
+        "mitre_attack",
+        "mbc"
+      ],
+      "dependencies": [],
+      "execution_mode": "portable_cli",
+      "license": "Apache-2.0",
+      "timeout_seconds": 300,
+      "config_tool_key": "capa",
+      "python_package": null,
+      "version_probe_args": [
+        "--version"
+      ],
+      "artifact_contract": {},
+      "installed_version": "10.0.0",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\capa\\capa.exe",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "capa.exe 10.0.0"
+        }
+      }
+    },
+    {
+      "engine_id": "floss",
+      "display_name": "FLARE FLOSS",
+      "provider": "Mandiant",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/mandiant/flare-floss",
+      "expected_version": ">=3.0",
+      "supported_formats": [
+        "PE",
+        "ELF"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "static_strings",
+        "stack_strings",
+        "tight_strings",
+        "decoded_strings"
+      ],
+      "dependencies": [],
+      "execution_mode": "portable_cli",
+      "license": "Apache-2.0",
+      "timeout_seconds": 300,
+      "config_tool_key": "floss",
+      "python_package": null,
+      "version_probe_args": [
+        "--version"
+      ],
+      "artifact_contract": {},
+      "installed_version": "3.2.0-0",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\floss\\floss.exe",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "floss.exe v3.2.0-0-g69e8ea2"
+        }
+      }
+    },
+    {
+      "engine_id": "yara_x",
+      "display_name": "YARA-X",
+      "provider": "VirusTotal",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/VirusTotal/yara-x",
+      "expected_version": ">=1.0",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O",
+        "APK",
+        "RAW"
+      ],
+      "supported_architectures": [
+        "any"
+      ],
+      "supported_operations": [
+        "signature_scan"
+      ],
+      "dependencies": [],
+      "execution_mode": "python_lib",
+      "license": "BSD-3-Clause",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "yara-x",
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": "1.25.0",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "yara-x",
+        "version": "1.25.0"
+      }
+    },
+    {
+      "engine_id": "cpp_rtti_analyzer",
+      "display_name": "Win-Arch C++ RTTI Analyzer",
+      "provider": "Win-Arch (Internal)",
+      "is_third_party": false,
+      "upstream_repository": "https://github.com/tcandt/win-arch",
+      "expected_version": "3.1.0",
+      "supported_formats": [
+        "PE"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "msvc_rtti",
+        "class_hierarchy",
+        "vtables",
+        "business_seeds"
+      ],
+      "dependencies": [
+        "pefile",
+        "capstone"
+      ],
+      "execution_mode": "internal_analyzer",
+      "license": "MIT",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": null,
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": "3.1.0",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {}
+    },
+    {
+      "engine_id": "ilspycmd",
+      "display_name": "ILSpy CLI",
+      "provider": "icsharpcode",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/icsharpcode/ILSpy",
+      "expected_version": ">=8.0",
+      "supported_formats": [
+        ".NET"
+      ],
+      "supported_architectures": [
+        "MSIL",
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "decompile_csharp"
+      ],
+      "dependencies": [
+        "dotnet"
+      ],
+      "execution_mode": "portable_cli",
+      "license": "MIT",
+      "timeout_seconds": 300,
+      "config_tool_key": "ilspycmd",
+      "python_package": null,
+      "version_probe_args": [
+        "--version"
+      ],
+      "artifact_contract": {},
+      "installed_version": "11.2.0",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\ilspy\\ilspycmd.exe",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "ilspycmd: 11.2.0.10050\nICSharpCode.Decompiler: 11.2.0.10050"
+        }
+      }
+    },
+    {
+      "engine_id": "dnspy",
+      "display_name": "dnSpyEx",
+      "provider": "dnSpyEx",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/dnSpyEx/dnSpy",
+      "expected_version": ">=6.0",
+      "supported_formats": [
+        ".NET"
+      ],
+      "supported_architectures": [
+        "MSIL",
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "interactive_debug"
+      ],
+      "dependencies": [],
+      "execution_mode": "gui",
+      "license": "GPL-3.0",
+      "timeout_seconds": 300,
+      "config_tool_key": "dnspy",
+      "python_package": null,
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": null,
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\dnspy\\dnSpy.exe",
+      "health_status": "L1_DETECTED",
+      "verification_status": "NOT_TESTED",
+      "health_details": {}
+    },
+    {
+      "engine_id": "jadx",
+      "display_name": "JADX",
+      "provider": "skylot",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/skylot/jadx",
+      "expected_version": ">=1.5",
+      "supported_formats": [
+        "APK",
+        "DEX",
+        "AAR",
+        "JAR"
+      ],
+      "supported_architectures": [
+        "Dalvik",
+        "JVM"
+      ],
+      "supported_operations": [
+        "decompile_java",
+        "manifest"
+      ],
+      "dependencies": [
+        "jdk21"
+      ],
+      "execution_mode": "jvm_cli",
+      "license": "Apache-2.0",
+      "timeout_seconds": 300,
+      "config_tool_key": "jadx",
+      "python_package": null,
+      "version_probe_args": [
+        "--version"
+      ],
+      "artifact_contract": {},
+      "installed_version": "1.5.7",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\jadx\\bin\\jadx.bat",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "1.5.7"
+        }
+      }
+    },
+    {
+      "engine_id": "apktool",
+      "display_name": "Apktool",
+      "provider": "iBotPeaches",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/iBotPeaches/Apktool",
+      "expected_version": ">=2.9",
+      "supported_formats": [
+        "APK"
+      ],
+      "supported_architectures": [
+        "Dalvik",
+        "ARM",
+        "ARM64",
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "unpack_resources",
+        "manifest",
+        "smali"
+      ],
+      "dependencies": [
+        "jdk21"
+      ],
+      "execution_mode": "jvm_cli",
+      "license": "Apache-2.0",
+      "timeout_seconds": 300,
+      "config_tool_key": "apktool",
+      "python_package": null,
+      "version_probe_args": [
+        "--version"
+      ],
+      "artifact_contract": {},
+      "installed_version": "3.0.3",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\apktool\\apktool.jar",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "3.0.3"
+        }
+      }
+    },
+    {
+      "engine_id": "pe_resources",
+      "display_name": "Win-Arch PE Resource Extractor",
+      "provider": "Win-Arch (Internal)",
+      "is_third_party": false,
+      "upstream_repository": "https://github.com/tcandt/win-arch",
+      "expected_version": "3.1.0",
+      "supported_formats": [
+        "PE"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM64"
+      ],
+      "supported_operations": [
+        "manifest",
+        "version_info",
+        "dialogs",
+        "icons",
+        "strings",
+        "rcdata"
+      ],
+      "dependencies": [
+        "pefile"
+      ],
+      "execution_mode": "internal_analyzer",
+      "license": "MIT",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": null,
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": "3.1.0",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {}
+    },
+    {
+      "engine_id": "resource_hacker",
+      "display_name": "Resource Hacker",
+      "provider": "Angus Johnson",
+      "is_third_party": true,
+      "upstream_repository": "https://www.angusj.com/resourcehacker/",
+      "expected_version": ">=5.0",
+      "supported_formats": [
+        "PE"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "extract_rc"
+      ],
+      "dependencies": [],
+      "execution_mode": "portable_cli",
+      "license": "Proprietary Freeware",
+      "timeout_seconds": 300,
+      "config_tool_key": "resource_hacker",
+      "python_package": null,
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": null,
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\resource_hacker\\ResourceHacker.exe",
+      "health_status": "NOT_DETECTED",
+      "verification_status": "NOT_TESTED",
+      "health_details": {}
+    },
+    {
+      "engine_id": "unicorn",
+      "display_name": "Unicorn Engine",
+      "provider": "unicorn-engine",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/unicorn-engine/unicorn",
+      "expected_version": ">=2.1",
+      "supported_formats": [
+        "PE",
+        "RAW"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64"
+      ],
+      "supported_operations": [
+        "emulate_slice"
+      ],
+      "dependencies": [
+        "capstone"
+      ],
+      "execution_mode": "python_lib",
+      "license": "GPL-2.0",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "unicorn",
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": "2.1.4",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "unicorn",
+        "version": "2.1.4"
+      }
+    },
+    {
+      "engine_id": "angr",
+      "display_name": "angr",
+      "provider": "angr",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/angr/angr",
+      "expected_version": ">=9.2",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "Mach-O"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64",
+        "MIPS"
+      ],
+      "supported_operations": [
+        "loader_info",
+        "cfg_fast",
+        "symbolic_explore"
+      ],
+      "dependencies": [
+        "z3-solver"
+      ],
+      "execution_mode": "python_lib",
+      "license": "BSD-2-Clause",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "angr",
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": "10.0.7",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "angr",
+        "version": "10.0.7"
+      }
+    },
+    {
+      "engine_id": "triton",
+      "display_name": "Triton DBA",
+      "provider": "JonathanSalwan",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/JonathanSalwan/Triton",
+      "expected_version": ">=1.0.0rc2",
+      "supported_formats": [
+        "PE",
+        "RAW"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64"
+      ],
+      "supported_operations": [
+        "symbolic_ast",
+        "taint_analysis",
+        "ast_simplification"
+      ],
+      "dependencies": [],
+      "execution_mode": "python_lib",
+      "license": "Apache-2.0",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "triton-library",
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": "1.0.0rc4",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "triton-library",
+        "version": "1.0.0rc4"
+      }
+    },
+    {
+      "engine_id": "frida",
+      "display_name": "Frida",
+      "provider": "Ole Andr\u00e9 Vadla Ravn\u00e5s",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/frida/frida",
+      "expected_version": ">=17.0",
+      "supported_formats": [
+        "PE",
+        "ELF",
+        "APK"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64",
+        "ARM",
+        "ARM64"
+      ],
+      "supported_operations": [
+        "runtime_trace",
+        "api_hooks"
+      ],
+      "dependencies": [],
+      "execution_mode": "python_lib",
+      "license": "wxWindows-3.1",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "frida",
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": "17.29.0",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "frida",
+        "version": "17.29.0"
+      }
+    },
+    {
+      "engine_id": "x64dbg",
+      "display_name": "x64dbg / x32dbg MCP",
+      "provider": "x64dbg",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/x64dbg/x64dbg",
+      "expected_version": "snapshot",
+      "supported_formats": [
+        "PE"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "debug_status",
+        "registers",
+        "memory_read"
+      ],
+      "dependencies": [
+        "x64dbg_mcp"
+      ],
+      "execution_mode": "mcp_bridge",
+      "license": "GPL-3.0",
+      "timeout_seconds": 300,
+      "config_tool_key": "x64dbg",
+      "python_package": null,
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": null,
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\x64dbg\\release\\x64\\x64dbg.exe",
+      "health_status": "L1_DETECTED",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "url": "http://127.0.0.1:9094/",
+        "backend": "mcp",
+        "transport": "http"
+      }
+    },
+    {
+      "engine_id": "pe_sieve",
+      "display_name": "pe-sieve",
+      "provider": "hasherezade",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/hasherezade/pe-sieve",
+      "expected_version": ">=0.4",
+      "supported_formats": [
+        "PE"
+      ],
+      "supported_architectures": [
+        "x86",
+        "x64"
+      ],
+      "supported_operations": [
+        "memory_dump",
+        "iat_recovery"
+      ],
+      "dependencies": [],
+      "execution_mode": "portable_cli",
+      "license": "BSD-2-Clause",
+      "timeout_seconds": 300,
+      "config_tool_key": "pe_sieve64",
+      "python_package": null,
+      "version_probe_args": [
+        "/version"
+      ],
+      "artifact_contract": {},
+      "installed_version": "0.4.1",
+      "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\pe-sieve\\pe-sieve64.exe",
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "probe": {
+          "callable": true,
+          "returncode": 0,
+          "output": "0.4.1.1"
+        }
+      }
+    },
+    {
+      "engine_id": "z3",
+      "display_name": "Z3 Theorem Prover",
+      "provider": "Microsoft Research",
+      "is_third_party": true,
+      "upstream_repository": "https://github.com/Z3Prover/z3",
+      "expected_version": ">=4.13",
+      "supported_formats": [
+        "P-Code",
+        "AST"
+      ],
+      "supported_architectures": [
+        "any"
+      ],
+      "supported_operations": [
+        "pcode_z3_simplify",
+        "constraint_solving"
+      ],
+      "dependencies": [],
+      "execution_mode": "python_lib",
+      "license": "MIT",
+      "timeout_seconds": 300,
+      "config_tool_key": null,
+      "python_package": "z3-solver",
+      "version_probe_args": [],
+      "artifact_contract": {},
+      "installed_version": "5.3.3.0",
+      "executable_path": null,
+      "health_status": "L3_CALLABLE",
+      "verification_status": "NOT_TESTED",
+      "health_details": {
+        "package": "z3-solver",
+        "version": "5.3.3.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Win-Arch CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  windows-unit-and-protocol:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Win-Arch and core dependencies
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python.exe -m pip install --upgrade pip
+          .venv\Scripts\python.exe -m pip install -e ".[build]"
+          .venv\Scripts\python.exe -m pip install capstone unicorn z3-solver lief yara-x frida
+
+      - name: Validate dependency graph and metadata
+        run: |
+          .venv\Scripts\python.exe -m pip check
+          .venv\Scripts\winarch.exe --version
+          .venv\Scripts\winarch.exe check
+
+      - name: Run unit, regression, reporting, installer, address-space, cross-validation, and MCP protocol tests
+        run: |
+          .venv\Scripts\python.exe -m unittest tests.test_core tests.test_p0_regressions tests.test_reporting_integrity tests.test_installer_contracts tests.test_rc_closure tests.test_registry_and_address_space tests.test_cross_validation_and_evidence tests.test_protocol -v
+
+      - name: Verify PyInstaller portable build
+        run: |
+          .\build_exe.bat
+          .\dist\winarch-mcp.exe --version
+          .\dist\winarch-mcp.exe check

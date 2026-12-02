@@ -1,0 +1,826 @@
+{
+  "gui_arch_msvc_x86_release": {
+    "expected_user_classes": [
+      "IConfigStore",
+      "IniConfigStore",
+      "IAppController",
+      "AppController"
+    ],
+    "matched_user_classes": [
+      "IConfigStore",
+      "IniConfigStore",
+      "IAppController",
+      "AppController"
+    ],
+    "class_graph": {
+      "schema_version": "2.0",
+      "nodes": [
+        {
+          "name": "AppController",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a0dc",
+          "type_descriptor_va": "0x48a0dc",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x486858"
+          ]
+        },
+        {
+          "name": "DNameNode",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a11c",
+          "type_descriptor_va": "0x48a11c",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x48690c"
+          ]
+        },
+        {
+          "name": "DNameStatusNode",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a190",
+          "type_descriptor_va": "0x48a190",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x486a78"
+          ]
+        },
+        {
+          "name": "IAppController",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a0b8",
+          "type_descriptor_va": "0x48a0b8",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x486800"
+          ]
+        },
+        {
+          "name": "IConfigStore",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a074",
+          "type_descriptor_va": "0x48a074",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x48674c"
+          ]
+        },
+        {
+          "name": "IniConfigStore",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a094",
+          "type_descriptor_va": "0x48a094",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x4867a4"
+          ]
+        },
+        {
+          "name": "charNode",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a138",
+          "type_descriptor_va": "0x48a138",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x486964"
+          ]
+        },
+        {
+          "name": "pDNameNode",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a170",
+          "type_descriptor_va": "0x48a170",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x486a1c"
+          ]
+        },
+        {
+          "name": "pairNode",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a1b4",
+          "type_descriptor_va": "0x48a1b4",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x486ad4"
+          ]
+        },
+        {
+          "name": "pcharNode",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a154",
+          "type_descriptor_va": "0x48a154",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x4869c0"
+          ]
+        },
+        {
+          "name": "std::bad_alloc",
+          "raw_name": null,
+          "role": "abstract_or_base_class",
+          "is_concrete": false,
+          "is_abstract_or_base_only": true,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x89f04",
+          "type_descriptor_va": "0x489f04",
+          "vftable_count": 0,
+          "classification": "third_party",
+          "recovery_sources": [
+            "standalone_type_descriptor"
+          ],
+          "evidence_refs": [
+            "TD:0x489f04"
+          ]
+        },
+        {
+          "name": "std::bad_exception",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x89f28",
+          "type_descriptor_va": "0x489f28",
+          "vftable_count": 1,
+          "classification": "third_party",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x486b88"
+          ]
+        },
+        {
+          "name": "std::exception",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x89f50",
+          "type_descriptor_va": "0x489f50",
+          "vftable_count": 1,
+          "classification": "third_party",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x486b30"
+          ]
+        },
+        {
+          "name": "type_info",
+          "raw_name": null,
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0x8a100",
+          "type_descriptor_va": "0x48a100",
+          "vftable_count": 1,
+          "classification": "third_party",
+          "recovery_sources": [
+            "complete_object_locator"
+          ],
+          "evidence_refs": [
+            "COL:0x4868b4"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "derived": "AppController",
+          "base": "IAppController",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0x86834",
+          "evidence_chd_rva": "0x86870"
+        },
+        {
+          "derived": "DNameStatusNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0x86940",
+          "evidence_chd_rva": "0x86a90"
+        },
+        {
+          "derived": "IniConfigStore",
+          "base": "IConfigStore",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0x86780",
+          "evidence_chd_rva": "0x867bc"
+        },
+        {
+          "derived": "charNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0x86940",
+          "evidence_chd_rva": "0x8697c"
+        },
+        {
+          "derived": "pDNameNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0x86940",
+          "evidence_chd_rva": "0x86a34"
+        },
+        {
+          "derived": "pairNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0x86940",
+          "evidence_chd_rva": "0x86aec"
+        },
+        {
+          "derived": "pcharNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0x86940",
+          "evidence_chd_rva": "0x869d8"
+        },
+        {
+          "derived": "std::bad_exception",
+          "base": "std::exception",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0x86b64",
+          "evidence_chd_rva": "0x86ba0"
+        }
+      ]
+    }
+  },
+  "gui_arch_msvc_x64_release": {
+    "expected_user_classes": [
+      "IConfigStore",
+      "IniConfigStore",
+      "IAppController",
+      "AppController"
+    ],
+    "matched_user_classes": [
+      "IConfigStore",
+      "IniConfigStore",
+      "IAppController",
+      "AppController"
+    ],
+    "class_graph": {
+      "schema_version": "2.0",
+      "nodes": [
+        {
+          "name": "AppController",
+          "raw_name": ".?AVAppController@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0338",
+          "type_descriptor_va": "0x1400b0338",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5bc0",
+            "BCD:0x1400a5c20"
+          ]
+        },
+        {
+          "name": "DNameNode",
+          "raw_name": ".?AVDNameNode@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0390",
+          "type_descriptor_va": "0x1400b0390",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5cd8",
+            "BCD:0x1400a5d30"
+          ]
+        },
+        {
+          "name": "DNameStatusNode",
+          "raw_name": ".?AVDNameStatusNode@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0430",
+          "type_descriptor_va": "0x1400b0430",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5f10",
+            "BCD:0x1400a5f70"
+          ]
+        },
+        {
+          "name": "IAppController",
+          "raw_name": ".?AVIAppController@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0308",
+          "type_descriptor_va": "0x1400b0308",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5b38",
+            "BCD:0x1400a5b90"
+          ]
+        },
+        {
+          "name": "IConfigStore",
+          "raw_name": ".?AVIConfigStore@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb02a8",
+          "type_descriptor_va": "0x1400b02a8",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5a20",
+            "BCD:0x1400a5a78"
+          ]
+        },
+        {
+          "name": "IniConfigStore",
+          "raw_name": ".?AVIniConfigStore@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb02d8",
+          "type_descriptor_va": "0x1400b02d8",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5aa8",
+            "BCD:0x1400a5b08"
+          ]
+        },
+        {
+          "name": "charNode",
+          "raw_name": ".?AVcharNode@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb03b8",
+          "type_descriptor_va": "0x1400b03b8",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5d60",
+            "BCD:0x1400a5dc0"
+          ]
+        },
+        {
+          "name": "pDNameNode",
+          "raw_name": ".?AVpDNameNode@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0408",
+          "type_descriptor_va": "0x1400b0408",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5e80",
+            "BCD:0x1400a5ee0"
+          ]
+        },
+        {
+          "name": "pairNode",
+          "raw_name": ".?AVpairNode@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0460",
+          "type_descriptor_va": "0x1400b0460",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5fa0",
+            "BCD:0x1400a6000"
+          ]
+        },
+        {
+          "name": "pcharNode",
+          "raw_name": ".?AVpcharNode@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb03e0",
+          "type_descriptor_va": "0x1400b03e0",
+          "vftable_count": 1,
+          "classification": "unclassified",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5df0",
+            "BCD:0x1400a5e50"
+          ]
+        },
+        {
+          "name": "std::bad_alloc",
+          "raw_name": ".?AVbad_alloc@std@@",
+          "role": "abstract_or_base_class",
+          "is_concrete": false,
+          "is_abstract_or_base_only": true,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0118",
+          "type_descriptor_va": "0x1400b0118",
+          "vftable_count": 0,
+          "classification": "third_party",
+          "recovery_sources": [
+            "standalone_type_descriptor"
+          ],
+          "evidence_refs": [
+            "TD:.data:0x1400b0118"
+          ]
+        },
+        {
+          "name": "std::bad_exception",
+          "raw_name": ".?AVbad_exception@std@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0148",
+          "type_descriptor_va": "0x1400b0148",
+          "vftable_count": 1,
+          "classification": "third_party",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a60b8",
+            "BCD:0x1400a6118"
+          ]
+        },
+        {
+          "name": "std::exception",
+          "raw_name": ".?AVexception@std@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0178",
+          "type_descriptor_va": "0x1400b0178",
+          "vftable_count": 1,
+          "classification": "third_party",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a6030",
+            "BCD:0x1400a6088"
+          ]
+        },
+        {
+          "name": "type_info",
+          "raw_name": ".?AVtype_info@@",
+          "role": "concrete_class",
+          "is_concrete": true,
+          "is_abstract_or_base_only": false,
+          "multiple_inheritance": false,
+          "virtual_inheritance": false,
+          "type_descriptor_rva": "0xb0368",
+          "type_descriptor_va": "0x1400b0368",
+          "vftable_count": 1,
+          "classification": "third_party",
+          "recovery_sources": [
+            "complete_object_locator",
+            "base_class_descriptor"
+          ],
+          "evidence_refs": [
+            "COL:0x1400a5c50",
+            "BCD:0x1400a5ca8"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "derived": "AppController",
+          "base": "IAppController",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0xa5b90",
+          "evidence_chd_rva": "0xa5bf0"
+        },
+        {
+          "derived": "DNameStatusNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0xa5d30",
+          "evidence_chd_rva": "0xa5f40"
+        },
+        {
+          "derived": "IniConfigStore",
+          "base": "IConfigStore",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0xa5a78",
+          "evidence_chd_rva": "0xa5ad8"
+        },
+        {
+          "derived": "charNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0xa5d30",
+          "evidence_chd_rva": "0xa5d90"
+        },
+        {
+          "derived": "pDNameNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0xa5d30",
+          "evidence_chd_rva": "0xa5eb0"
+        },
+        {
+          "derived": "pairNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0xa5d30",
+          "evidence_chd_rva": "0xa5fd0"
+        },
+        {
+          "derived": "pcharNode",
+          "base": "DNameNode",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0xa5d30",
+          "evidence_chd_rva": "0xa5e20"
+        },
+        {
+          "derived": "std::bad_exception",
+          "base": "std::exception",
+          "edge_kind": "DIRECT",
+          "is_direct": true,
+          "is_virtual_base": false,
+          "inheritance_style": "single_nonvirtual",
+          "mdisp": 0,
+          "pdisp": -1,
+          "vdisp": 0,
+          "via_intermediate": null,
+          "evidence_bcd_rva": "0xa6088",
+          "evidence_chd_rva": "0xa60e8"
+        }
+      ]
+    }
+  }
+}

@@ -39,7 +39,24 @@ def capa_analyze(
 
     proc = run_command(cmd, timeout=config.process_timeout, logs_dir=run_dir)
     stdout_file = run_dir / "stdout.log"
+    stderr_file = run_dir / "stderr.log"
     if not proc.get("ok"):
+        rc = proc.get("returncode")
+        stderr_txt = stderr_file.read_text(encoding="utf-8", errors="replace") if stderr_file.is_file() else ""
+        if rc in {11, 12, 13, 14, 18} or "does not appear to target a supported" in stderr_txt or "Unsupported" in stderr_txt:
+            return {
+                **proc,
+                "ok": False,
+                "available": True,
+                "status": "UNSUPPORTED",
+                "engine": "capa",
+                "error": {
+                    "code": "unsupported_format",
+                    "message": f"capa does not support this target format/OS (exit {rc}).",
+                },
+                "target": str(path),
+                "run_dir": str(run_dir),
+            }
         return {**proc, "target": str(path), "run_dir": str(run_dir)}
 
     try:

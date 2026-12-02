@@ -1,0 +1,55 @@
+{
+  "project": "Win-Arch / WinArch-MCP",
+  "previous_version": "3.0.0",
+  "current_version": "3.1.0",
+  "baseline_commit": "8f462064acdfcf652351e32da3278811db044f91",
+  "final_commit": "df3eb0e81251efed8330c965ecf346871ae5580c",
+  "branch": "feat/win-arch-3.1",
+  "release_decision": "RELEASE_CANDIDATE",
+  "decision_rationale": "All 6 required acceptance gates (A-F) passed on real binaries, real MSVC/Clang ground-truth benchmarks, real Ghidra 12.2 Headless runs, real portable EXE MCP stdio verification, and full unit/protocol test suite; marked RELEASE_CANDIDATE (rather than unconditionally RELEASE_READY) because optional RetDec requires OpenSSL 1.1 runtime DLL, CI has not yet executed remotely on GitHub, and portable EXE was not tested in a separate clean Windows VM.",
+  "gates": {
+    "GATE_A_Critical_Correctness": "VERIFIED",
+    "GATE_B_Native_Analysis": "VERIFIED",
+    "GATE_C_Cross_Validation": "VERIFIED",
+    "GATE_D_Evidence_Integrity": "VERIFIED",
+    "GATE_E_Portable_Deployment": "VERIFIED",
+    "GATE_F_Reproducibility": "VERIFIED"
+  },
+  "tests": {
+    "generated_at": "2026-12-02T07:37:56.932773+00:00",
+    "returncode": 0,
+    "total_discovered": 93,
+    "total_executed": 93,
+    "passed": 93,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 91.233,
+    "ok": true
+  },
+  "mcp_tools": 30,
+  "portable": {
+    "generated_at": "2026-12-02T07:36:25.404943+00:00",
+    "executable_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+    "file_size_bytes": 116873225,
+    "file_size_mb": 111.46,
+    "sha256": "26be9b6624271466e410bc51c09b9c048060f3becb75f1d226b10588c02d9b1a",
+    "emulator_worker_exists": true,
+    "emulator_worker_sha256": "27d762052a3d03a5ece886590b3fb8863b152fd726fdf8e721a2fcd389d36a6b",
+    "version_from_temp_dir": true,
+    "check_from_temp_dir_valid_json": true,
+    "stdio_protocol_verified": true,
+    "frozen_mcp_tool_count": 30,
+    "frozen_tool_calls": {
+      "wa_get_server_info": true,
+      "wa_engine_registry": true,
+      "wa_disassemble": true,
+      "wa_inspect_binary": true,
+      "wa_yara_scan": true,
+      "wa_inspect_pe": true
+    },
+    "clean_windows_vm_tested": false,
+    "note": "Verified on development Windows 11 x64 host from external working directory; angr and triton are intentionally excluded from onefile EXE (source mode only).",
+    "status": "VERIFIED"
+  }
+}

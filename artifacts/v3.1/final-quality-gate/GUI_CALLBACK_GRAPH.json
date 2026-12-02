@@ -1,0 +1,135 @@
+{
+  "gui_arch_msvc_x86_release": {
+    "callbacks": [
+      {
+        "va": "0x409e10",
+        "rva": "0x9e10",
+        "callback_role": "TimerProc",
+        "api": "USER32.dll!SetTimer",
+        "callsite_va": "0x409db4",
+        "pointer_load_va": "0x409da3",
+        "mechanism": "x86_push_before_SetTimer",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      },
+      {
+        "va": "0x409e60",
+        "rva": "0x9e60",
+        "callback_role": "ThreadProc",
+        "api": "KERNEL32.dll!CreateThread",
+        "callsite_va": "0x409dc9",
+        "pointer_load_va": "0x409dc0",
+        "mechanism": "x86_push_before_CreateThread",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      },
+      {
+        "va": "0x409e30",
+        "rva": "0x9e30",
+        "callback_role": "WindowProcStruct",
+        "api": "USER32.dll!RegisterClassExW",
+        "callsite_va": "0x40a24a",
+        "pointer_load_va": "0x40a236",
+        "mechanism": "x86_mov_struct_before_RegisterClassExW",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      },
+      {
+        "va": "0x409d50",
+        "rva": "0x9d50",
+        "callback_role": "DialogProc",
+        "api": "USER32.dll!DialogBoxParamW",
+        "callsite_va": "0x40a337",
+        "pointer_load_va": "0x40a32d",
+        "mechanism": "x86_push_before_DialogBoxParamW",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      },
+      {
+        "va": "0x401c85",
+        "rva": "0x1c85",
+        "callback_role": "ExceptionFilter",
+        "api": "KERNEL32.dll!SetUnhandledExceptionFilter",
+        "callsite_va": "0x40b425",
+        "pointer_load_va": "0x40b420",
+        "mechanism": "x86_push_before_SetUnhandledExceptionFilter",
+        "validation": "linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      }
+    ],
+    "initializers": [
+      {
+        "va": "0x40abe0",
+        "rva": "0xabe0",
+        "slot_va": "0x47c104",
+        "section": ".rdata",
+        "mechanism": "crt_xcu_null_bracketed_initializer",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "INFERRED"
+      }
+    ],
+    "user_functions_recovered": 30,
+    "user_functions_total_map": 30
+  },
+  "gui_arch_msvc_x64_release": {
+    "callbacks": [
+      {
+        "va": "0x140009f60",
+        "rva": "0x9f60",
+        "callback_role": "TimerProc",
+        "api": "USER32.dll!SetTimer",
+        "callsite_va": "0x140009ee6",
+        "pointer_load_va": "0x140009ed7",
+        "mechanism": "x64_lea_rip_before_SetTimer",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      },
+      {
+        "va": "0x140009f90",
+        "rva": "0x9f90",
+        "callback_role": "ThreadProc",
+        "api": "KERNEL32.dll!CreateThread",
+        "callsite_va": "0x140009f08",
+        "pointer_load_va": "0x140009eee",
+        "mechanism": "x64_lea_rip_before_CreateThread",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      },
+      {
+        "va": "0x140009f80",
+        "rva": "0x9f80",
+        "callback_role": "WindowProcStruct",
+        "api": "USER32.dll!RegisterClassExW",
+        "callsite_va": "0x14000a429",
+        "pointer_load_va": "0x14000a3d4",
+        "mechanism": "x64_lea_rip_before_RegisterClassExW",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      },
+      {
+        "va": "0x140009e70",
+        "rva": "0x9e70",
+        "callback_role": "DialogProc",
+        "api": "USER32.dll!DialogBoxParamW",
+        "callsite_va": "0x14000a549",
+        "pointer_load_va": "0x14000a532",
+        "mechanism": "x64_lea_rip_before_DialogBoxParamW",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "DIRECTLY_VERIFIED"
+      }
+    ],
+    "initializers": [
+      {
+        "va": "0x14000b4f0",
+        "rva": "0xb4f0",
+        "slot_va": "0x140097110",
+        "section": ".rdata",
+        "mechanism": "crt_xcu_null_bracketed_initializer",
+        "validation": "boundary_and_linear_decode_ok",
+        "confidence": "INFERRED"
+      }
+    ],
+    "user_functions_recovered": 30,
+    "user_functions_total_map": 30
+  }
+}

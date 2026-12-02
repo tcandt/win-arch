@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-02T07:36:11.289007+00:00",
+  "tool_count": 30,
+  "tools": [
+    {
+      "name": "wa_get_server_info",
+      "description": "Return version, author, license, config paths and full multi-engine readiness."
+    },
+    {
+      "name": "wa_engine_registry",
+      "description": "Inspect Win-Arch Unified Engine Registry, capabilities, and 6-level live health probes."
+    },
+    {
+      "name": "wa_query_evidence",
+      "description": "Query the unified SQLite Evidence Database (functions, classes, vtables, artifacts, discrepancies)."
+    },
+    {
+      "name": "wa_auto_analyze",
+      "description": "Autonomously orchestrate multiple independent RE engines into a unified report.\n\nAutomatically detects PE, .NET, ELF, Mach-O, Electron ASAR, PyInstaller, and Android\nAPK/DEX targets, runs applicable engines (pefile/DIE, LIEF, YARA, FLOSS, capa, PE\nresources, Capstone, C++ RTTI, Rizin, ILSpy, JADX, Apktool, optional RetDec), writes\nanalysis_report.json and analysis_report.md, and returns AI follow-up recommendations."
+    },
+    {
+      "name": "wa_inspect_pe",
+      "description": "Read PE architecture, headers, runtime clues, imports and optional DIE output."
+    },
+    {
+      "name": "wa_inspect_binary",
+      "description": "Parse PE, ELF, or Mach-O structure, imports, exports, Rich header, TLS, and mitigations via LIEF."
+    },
+    {
+      "name": "wa_yara_scan",
+      "description": "Scan a binary with built-in or custom YARA rules powered by YARA-X."
+    },
+    {
+      "name": "wa_extract_strings",
+      "description": "Extract static, stack, tight, and decoded strings via FLOSS (with fast Python fallback)."
+    },
+    {
+      "name": "wa_capa_analyze",
+      "description": "Identify binary capabilities, MITRE ATT&CK techniques, and MBC behaviors via FLARE capa."
+    },
+    {
+      "name": "wa_extract_resources",
+      "description": "Extract Windows PE resources (VersionInfo, Manifest XML, Dialogs, Icons, RCDATA) via pefile or Resource Hacker."
+    },
+    {
+      "name": "wa_disassemble",
+      "description": "Disassemble a multi-architecture binary region or raw hex bytes via Capstone."
+    },
+    {
+      "name": "wa_analyze_cpp_classes",
+      "description": "Recover MSVC C++ RTTI class hierarchy, vftables, demangled names, and business seeds."
+    },
+    {
+      "name": "wa_rizin_analyze",
+      "description": "Run independent static analysis queries (functions, xrefs, CFG, disasm) via Rizin."
+    },
+    {
+      "name": "wa_ghidra_query",
+      "description": "Query Ghidra's active MCP program, or import a file into a fresh Headless project."
+    },
+    {
+      "name": "wa_ghidra_export_c",
+      "description": "Export bounded Ghidra pseudocode into reconstructed_src."
+    },
+    {
+      "name": "wa_retdec_decompile",
+      "description": "Cross-check native decompilation into C pseudocode using Avast RetDec."
+    },
+    {
+      "name": "wa_extract_dotnet_source",
+      "description": "Decompile a .NET assembly with ilspycmd into a new workspace project."
+    },
+    {
+      "name": "wa_launch_dnspy",
+      "description": "Open the selected assembly in a visible dnSpyEx GUI for user-controlled debugging."
+    },
+    {
+      "name": "wa_extract_script_app",
+      "description": "Extract Electron ASAR or PyInstaller resources to a fresh workspace."
+    },
+    {
+      "name": "wa_decompile_apk",
+      "description": "Decompile an Android APK/DEX/AAR/JAR into readable Java source via JADX."
+    },
+    {
+      "name": "wa_unpack_apk_resources",
+      "description": "Decode Android APK AndroidManifest.xml, resources, native libs, and smali via Apktool."
+    },
+    {
+      "name": "wa_x64dbg_bridge",
+      "description": "Read x64dbg active-process status, registers or bounded memory over local MCP."
+    },
+    {
+      "name": "wa_memory_dump",
+      "description": "Dump an already-running authorized process with pe-sieve."
+    },
+    {
+      "name": "wa_frida_trace",
+      "description": "Generate observational Frida hooks, optionally attach for a bounded window."
+    },
+    {
+      "name": "wa_emulate_slice",
+      "description": "Emulate a bounded x86/x64 PE byte range with Unicorn and Capstone."
+    },
+    {
+      "name": "wa_symbolic_analyze",
+      "description": "Perform symbolic execution, path solving, and CFGFast recovery via angr."
+    },
+    {
+      "name": "wa_triton_analyze",
+      "description": "Run Triton dynamic binary analysis: symbolic AST slicing, taint propagation, and simplification."
+    },
+    {
+      "name": "wa_pcode_z3_simplify",
+      "description": "Export selected x86/x64 high P-code without auto-analysis; simplify pure dependency slices."
+    },
+    {
+      "name": "wa_vmp_unpack",
+      "description": "Select reviewed static decompression, x64 sogen, or an existing-process dump."
+    },
+    {
+      "name": "wa_vmp_devirt",
+      "description": "Route .NET/x64 to reviewed external CLIs; native x86 to bounded P-code/API workflow."
+    }
+  ],
+  "prompt_count": 8,
+  "resource_count": 8
+}

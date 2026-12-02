@@ -5,6 +5,7 @@ __pycache__/
 build/
 dist/
 dist-staging/
+dist-v3.1/
 *.spec
 workspace/
 targets/
@@ -23,3 +24,6 @@ tools/**/mcp_config.json
 # Runtime sandbox output dumps
 sandbox/shared_out/*
 !sandbox/shared_out/.gitkeep
+
+# Compiled benchmark binaries (rebuilt via benchmarks/build_benchmarks.ps1)
+benchmarks/bin/

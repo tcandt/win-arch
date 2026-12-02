@@ -1,0 +1,10 @@
+RC.02 >1,000-Function Truncation Regression Evidence
+Fixture: C:\Users\TINH-NGUYEN\Music\mcp\benchmarks\bin\many_functions_1024_msvc_x64.exe
+SHA-256: 2a4a9f20c4156c43e6f94b6c0d504f537626d7d9beb1975a90a497797ea1328f
+Ground-truth MSVC MAP user functions: 1025 (all MAP: 1556)
+Ghidra requested decompile cap: 25
+Ghidra FULL_FUNCTION_INVENTORY discovered: 1533 (truncated=False)
+Ghidra decompiled=25 + not_attempted=1508 == 1533
+Exceeds 1,000 functions without truncation: True
+Rizin raw_total=1030, page1=50, page2=50, disjoint=True, full_inventory_saved=True
+VERDICT: PASS (NO SILENT TRUNCATION)

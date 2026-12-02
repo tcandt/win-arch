@@ -1,0 +1,31 @@
+{
+  "audited_at_utc": "2026-12-02T12:36:00.707322+00:00",
+  "audited_target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\final-quality-gate",
+  "consistent": true,
+  "finding_count": 0,
+  "findings": [],
+  "parity_checks": {
+    "json_md_parity": true,
+    "unit_test_count_parity": true,
+    "test_exit_code_evidence": true,
+    "unique_mcp_tools": true,
+    "source_build_provenance": true,
+    "artifact_sha256_consistency": true
+  },
+  "fq01_to_fq12_status": {
+    "FQ01": "VERIFIED",
+    "FQ02": "VERIFIED",
+    "FQ03": "VERIFIED",
+    "FQ04": "VERIFIED",
+    "FQ05": "VERIFIED",
+    "FQ06": "VERIFIED",
+    "FQ07": "VERIFIED",
+    "FQ08": "VERIFIED",
+    "FQ09": "OPTIONAL_UNAVAILABLE",
+    "FQ10_LIVE_FORMAT_VERIFICATION": "VERIFIED",
+    "FQ10_HOST_PORTABLE_VERIFICATION": "VERIFIED",
+    "FQ10_CLEAN_ENVIRONMENT_VERIFICATION": "VERIFIED",
+    "FQ11_PROVENANCE_AND_CI": "VERIFIED",
+    "FQ12_FINAL_ACCEPTANCE": "VERIFIED"
+  }
+}

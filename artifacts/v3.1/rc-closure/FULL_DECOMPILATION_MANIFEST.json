@@ -1,0 +1,98 @@
+[
+  {
+    "fixture": "native_core_msvc_x86_release",
+    "coverage": {
+      "mode": "full",
+      "total_discovered": 590,
+      "external_functions": 0,
+      "thunk_functions": 8,
+      "total_eligible": 590,
+      "total_attempted": 590,
+      "total_decompiled": 590,
+      "total_failed": 0,
+      "total_timeout": 0,
+      "total_skipped_by_policy": 0,
+      "total_not_attempted": 0,
+      "inventory_coverage": 1.0,
+      "decompilation_coverage_of_eligible": 1.0,
+      "decompilation_coverage_of_attempted": 1.0,
+      "stop_reason": "inventory_exhausted"
+    },
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\auto_analyze_deep-lkeltwgc\\decompiled\\ghidra\\native_core_msvc_x86_release.exe-0298d32e-oyuplabi\\FULL_FUNCTION_INVENTORY.json",
+    "status_matrix_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\auto_analyze_deep-lkeltwgc\\decompiled\\ghidra\\native_core_msvc_x86_release.exe-0298d32e-oyuplabi\\FUNCTION_STATUS_MATRIX.json",
+    "failures_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\auto_analyze_deep-lkeltwgc\\decompiled\\ghidra\\native_core_msvc_x86_release.exe-0298d32e-oyuplabi\\DECOMPILATION_FAILURES.json",
+    "ghidra_output_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\auto_analyze_deep-lkeltwgc\\decompiled\\ghidra\\native_core_msvc_x86_release.exe-0298d32e-oyuplabi\\source"
+  },
+  {
+    "fixture": "native_core_msvc_x64_release",
+    "coverage": {
+      "mode": "full",
+      "total_discovered": 550,
+      "external_functions": 0,
+      "thunk_functions": 18,
+      "total_eligible": 550,
+      "total_attempted": 550,
+      "total_decompiled": 550,
+      "total_failed": 0,
+      "total_timeout": 0,
+      "total_skipped_by_policy": 0,
+      "total_not_attempted": 0,
+      "inventory_coverage": 1.0,
+      "decompilation_coverage_of_eligible": 1.0,
+      "decompilation_coverage_of_attempted": 1.0,
+      "stop_reason": "inventory_exhausted"
+    },
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-uj4_utmn\\decompiled\\ghidra\\native_core_msvc_x64_release.exe-7d03b95c-odkavdi9\\FULL_FUNCTION_INVENTORY.json",
+    "status_matrix_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-uj4_utmn\\decompiled\\ghidra\\native_core_msvc_x64_release.exe-7d03b95c-odkavdi9\\FUNCTION_STATUS_MATRIX.json",
+    "failures_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-uj4_utmn\\decompiled\\ghidra\\native_core_msvc_x64_release.exe-7d03b95c-odkavdi9\\DECOMPILATION_FAILURES.json",
+    "ghidra_output_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-uj4_utmn\\decompiled\\ghidra\\native_core_msvc_x64_release.exe-7d03b95c-odkavdi9\\source"
+  },
+  {
+    "fixture": "gui_dialog_msvc_x86_release",
+    "coverage": {
+      "mode": "full",
+      "total_discovered": 428,
+      "external_functions": 0,
+      "thunk_functions": 6,
+      "total_eligible": 428,
+      "total_attempted": 428,
+      "total_decompiled": 428,
+      "total_failed": 0,
+      "total_timeout": 0,
+      "total_skipped_by_policy": 0,
+      "total_not_attempted": 0,
+      "inventory_coverage": 1.0,
+      "decompilation_coverage_of_eligible": 1.0,
+      "decompilation_coverage_of_attempted": 1.0,
+      "stop_reason": "inventory_exhausted"
+    },
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\gui_dialog_msvc_x86_release-7aa40370b5454f36\\auto_analyze_deep-2rikfh_i\\decompiled\\ghidra\\gui_dialog_msvc_x86_release.exe-7aa40370-mqqr_m4n\\FULL_FUNCTION_INVENTORY.json",
+    "status_matrix_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\gui_dialog_msvc_x86_release-7aa40370b5454f36\\auto_analyze_deep-2rikfh_i\\decompiled\\ghidra\\gui_dialog_msvc_x86_release.exe-7aa40370-mqqr_m4n\\FUNCTION_STATUS_MATRIX.json",
+    "failures_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\gui_dialog_msvc_x86_release-7aa40370b5454f36\\auto_analyze_deep-2rikfh_i\\decompiled\\ghidra\\gui_dialog_msvc_x86_release.exe-7aa40370-mqqr_m4n\\DECOMPILATION_FAILURES.json",
+    "ghidra_output_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\gui_dialog_msvc_x86_release-7aa40370b5454f36\\auto_analyze_deep-2rikfh_i\\decompiled\\ghidra\\gui_dialog_msvc_x86_release.exe-7aa40370-mqqr_m4n\\source"
+  },
+  {
+    "fixture": "native_core_clang_x64_release",
+    "coverage": {
+      "mode": "full",
+      "total_discovered": 95,
+      "external_functions": 0,
+      "thunk_functions": 38,
+      "total_eligible": 95,
+      "total_attempted": 95,
+      "total_decompiled": 95,
+      "total_failed": 0,
+      "total_timeout": 0,
+      "total_skipped_by_policy": 0,
+      "total_not_attempted": 0,
+      "inventory_coverage": 1.0,
+      "decompilation_coverage_of_eligible": 1.0,
+      "decompilation_coverage_of_attempted": 1.0,
+      "stop_reason": "inventory_exhausted"
+    },
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_clang_x64_release-3b8671f1665a4a9a\\auto_analyze_deep-g9czksb1\\decompiled\\ghidra\\native_core_clang_x64_release.exe-3b8671f1-1fo9m4df\\FULL_FUNCTION_INVENTORY.json",
+    "status_matrix_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_clang_x64_release-3b8671f1665a4a9a\\auto_analyze_deep-g9czksb1\\decompiled\\ghidra\\native_core_clang_x64_release.exe-3b8671f1-1fo9m4df\\FUNCTION_STATUS_MATRIX.json",
+    "failures_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_clang_x64_release-3b8671f1665a4a9a\\auto_analyze_deep-g9czksb1\\decompiled\\ghidra\\native_core_clang_x64_release.exe-3b8671f1-1fo9m4df\\DECOMPILATION_FAILURES.json",
+    "ghidra_output_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_clang_x64_release-3b8671f1665a4a9a\\auto_analyze_deep-g9czksb1\\decompiled\\ghidra\\native_core_clang_x64_release.exe-3b8671f1-1fo9m4df\\source"
+  }
+]

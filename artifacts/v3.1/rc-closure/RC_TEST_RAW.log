@@ -1,0 +1,266 @@
+.\.venv\Scripts\python.exe : test_headless_report_and_selected_import_contract 
+(test_adapters.AdapterTests.test_headless_report_and_selected_import_contract) ... ok
+At line:1 char:122
++ ... } catch {}; .\.venv\Scripts\python.exe -m unittest discover -s tests  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_headless_r...ontract) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_ilspy_fresh_runs_and_empty_output_detection 
+(test_adapters.AdapterTests.test_ilspy_fresh_runs_and_empty_output_detection) ... ok
+test_portable_java_respects_ghidra_minimum_and_preserves_parent_environment 
+(test_adapters.AdapterTests.test_portable_java_respects_ghidra_minimum_and_preserves_parent_environment) ... ok
+test_script_extraction_uses_external_python_in_frozen_mode 
+(test_adapters.AdapterTests.test_script_extraction_uses_external_python_in_frozen_mode) ... ok
+test_new_tools_return_structured_failures_and_generate_without_attach 
+(test_advanced.AdvancedProtocolTests.test_new_tools_return_structured_failures_and_generate_without_attach) ... 
+Executing <Task pending name='Task-2' 
+coro=<AdvancedProtocolTests.test_new_tools_return_structured_failures_and_generate_without_attach() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\tests\test_advanced.py:221> cb=[_run_until_complete_cb() at 
+C:\Python314\Lib\asyncio\base_events.py:181] created at C:\Python314\Lib\asyncio\runners.py:109> took 0.337 seconds
+ok
+test_actual_frida_on_owned_fixture (test_advanced.AdvancedTests.test_actual_frida_on_owned_fixture) ... ok
+test_actual_pe_sieve_on_owned_fixture (test_advanced.AdvancedTests.test_actual_pe_sieve_on_owned_fixture) ... ok
+test_explicit_analysis_budget_is_passed_and_reserves_export_time 
+(test_advanced.AdvancedTests.test_explicit_analysis_budget_is_passed_and_reserves_export_time) ... ok
+test_export_preserves_input_and_scopes_output 
+(test_advanced.AdvancedTests.test_export_preserves_input_and_scopes_output) ... ok
+test_frida_generation_has_correct_arguments_and_unique_outputs 
+(test_advanced.AdvancedTests.test_frida_generation_has_correct_arguments_and_unique_outputs) ... ok
+test_frozen_emulator_uses_worker_and_survives_worker_failure 
+(test_advanced.AdvancedTests.test_frozen_emulator_uses_worker_and_survives_worker_failure) ... ok
+test_original_protected_core_is_excluded_before_headless_launch 
+(test_advanced.AdvancedTests.test_original_protected_core_is_excluded_before_headless_launch) ... ok
+test_pe_sieve_architecture_flags_fresh_output_and_failed_scan 
+(test_advanced.AdvancedTests.test_pe_sieve_architecture_flags_fresh_output_and_failed_scan) ... ok
+test_unicorn_buffer_readback_and_invalid_range 
+(test_advanced.AdvancedTests.test_unicorn_buffer_readback_and_invalid_range) ... ok
+test_unicorn_real_x86_x64_and_step_budget (test_advanced.AdvancedTests.test_unicorn_real_x86_x64_and_step_budget) ... 
+ok
+test_bitvector_claim_proof_and_counterexample_x86_x64 
+(test_all_in_one.AllInOneTests.test_bitvector_claim_proof_and_counterexample_x86_x64) ... ok
+test_lossless_external_context_compression (test_all_in_one.AllInOneTests.test_lossless_external_context_compression) 
+... ok
+test_malformed_claim_is_data_and_invalid_target_is_structured 
+(test_all_in_one.AllInOneTests.test_malformed_claim_is_data_and_invalid_target_is_structured) ... ok
+test_memory_calls_cycles_truncation_never_proven 
+(test_all_in_one.AllInOneTests.test_memory_calls_cycles_truncation_never_proven) ... ok
+test_new_frida_presets_cover_required_boundaries 
+(test_all_in_one.AllInOneTests.test_new_frida_presets_cover_required_boundaries) ... ok
+test_phi_uses_cfg_predecessor_guards (test_all_in_one.AllInOneTests.test_phi_uses_cfg_predecessor_guards) ... ok
+test_unpack_and_devirt_architecture_gates_and_missing_builds 
+(test_all_in_one.AllInOneTests.test_unpack_and_devirt_architecture_gates_and_missing_builds) ... ok
+test_verified_mergen_command_uses_preferred_va_and_fresh_copy 
+(test_all_in_one.AllInOneTests.test_verified_mergen_command_uses_preferred_va_and_fresh_copy) ... ok
+test_batch_path_with_spaces_and_shell_metacharacters 
+(test_core.CoreTests.test_batch_path_with_spaces_and_shell_metacharacters) ... ok
+test_cli_version_and_invalid_config (test_core.CoreTests.test_cli_version_and_invalid_config) ... ok
+test_custom_config_root_and_frozen_paths (test_core.CoreTests.test_custom_config_root_and_frozen_paths) ... ok
+test_invalid_yaml_types_and_urls (test_core.CoreTests.test_invalid_yaml_types_and_urls) ... ok
+test_missing_tools_and_invalid_targets (test_core.CoreTests.test_missing_tools_and_invalid_targets) ... ok
+test_process_timeout_failure_and_output_limit (test_core.CoreTests.test_process_timeout_failure_and_output_limit) ... 
+ok
+test_workspace_concurrency_content_identity_and_traversal 
+(test_core.CoreTests.test_workspace_concurrency_content_identity_and_traversal) ... ok
+test_cross_validation_records_structural_disagreement_without_hiding_it (test_cross_validation_and_evidence.CrossValida
+tionAndEvidenceTests.test_cross_validation_records_structural_disagreement_without_hiding_it) ... ok
+test_fast_pipeline_generates_cross_validation_and_evidence_db (test_cross_validation_and_evidence.CrossValidationAndEvi
+denceTests.test_fast_pipeline_generates_cross_validation_and_evidence_db) ... ok
+test_pe64_binary_without_rtti_returns_not_applicable (test_cross_validation_and_evidence.CrossValidationAndEvidenceTest
+s.test_pe64_binary_without_rtti_returns_not_applicable) ... ok
+test_guest_guard_precedes_any_target_execution 
+(test_full_recovery.FullRecoveryTests.test_guest_guard_precedes_any_target_execution) ... ok
+test_raw_instruction_slice_is_not_claimed_as_function_recovery 
+(test_full_recovery.FullRecoveryTests.test_raw_instruction_slice_is_not_claimed_as_function_recovery) ... ok
+test_raw_lift_requires_a_successful_nonempty_report 
+(test_full_recovery.FullRecoveryTests.test_raw_lift_requires_a_successful_nonempty_report) ... ok
+test_trace_persists_actual_bytes_deltas_and_stops_on_unknown 
+(test_full_recovery.FullRecoveryTests.test_trace_persists_actual_bytes_deltas_and_stops_on_unknown) ... ok
+test_unpack_readiness_never_becomes_completion_proof 
+(test_full_recovery.FullRecoveryTests.test_unpack_readiness_never_becomes_completion_proof) ... ok
+test_x64_gs_self_and_peb (test_full_recovery.FullRecoveryTests.test_x64_gs_self_and_peb) ... ok
+test_x86_fs_self_peb_and_seh_read_write (test_full_recovery.FullRecoveryTests.test_x86_fs_self_peb_and_seh_read_write) 
+... ok
+test_executable_coincidences_are_not_promoted_to_imports 
+(test_iat_reconstruction.IATTests.test_executable_coincidences_are_not_promoted_to_imports) ... ok
+test_import_names_ordinals_checksum_and_original_slots 
+(test_iat_reconstruction.IATTests.test_import_names_ordinals_checksum_and_original_slots) ... ok
+test_invalid_export_pid_and_header_space_refused 
+(test_iat_reconstruction.IATTests.test_invalid_export_pid_and_header_space_refused) ... ok
+test_old_metadata_and_no_matches_do_not_fabricate_imports 
+(test_iat_reconstruction.IATTests.test_old_metadata_and_no_matches_do_not_fabricate_imports) ... ok
+test_redirected_pointer_requires_int_name_and_captured_export 
+(test_iat_reconstruction.IATTests.test_redirected_pointer_requires_int_name_and_captured_export) ... ok
+test_system_driver_dll_exports_are_supported 
+(test_iat_reconstruction.IATTests.test_system_driver_dll_exports_are_supported) ... ok
+test_complete_snapshot_and_rebuilt_section_bytes 
+(test_mapped_dump.MappedDumpTests.test_complete_snapshot_and_rebuilt_section_bytes) ... ok
+test_digest_mismatch_and_malformed_pe_refuse_output 
+(test_mapped_dump.MappedDumpTests.test_digest_mismatch_and_malformed_pe_refuse_output) ... ok
+test_missing_or_duplicate_chunks_cannot_be_published 
+(test_mapped_dump.MappedDumpTests.test_missing_or_duplicate_chunks_cannot_be_published) ... ok
+test_unreadable_pages_remain_partial_and_refuse_reconstruction 
+(test_mapped_dump.MappedDumpTests.test_unreadable_pages_remain_partial_and_refuse_reconstruction) ... ok
+test_angr_symbolic_info (test_multi_engine.MultiEngineAdapterTests.test_angr_symbolic_info) ... ok
+test_autonomous_orchestrator_fast_pipeline 
+(test_multi_engine.MultiEngineAdapterTests.test_autonomous_orchestrator_fast_pipeline) ... ok
+test_capstone_disassembles_hex_and_pe 
+(test_multi_engine.MultiEngineAdapterTests.test_capstone_disassembles_hex_and_pe) ... ok
+test_lief_inspects_python_executable (test_multi_engine.MultiEngineAdapterTests.test_lief_inspects_python_executable) 
+... ok
+test_missing_tools_return_structured_failures 
+(test_multi_engine.MultiEngineAdapterTests.test_missing_tools_return_structured_failures) ... ok
+test_pe_resources_extraction (test_multi_engine.MultiEngineAdapterTests.test_pe_resources_extraction) ... ok
+test_rizin_info_if_installed (test_multi_engine.MultiEngineAdapterTests.test_rizin_info_if_installed) ... ok
+test_strings_fast_mode_and_indicators 
+(test_multi_engine.MultiEngineAdapterTests.test_strings_fast_mode_and_indicators) ... ok
+test_triton_symbolic_and_taint_propagation 
+(test_multi_engine.MultiEngineAdapterTests.test_triton_symbolic_and_taint_propagation) ... ok
+test_yara_scans_inline_and_default_rules 
+(test_multi_engine.MultiEngineAdapterTests.test_yara_scans_inline_and_default_rules) ... ok
+test_mcp_calls_for_new_engines (test_multi_engine.MultiEngineMCPProtocolTests.test_mcp_calls_for_new_engines) ... 
+Executing <Task pending name='Task-17' coro=<MultiEngineMCPProtocolTests.test_mcp_calls_for_new_engines() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\tests\test_multi_engine.py:147> cb=[_run_until_complete_cb() at 
+C:\Python314\Lib\asyncio\base_events.py:181] created at C:\Python314\Lib\asyncio\runners.py:109> took 0.133 seconds
+ok
+test_artifact_validation_and_manifest 
+(test_p0_regressions.OrchestratorVerdictAndArtifactTests.test_artifact_validation_and_manifest) ... ok
+test_deep_pipeline_marks_partial_when_ghidra_missing 
+(test_p0_regressions.OrchestratorVerdictAndArtifactTests.test_deep_pipeline_marks_partial_when_ghidra_missing) ... ok
+test_required_engine_failure_cannot_return_ok_true 
+(test_p0_regressions.OrchestratorVerdictAndArtifactTests.test_required_engine_failure_cannot_return_ok_true) ... ok
+test_skipped_never_counted_as_succeeded 
+(test_p0_regressions.OrchestratorVerdictAndArtifactTests.test_skipped_never_counted_as_succeeded) ... ok
+test_1_exit_0_valid_c_output (test_p0_regressions.RetDecFalseSuccessRegressionTests.test_1_exit_0_valid_c_output) ... 
+ok
+test_2_exit_0_missing_output_is_invalid_output 
+(test_p0_regressions.RetDecFalseSuccessRegressionTests.test_2_exit_0_missing_output_is_invalid_output) ... ok
+test_3_exit_0_empty_output_is_invalid_output 
+(test_p0_regressions.RetDecFalseSuccessRegressionTests.test_3_exit_0_empty_output_is_invalid_output) ... ok
+test_4_nonzero_exit_code_is_failed 
+(test_p0_regressions.RetDecFalseSuccessRegressionTests.test_4_nonzero_exit_code_is_failed) ... ok
+test_4b_dll_not_found_exit_is_unavailable 
+(test_p0_regressions.RetDecFalseSuccessRegressionTests.test_4b_dll_not_found_exit_is_unavailable) ... ok
+test_5_timeout_is_timeout (test_p0_regressions.RetDecFalseSuccessRegressionTests.test_5_timeout_is_timeout) ... ok
+test_6_missing_executable_is_unavailable 
+(test_p0_regressions.RetDecFalseSuccessRegressionTests.test_6_missing_executable_is_unavailable) ... ok
+test_7_malformed_non_c_output_is_invalid_output 
+(test_p0_regressions.RetDecFalseSuccessRegressionTests.test_7_malformed_non_c_output_is_invalid_output) ... ok
+test_all_tools_prompts_and_resources (test_protocol.ProtocolTests.test_all_tools_prompts_and_resources) ... Executing 
+<Task pending name='Task-28' coro=<ProtocolTests.test_all_tools_prompts_and_resources() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\tests\test_protocol.py:70> cb=[_run_until_complete_cb() at 
+C:\Python314\Lib\asyncio\base_events.py:181] created at C:\Python314\Lib\asyncio\runners.py:109> took 0.125 seconds
+ok
+test_bridge_invalid_input_missing_token_and_disconnected_service 
+(test_protocol.ProtocolTests.test_bridge_invalid_input_missing_token_and_disconnected_service) ... Executing <Task 
+pending name='Task-77' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1031> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.468 seconds
+ok
+test_upstream_http_and_sse (test_protocol.ProtocolTests.test_upstream_http_and_sse) ... Executing <Task pending 
+name='Task-85' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1031> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.334 seconds
+Executing <Task pending name='Task-90' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1031> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.418 seconds
+Executing <Task pending name='Task-95' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1031> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.401 seconds
+Executing <Task pending name='Task-100' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1031> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.347 seconds
+Executing <Task pending name='Task-105' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1031> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.266 seconds
+Executing <Task pending name='Task-110' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\anyio\_backends\_asyncio.py:1031> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.289 seconds
+Executing <Task pending name='Task-113' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at C:\Python314\Lib\asyncio\base_events.py:459> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.388 seconds
+Executing <Task pending name='Task-118' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at C:\Python314\Lib\asyncio\base_events.py:459> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.292 seconds
+Executing <Task pending name='Task-123' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at C:\Python314\Lib\asyncio\base_events.py:459> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.252 seconds
+Executing <Task pending name='Task-128' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at C:\Python314\Lib\asyncio\base_events.py:459> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.276 seconds
+Executing <Task pending name='Task-133' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at C:\Python314\Lib\asyncio\base_events.py:459> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.244 seconds
+Executing <Task pending name='Task-138' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at C:\Python314\Lib\asyncio\base_events.py:459> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.280 seconds
+ok
+test_winarch_sse_transport (test_protocol.ProtocolTests.test_winarch_sse_transport) ... Executing <Task pending 
+name='Task-161' coro=<Client._session_runner() running at 
+C:\Users\TINH-NGUYEN\Music\mcp\.venv\Lib\site-packages\fastmcp\client\client.py:1338> wait_for=<Future pending 
+cb=[Task.task_wakeup()] created at C:\Python314\Lib\asyncio\base_events.py:459> created at 
+C:\Python314\Lib\asyncio\tasks.py:395> took 0.286 seconds
+ok
+test_stdio_every_stdout_line_is_jsonrpc (test_protocol.StdioTests.test_stdio_every_stdout_line_is_jsonrpc) ... ok
+test_capa_unsupported_os_classifies_as_unsupported_not_failed 
+(test_rc_closure.RCClosureRegressionTests.test_capa_unsupported_os_classifies_as_unsupported_not_failed) ... ok
+test_instruction_cross_validation_distinguishes_representation_diff_and_confirmed_mismatch (test_rc_closure.RCClosureRe
+gressionTests.test_instruction_cross_validation_distinguishes_representation_diff_and_confirmed_mismatch) ... ok
+test_pe64_class_graph_recovers_virtual_and_multiple_inheritance_when_fixture_built (test_rc_closure.RCClosureRegression
+Tests.test_pe64_class_graph_recovers_virtual_and_multiple_inheritance_when_fixture_built) ... ok
+test_elf32_entry_point_mapping_and_disasm 
+(test_registry_and_address_space.BinaryAddressSpaceTests.test_elf32_entry_point_mapping_and_disasm) ... ok
+test_elf64_entry_point_uses_e_entry_and_pt_load_not_offset_zero (test_registry_and_address_space.BinaryAddressSpaceTest
+s.test_elf64_entry_point_uses_e_entry_and_pt_load_not_offset_zero) ... ok
+test_invalid_addresses_and_malformed_headers_rejected 
+(test_registry_and_address_space.BinaryAddressSpaceTests.test_invalid_addresses_and_malformed_headers_rejected) ... ok
+test_pe64_entry_and_roundtrip_mapping 
+(test_registry_and_address_space.BinaryAddressSpaceTests.test_pe64_entry_and_roundtrip_mapping) ... ok
+test_registry_distinguishes_third_party_and_internal 
+(test_registry_and_address_space.EngineRegistryTests.test_registry_distinguishes_third_party_and_internal) ... ok
+test_analysis_timeout_beyond_preview_is_not_reported_as_complete 
+(test_rtti_scanner.RTTITests.test_analysis_timeout_beyond_preview_is_not_reported_as_complete) ... ok
+test_locator_signature_and_mfc_names_are_not_business_proof 
+(test_rtti_scanner.RTTITests.test_locator_signature_and_mfc_names_are_not_business_proof) ... ok
+test_rtti_topology_and_text_only_virtual_methods 
+(test_rtti_scanner.RTTITests.test_rtti_topology_and_text_only_virtual_methods) ... ok
+test_scope_normalizes_va_rva_and_refuses_vmp_seeds 
+(test_rtti_scanner.RTTITests.test_scope_normalizes_va_rva_and_refuses_vmp_seeds) ... ok
+test_strings_xrefs_and_sensitive_values (test_rtti_scanner.RTTITests.test_strings_xrefs_and_sensitive_values) ... ok
+test_utf16_offsets_after_surrogate_pair_match_original_bytes 
+(test_rtti_scanner.RTTITests.test_utf16_offsets_after_surrogate_pair_match_original_bytes) ... ok
+test_incompatible_emulator_and_runtime_target_never_launch 
+(test_static_backends.StaticBackendTests.test_incompatible_emulator_and_runtime_target_never_launch) ... ok
+test_output_is_validated_before_success 
+(test_static_backends.StaticBackendTests.test_output_is_validated_before_success) ... ok
+test_static_backends_accept_x86_but_preserve_original_and_require_output 
+(test_static_backends.StaticBackendTests.test_static_backends_accept_x86_but_preserve_original_and_require_output) ... 
+ok
+test_x86_ctypes_structures_match_windows_sdk_and_host_launch_is_refused 
+(test_static_backends.StaticBackendTests.test_x86_ctypes_structures_match_windows_sdk_and_host_launch_is_refused) ... 
+ok
+
+----------------------------------------------------------------------
+Ran 96 tests in 44.335s
+
+OK

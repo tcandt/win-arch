@@ -1,0 +1,212 @@
+{
+  "generated_at": "2026-12-02T10:59:42.250833+00:00",
+  "tested_functions": 12,
+  "tested_input_vectors": 50,
+  "A_vs_B_emulated": {
+    "tested": 47,
+    "exact_matches": 47,
+    "mismatches": 0,
+    "unsupported": 3
+  },
+  "A_vs_C_recompiled_ghidra": {
+    "tested": 41,
+    "exact_matches": 41,
+    "mismatches": 0,
+    "unsupported": 9,
+    "reconstructed_build_success": true
+  },
+  "per_function": [
+    {
+      "category": "1_arithmetic",
+      "function": "sb_arith_ops",
+      "vectors_total": 4,
+      "A_vs_B": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    },
+    {
+      "category": "2_bitwise",
+      "function": "sb_bitwise_ops",
+      "vectors_total": 4,
+      "A_vs_B": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    },
+    {
+      "category": "3_signed_comparison",
+      "function": "sb_signed_cmp",
+      "vectors_total": 5,
+      "A_vs_B": {
+        "matched": 5,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 5,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    },
+    {
+      "category": "3_unsigned_comparison",
+      "function": "sb_unsigned_cmp",
+      "vectors_total": 4,
+      "A_vs_B": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    },
+    {
+      "category": "4_conditional_branches",
+      "function": "sb_branch_classify",
+      "vectors_total": 5,
+      "A_vs_B": {
+        "matched": 5,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 5,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    },
+    {
+      "category": "5_switch_statement",
+      "function": "sb_switch_calc",
+      "vectors_total": 7,
+      "A_vs_B": {
+        "matched": 7,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 7,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    },
+    {
+      "category": "6_loops",
+      "function": "sb_loop_sum",
+      "vectors_total": 4,
+      "A_vs_B": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    },
+    {
+      "category": "7_structure_operations",
+      "function": "sb_struct_eval",
+      "vectors_total": 4,
+      "A_vs_B": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    },
+    {
+      "category": "8_function_pointers",
+      "function": "sb_apply_fnptr",
+      "vectors_total": 3,
+      "A_vs_B": {
+        "matched": 3,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 0,
+        "mismatched": 0,
+        "unsupported": 3,
+        "limitation": "unresolved local function-pointer label reference (LAB_/code *)"
+      }
+    },
+    {
+      "category": "9_virtual_methods",
+      "function": "sb_virtual_dispatch",
+      "vectors_total": 3,
+      "A_vs_B": {
+        "matched": 3,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 0,
+        "mismatched": 0,
+        "unsupported": 3,
+        "limitation": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_); unresolved local function-pointer label reference (LAB_/code *)"
+      }
+    },
+    {
+      "category": "10_floating_point",
+      "function": "sb_float_ops",
+      "vectors_total": 3,
+      "A_vs_B": {
+        "matched": 0,
+        "mismatched": 0,
+        "unsupported": 3
+      },
+      "A_vs_C": {
+        "matched": 0,
+        "mismatched": 0,
+        "unsupported": 3,
+        "limitation": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_)"
+      }
+    },
+    {
+      "category": "11_buffer_operations",
+      "function": "sb_buffer_crc_xor",
+      "vectors_total": 4,
+      "A_vs_B": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0
+      },
+      "A_vs_C": {
+        "matched": 4,
+        "mismatched": 0,
+        "unsupported": 0,
+        "limitation": null
+      }
+    }
+  ]
+}

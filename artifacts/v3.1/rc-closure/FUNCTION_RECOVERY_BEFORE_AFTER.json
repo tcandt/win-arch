@@ -1,0 +1,240 @@
+[
+  {
+    "fixture": "native_core_msvc_x86_release",
+    "sha256": "0298d32ed320a00583b793fae05de5a8d464634d44ad3c34245d9748dbe27489",
+    "pipeline_status": "SUCCESS",
+    "before_3_1_rc": {
+      "ghidra_exported": 150,
+      "ghidra_user_recall": 0.7273,
+      "rtti_matched": 4
+    },
+    "after_rc_closure": {
+      "ghidra_total_discovered": 590,
+      "ghidra_eligible": 590,
+      "ghidra_attempted": 590,
+      "ghidra_decompiled": 590,
+      "ghidra_failed": 0,
+      "ghidra_timeout": 0,
+      "ghidra_stop_reason": "inventory_exhausted",
+      "ghidra_decompile_coverage_of_eligible": 1.0,
+      "rizin_discovered": 43,
+      "ghidra_vs_rizin_exact_rva_matches": 43,
+      "instruction_crosscheck_status": "CROSS_VALIDATED",
+      "instruction_boundary_matches": 40,
+      "instruction_normalized_matches": 40,
+      "instruction_confirmed_mismatches": 0,
+      "rtti_expected": 4,
+      "rtti_matched": 4,
+      "rtti_missing": [],
+      "ground_truth_map_all": 623,
+      "ground_truth_map_user": 11,
+      "ghidra_matched_in_all_map": 557,
+      "ghidra_precision_vs_all_map": 0.9441,
+      "ghidra_recall_vs_user_map": 0.8182,
+      "ghidra_missing_user_symbols": {
+        "0x14e10": "__ehhandler$?wa_bench_exception_flow@@YAIH@Z",
+        "0x14e3d": "__ehhandler$_main"
+      },
+      "rizin_precision_vs_all_map": 0.9767,
+      "rizin_recall_vs_user_map": 0.4545
+    },
+    "run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\auto_analyze_deep-lkeltwgc",
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\auto_analyze_deep-lkeltwgc\\decompiled\\ghidra\\native_core_msvc_x86_release.exe-0298d32e-oyuplabi\\FULL_FUNCTION_INVENTORY.json",
+    "process_tree_perf": {
+      "wall_clock_seconds": 106.518,
+      "python_self_cpu_seconds": 7.828,
+      "peak_python_rss_mb": 100.09,
+      "peak_children_rss_mb": 943.92,
+      "peak_process_tree_rss_mb": 1038.51,
+      "peak_process_tree_private_mb": 2379.11,
+      "observed_child_processes": [
+        "capa.exe",
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "diec.exe",
+        "floss.exe",
+        "java.exe",
+        "rizin.exe"
+      ]
+    }
+  },
+  {
+    "fixture": "native_core_msvc_x64_release",
+    "sha256": "7d03b95cd9a078643ddecf70bd91e15136435cc54519905383961e41b9808bbf",
+    "pipeline_status": "SUCCESS",
+    "before_3_1_rc": {
+      "ghidra_exported": 150,
+      "ghidra_user_recall": 0.7,
+      "rtti_matched": 1
+    },
+    "after_rc_closure": {
+      "ghidra_total_discovered": 550,
+      "ghidra_eligible": 550,
+      "ghidra_attempted": 550,
+      "ghidra_decompiled": 550,
+      "ghidra_failed": 0,
+      "ghidra_timeout": 0,
+      "ghidra_stop_reason": "inventory_exhausted",
+      "ghidra_decompile_coverage_of_eligible": 1.0,
+      "rizin_discovered": 6,
+      "ghidra_vs_rizin_exact_rva_matches": 6,
+      "instruction_crosscheck_status": "CROSS_VALIDATED",
+      "instruction_boundary_matches": 40,
+      "instruction_normalized_matches": 40,
+      "instruction_confirmed_mismatches": 0,
+      "rtti_expected": 4,
+      "rtti_matched": 4,
+      "rtti_missing": [],
+      "ground_truth_map_all": 569,
+      "ground_truth_map_user": 10,
+      "ghidra_matched_in_all_map": 550,
+      "ghidra_precision_vs_all_map": 1.0,
+      "ghidra_recall_vs_user_map": 0.8,
+      "ghidra_missing_user_symbols": {
+        "0x1863d": "__catch$?wa_bench_exception_flow@@YAIH@Z$0",
+        "0x18650": "main$dtor$0"
+      },
+      "rizin_precision_vs_all_map": 1.0,
+      "rizin_recall_vs_user_map": 0.5
+    },
+    "run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-uj4_utmn",
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-uj4_utmn\\decompiled\\ghidra\\native_core_msvc_x64_release.exe-7d03b95c-odkavdi9\\FULL_FUNCTION_INVENTORY.json",
+    "process_tree_perf": {
+      "wall_clock_seconds": 91.09,
+      "python_self_cpu_seconds": 6.719,
+      "peak_python_rss_mb": 103.81,
+      "peak_children_rss_mb": 1029.61,
+      "peak_process_tree_rss_mb": 1131.74,
+      "peak_process_tree_private_mb": 1234.76,
+      "observed_child_processes": [
+        "capa.exe",
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "diec.exe",
+        "floss.exe",
+        "java.exe",
+        "rizin.exe"
+      ]
+    }
+  },
+  {
+    "fixture": "gui_dialog_msvc_x86_release",
+    "sha256": "7aa40370b5454f3631848b7ad72f2ef86bfc425e35b23774a51d64eacb16d9a8",
+    "pipeline_status": "SUCCESS",
+    "before_3_1_rc": {
+      "ghidra_exported": 150,
+      "ghidra_user_recall": 0.25,
+      "rtti_matched": 2
+    },
+    "after_rc_closure": {
+      "ghidra_total_discovered": 428,
+      "ghidra_eligible": 428,
+      "ghidra_attempted": 428,
+      "ghidra_decompiled": 428,
+      "ghidra_failed": 0,
+      "ghidra_timeout": 0,
+      "ghidra_stop_reason": "inventory_exhausted",
+      "ghidra_decompile_coverage_of_eligible": 1.0,
+      "rizin_discovered": 40,
+      "ghidra_vs_rizin_exact_rva_matches": 40,
+      "instruction_crosscheck_status": "CROSS_VALIDATED",
+      "instruction_boundary_matches": 40,
+      "instruction_normalized_matches": 40,
+      "instruction_confirmed_mismatches": 0,
+      "rtti_expected": 2,
+      "rtti_matched": 2,
+      "rtti_missing": [],
+      "ground_truth_map_all": 468,
+      "ground_truth_map_user": 4,
+      "ghidra_matched_in_all_map": 399,
+      "ghidra_precision_vs_all_map": 0.9322,
+      "ghidra_recall_vs_user_map": 0.25,
+      "ghidra_missing_user_symbols": {
+        "0x1000": "??__Eg_controller@@YAXXZ",
+        "0x1030": "?WinArchDialogProc@@YGHPAUHWND__@@IIJ@Z",
+        "0xe210": "??__Fg_controller@@YAXXZ"
+      },
+      "rizin_precision_vs_all_map": 0.975,
+      "rizin_recall_vs_user_map": 0.25
+    },
+    "run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\gui_dialog_msvc_x86_release-7aa40370b5454f36\\auto_analyze_deep-2rikfh_i",
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\gui_dialog_msvc_x86_release-7aa40370b5454f36\\auto_analyze_deep-2rikfh_i\\decompiled\\ghidra\\gui_dialog_msvc_x86_release.exe-7aa40370-mqqr_m4n\\FULL_FUNCTION_INVENTORY.json",
+    "process_tree_perf": {
+      "wall_clock_seconds": 90.603,
+      "python_self_cpu_seconds": 6.656,
+      "peak_python_rss_mb": 104.96,
+      "peak_children_rss_mb": 999.59,
+      "peak_process_tree_rss_mb": 1103.27,
+      "peak_process_tree_private_mb": 2384.5,
+      "observed_child_processes": [
+        "capa.exe",
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "diec.exe",
+        "floss.exe",
+        "java.exe",
+        "rizin.exe"
+      ]
+    }
+  },
+  {
+    "fixture": "native_core_clang_x64_release",
+    "sha256": "3b8671f1665a4a9a24ef93339f3a6c8cff0373196f3bfcdd551326cfd1ca2e07",
+    "pipeline_status": "SUCCESS",
+    "before_3_1_rc": {
+      "ghidra_exported": null,
+      "ghidra_user_recall": null,
+      "rtti_matched": 0
+    },
+    "after_rc_closure": {
+      "ghidra_total_discovered": 95,
+      "ghidra_eligible": 95,
+      "ghidra_attempted": 95,
+      "ghidra_decompiled": 95,
+      "ghidra_failed": 0,
+      "ghidra_timeout": 0,
+      "ghidra_stop_reason": "inventory_exhausted",
+      "ghidra_decompile_coverage_of_eligible": 1.0,
+      "rizin_discovered": 102,
+      "ghidra_vs_rizin_exact_rva_matches": 95,
+      "instruction_crosscheck_status": "CROSS_VALIDATED",
+      "instruction_boundary_matches": 28,
+      "instruction_normalized_matches": 28,
+      "instruction_confirmed_mismatches": 0,
+      "rtti_expected": 0,
+      "rtti_matched": 0,
+      "rtti_missing": [],
+      "ground_truth_map_all": null,
+      "ground_truth_map_user": null,
+      "ghidra_matched_in_all_map": null,
+      "ghidra_precision_vs_all_map": null,
+      "ghidra_recall_vs_user_map": null,
+      "ghidra_missing_user_symbols": {},
+      "rizin_precision_vs_all_map": null,
+      "rizin_recall_vs_user_map": null
+    },
+    "run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_clang_x64_release-3b8671f1665a4a9a\\auto_analyze_deep-g9czksb1",
+    "full_inventory_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_clang_x64_release-3b8671f1665a4a9a\\auto_analyze_deep-g9czksb1\\decompiled\\ghidra\\native_core_clang_x64_release.exe-3b8671f1-1fo9m4df\\FULL_FUNCTION_INVENTORY.json",
+    "process_tree_perf": {
+      "wall_clock_seconds": 47.173,
+      "python_self_cpu_seconds": 3.281,
+      "peak_python_rss_mb": 104.68,
+      "peak_children_rss_mb": 993.41,
+      "peak_process_tree_rss_mb": 1097.91,
+      "peak_process_tree_private_mb": 1237.52,
+      "observed_child_processes": [
+        "capa.exe",
+        "cmd.exe",
+        "conhost.exe",
+        "decompile.exe",
+        "diec.exe",
+        "floss.exe",
+        "java.exe",
+        "rizin.exe"
+      ]
+    }
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "gui_arch_msvc_x86_release": [
+    {
+      "component": "DialogProc (IDD_ARCH_MAIN=103)",
+      "discovered_rva": "0x9d50",
+      "api_source": "USER32.dll!DialogBoxParamW",
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
+    },
+    {
+      "component": "WorkerThread (WorkerThreadProc)",
+      "discovered_rva": "0x9e60",
+      "api_source": "KERNEL32.dll!CreateThread",
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
+    },
+    {
+      "component": "TimerCallback (HeartbeatTimerProc)",
+      "discovered_rva": "0x9e10",
+      "api_source": "USER32.dll!SetTimer",
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
+    },
+    {
+      "component": "WindowProc (StatusPanelWndProc via WNDCLASSEXW)",
+      "discovered_rva": "0x9e30",
+      "api_source": "USER32.dll!RegisterClassExW",
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
+    },
+    {
+      "component": "INI Configuration Read/Write (IniConfigStore)",
+      "apis_observed": [
+        "GetPrivateProfileIntW",
+        "WritePrivateProfileStringW"
+      ],
+      "verification_status": "DIRECTLY_VERIFIED"
+    }
+  ],
+  "gui_arch_msvc_x64_release": [
+    {
+      "component": "DialogProc (IDD_ARCH_MAIN=103)",
+      "discovered_rva": "0x9e70",
+      "api_source": "USER32.dll!DialogBoxParamW",
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
+    },
+    {
+      "component": "WorkerThread (WorkerThreadProc)",
+      "discovered_rva": "0x9f90",
+      "api_source": "KERNEL32.dll!CreateThread",
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
+    },
+    {
+      "component": "TimerCallback (HeartbeatTimerProc)",
+      "discovered_rva": "0x9f60",
+      "api_source": "USER32.dll!SetTimer",
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
+    },
+    {
+      "component": "WindowProc (StatusPanelWndProc via WNDCLASSEXW)",
+      "discovered_rva": "0x9f80",
+      "api_source": "USER32.dll!RegisterClassExW",
+      "in_ghidra_inventory": true,
+      "verification_status": "DIRECTLY_VERIFIED"
+    },
+    {
+      "component": "INI Configuration Read/Write (IniConfigStore)",
+      "apis_observed": [
+        "GetPrivateProfileIntW",
+        "WritePrivateProfileStringW"
+      ],
+      "verification_status": "DIRECTLY_VERIFIED"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "status": "VERIFIED",
+  "target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\many_functions_1024_msvc_x64.exe",
+  "interruption_method": "controlled_child_process_kill_at_checkpoint_threshold",
+  "killed_pid": 34296,
+  "interrupted_after_seconds": 35.47,
+  "checkpoint_lines_at_kill": 219,
+  "checkpoint_records_persisted_on_disk": 224,
+  "c_files_persisted_before_resume": 225,
+  "partial_run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_interrupt_probe\\many_functions_1024_msvc_x64.exe-2a4a9f20-avmtz48p",
+  "resumed_run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\fq02_resumed_probe\\many_functions_1024_msvc_x64.exe-2a4a9f20-yfendab7",
+  "resumed_wall_seconds": 45.139,
+  "coverage_after_resume": {
+    "mode": "full",
+    "total_discovered": 1533,
+    "external_functions": 0,
+    "thunk_functions": 19,
+    "total_eligible": 1533,
+    "total_attempted": 1533,
+    "total_decompiled": 1533,
+    "total_resumed_from_checkpoint": 224,
+    "total_failed": 0,
+    "total_timeout": 0,
+    "total_skipped_by_policy": 0,
+    "total_not_attempted": 0,
+    "inventory_coverage": 1.0,
+    "decompilation_coverage_of_eligible": 1.0,
+    "decompilation_coverage_of_attempted": 1.0,
+    "stop_reason": "inventory_exhausted"
+  },
+  "independent_disk_verification": {
+    "inventory_total_discovered": 1533,
+    "inventory_rows": 1533,
+    "status_matrix_rows": 1533,
+    "truncated": false,
+    "status_counts": {
+      "DECOMPILED": 1514,
+      "THUNK": 19
+    },
+    "verified_nonempty_c_files_on_disk": 1533,
+    "missing_c_files": 0,
+    "empty_c_files": 0,
+    "total_pseudocode_bytes": 1029027,
+    "functions_with_address_provenance": 1533,
+    "failed_records": [],
+    "timeout_records": [],
+    "external_count": 0,
+    "external_sample": [],
+    "skipped_records": [],
+    "not_attempted_count": 0
+  }
+}

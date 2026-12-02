@@ -1,0 +1,962 @@
+{
+  "vectors": [
+    {
+      "category": "1_arithmetic",
+      "function": "sb_arith_ops",
+      "rva": "0x10e0",
+      "vector": {
+        "args": [
+          10,
+          16
+        ],
+        "label": "normal"
+      },
+      "A_original_compiled": 85,
+      "B_emulated_machine_code": 85,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 85,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "1_arithmetic",
+      "function": "sb_arith_ops",
+      "rva": "0x10e0",
+      "vector": {
+        "args": [
+          0,
+          0
+        ],
+        "label": "zero_boundary"
+      },
+      "A_original_compiled": 0,
+      "B_emulated_machine_code": 0,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 0,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "1_arithmetic",
+      "function": "sb_arith_ops",
+      "rva": "0x10e0",
+      "vector": {
+        "args": [
+          4294967295,
+          4294967295
+        ],
+        "label": "uint32_max_overflow"
+      },
+      "A_original_compiled": 268435457,
+      "B_emulated_machine_code": 268435457,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 268435457,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "1_arithmetic",
+      "function": "sb_arith_ops",
+      "rva": "0x10e0",
+      "vector": {
+        "args": [
+          2147483648,
+          7
+        ],
+        "label": "msb_boundary"
+      },
+      "A_original_compiled": 134217735,
+      "B_emulated_machine_code": 134217735,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 134217735,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "2_bitwise",
+      "function": "sb_bitwise_ops",
+      "rva": "0x1110",
+      "vector": {
+        "args": [
+          305419896,
+          5
+        ],
+        "label": "normal"
+      },
+      "A_original_compiled": 320913661,
+      "B_emulated_machine_code": 320913661,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 320913661,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "2_bitwise",
+      "function": "sb_bitwise_ops",
+      "rva": "0x1110",
+      "vector": {
+        "args": [
+          305419896,
+          0
+        ],
+        "label": "shift_zero"
+      },
+      "A_original_compiled": 1201557639,
+      "B_emulated_machine_code": 1201557639,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 1201557639,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "2_bitwise",
+      "function": "sb_bitwise_ops",
+      "rva": "0x1110",
+      "vector": {
+        "args": [
+          305419896,
+          32
+        ],
+        "label": "shift_wrap_32"
+      },
+      "A_original_compiled": 1201557639,
+      "B_emulated_machine_code": 1201557639,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 1201557639,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "2_bitwise",
+      "function": "sb_bitwise_ops",
+      "rva": "0x1110",
+      "vector": {
+        "args": [
+          4294967295,
+          31
+        ],
+        "label": "all_ones_max_shift"
+      },
+      "A_original_compiled": 2857758720,
+      "B_emulated_machine_code": 2857758720,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 2857758720,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_signed_comparison",
+      "function": "sb_signed_cmp",
+      "rva": "0x1210",
+      "vector": {
+        "args": [
+          -5,
+          3
+        ],
+        "label": "neg_vs_pos"
+      },
+      "A_original_compiled": -1,
+      "B_emulated_machine_code": -1,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": -1,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_signed_comparison",
+      "function": "sb_signed_cmp",
+      "rva": "0x1210",
+      "vector": {
+        "args": [
+          3,
+          -5
+        ],
+        "label": "pos_vs_neg"
+      },
+      "A_original_compiled": 1,
+      "B_emulated_machine_code": 1,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 1,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_signed_comparison",
+      "function": "sb_signed_cmp",
+      "rva": "0x1210",
+      "vector": {
+        "args": [
+          -2147483648,
+          2147483647
+        ],
+        "label": "int32_min_vs_max"
+      },
+      "A_original_compiled": -1,
+      "B_emulated_machine_code": -1,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": -1,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_signed_comparison",
+      "function": "sb_signed_cmp",
+      "rva": "0x1210",
+      "vector": {
+        "args": [
+          -1,
+          1
+        ],
+        "label": "signed_neg1_vs_1"
+      },
+      "A_original_compiled": -1,
+      "B_emulated_machine_code": -1,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": -1,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_signed_comparison",
+      "function": "sb_signed_cmp",
+      "rva": "0x1210",
+      "vector": {
+        "args": [
+          42,
+          42
+        ],
+        "label": "equal"
+      },
+      "A_original_compiled": 0,
+      "B_emulated_machine_code": 0,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 0,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_unsigned_comparison",
+      "function": "sb_unsigned_cmp",
+      "rva": "0x12d0",
+      "vector": {
+        "args": [
+          4294967291,
+          3
+        ],
+        "label": "high_unsigned_vs_small"
+      },
+      "A_original_compiled": 20,
+      "B_emulated_machine_code": 20,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 20,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_unsigned_comparison",
+      "function": "sb_unsigned_cmp",
+      "rva": "0x12d0",
+      "vector": {
+        "args": [
+          3,
+          4294967291
+        ],
+        "label": "small_vs_high_unsigned"
+      },
+      "A_original_compiled": 10,
+      "B_emulated_machine_code": 10,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 10,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_unsigned_comparison",
+      "function": "sb_unsigned_cmp",
+      "rva": "0x12d0",
+      "vector": {
+        "args": [
+          0,
+          4294967295
+        ],
+        "label": "zero_vs_max"
+      },
+      "A_original_compiled": 10,
+      "B_emulated_machine_code": 10,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 10,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "3_unsigned_comparison",
+      "function": "sb_unsigned_cmp",
+      "rva": "0x12d0",
+      "vector": {
+        "args": [
+          2147483648,
+          2147483647
+        ],
+        "label": "sign_bit_boundary"
+      },
+      "A_original_compiled": 20,
+      "B_emulated_machine_code": 20,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 20,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "4_conditional_branches",
+      "function": "sb_branch_classify",
+      "rva": "0x1130",
+      "vector": {
+        "args": [
+          -4,
+          9
+        ],
+        "label": "x_neg_y_nonneg"
+      },
+      "A_original_compiled": 5,
+      "B_emulated_machine_code": 5,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 5,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "4_conditional_branches",
+      "function": "sb_branch_classify",
+      "rva": "0x1130",
+      "vector": {
+        "args": [
+          -4,
+          -9
+        ],
+        "label": "x_neg_y_neg"
+      },
+      "A_original_compiled": 5,
+      "B_emulated_machine_code": 5,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 5,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "4_conditional_branches",
+      "function": "sb_branch_classify",
+      "rva": "0x1130",
+      "vector": {
+        "args": [
+          0,
+          15
+        ],
+        "label": "x_zero"
+      },
+      "A_original_compiled": 30,
+      "B_emulated_machine_code": 30,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 30,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "4_conditional_branches",
+      "function": "sb_branch_classify",
+      "rva": "0x1130",
+      "vector": {
+        "args": [
+          20,
+          5
+        ],
+        "label": "x_gt_y"
+      },
+      "A_original_compiled": 25,
+      "B_emulated_machine_code": 25,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 25,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "4_conditional_branches",
+      "function": "sb_branch_classify",
+      "rva": "0x1130",
+      "vector": {
+        "args": [
+          5,
+          20
+        ],
+        "label": "x_le_y"
+      },
+      "A_original_compiled": 35,
+      "B_emulated_machine_code": 35,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 35,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "5_switch_statement",
+      "function": "sb_switch_calc",
+      "rva": "0x1260",
+      "vector": {
+        "args": [
+          0,
+          10,
+          20
+        ],
+        "label": "case_0_add"
+      },
+      "A_original_compiled": 30,
+      "B_emulated_machine_code": 30,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 30,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "5_switch_statement",
+      "function": "sb_switch_calc",
+      "rva": "0x1260",
+      "vector": {
+        "args": [
+          1,
+          10,
+          20
+        ],
+        "label": "case_1_sub"
+      },
+      "A_original_compiled": -10,
+      "B_emulated_machine_code": -10,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": -10,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "5_switch_statement",
+      "function": "sb_switch_calc",
+      "rva": "0x1260",
+      "vector": {
+        "args": [
+          2,
+          -7,
+          6
+        ],
+        "label": "case_2_mul"
+      },
+      "A_original_compiled": -42,
+      "B_emulated_machine_code": -42,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": -42,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "5_switch_statement",
+      "function": "sb_switch_calc",
+      "rva": "0x1260",
+      "vector": {
+        "args": [
+          3,
+          12,
+          7
+        ],
+        "label": "case_3_xor"
+      },
+      "A_original_compiled": 11,
+      "B_emulated_machine_code": 11,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 11,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "5_switch_statement",
+      "function": "sb_switch_calc",
+      "rva": "0x1260",
+      "vector": {
+        "args": [
+          4,
+          5,
+          3
+        ],
+        "label": "case_4_shift_add"
+      },
+      "A_original_compiled": 23,
+      "B_emulated_machine_code": 23,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 23,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "5_switch_statement",
+      "function": "sb_switch_calc",
+      "rva": "0x1260",
+      "vector": {
+        "args": [
+          5,
+          100,
+          0
+        ],
+        "label": "case_5_div_zero_guard"
+      },
+      "A_original_compiled": -999,
+      "B_emulated_machine_code": -999,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": -999,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "5_switch_statement",
+      "function": "sb_switch_calc",
+      "rva": "0x1260",
+      "vector": {
+        "args": [
+          99,
+          1,
+          2
+        ],
+        "label": "default_case"
+      },
+      "A_original_compiled": -1,
+      "B_emulated_machine_code": -1,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": -1,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "6_loops",
+      "function": "sb_loop_sum",
+      "rva": "0x11e0",
+      "vector": {
+        "args": [
+          0,
+          7
+        ],
+        "label": "zero_iterations"
+      },
+      "A_original_compiled": 7,
+      "B_emulated_machine_code": 7,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 7,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "6_loops",
+      "function": "sb_loop_sum",
+      "rva": "0x11e0",
+      "vector": {
+        "args": [
+          1,
+          7
+        ],
+        "label": "single_iteration"
+      },
+      "A_original_compiled": 118,
+      "B_emulated_machine_code": 118,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 118,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "6_loops",
+      "function": "sb_loop_sum",
+      "rva": "0x11e0",
+      "vector": {
+        "args": [
+          5,
+          7
+        ],
+        "label": "multi_iteration"
+      },
+      "A_original_compiled": 9829657,
+      "B_emulated_machine_code": 9829657,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 9829657,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "6_loops",
+      "function": "sb_loop_sum",
+      "rva": "0x11e0",
+      "vector": {
+        "args": [
+          16,
+          4294967295
+        ],
+        "label": "overflow_seed"
+      },
+      "A_original_compiled": 2533164548,
+      "B_emulated_machine_code": 2533164548,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 2533164548,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "7_structure_operations",
+      "function": "sb_struct_eval",
+      "rva": "0x1230",
+      "vector": {
+        "struct": [
+          42,
+          -5,
+          1,
+          3
+        ],
+        "label": "flag_bit0_set"
+      },
+      "A_original_compiled": 4655,
+      "B_emulated_machine_code": 4655,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 4655,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "7_structure_operations",
+      "function": "sb_struct_eval",
+      "rva": "0x1230",
+      "vector": {
+        "struct": [
+          42,
+          -5,
+          0,
+          3
+        ],
+        "label": "flag_bit0_clear"
+      },
+      "A_original_compiled": 27,
+      "B_emulated_machine_code": 27,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 27,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "7_structure_operations",
+      "function": "sb_struct_eval",
+      "rva": "0x1230",
+      "vector": {
+        "struct": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "label": "zero_struct"
+      },
+      "A_original_compiled": 0,
+      "B_emulated_machine_code": 0,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 0,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "7_structure_operations",
+      "function": "sb_struct_eval",
+      "rva": "0x1230",
+      "vector": {
+        "struct": null,
+        "label": "null_ptr_guard"
+      },
+      "A_original_compiled": -1,
+      "B_emulated_machine_code": -1,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": -1,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "8_function_pointers",
+      "function": "sb_apply_fnptr",
+      "rva": "0x10b0",
+      "vector": {
+        "args": [
+          10,
+          20,
+          0
+        ],
+        "label": "mode_0_fn_xor_add"
+      },
+      "A_original_compiled": 2779073397,
+      "B_emulated_machine_code": 2779073397,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "unresolved local function-pointer label reference (LAB_/code *)"
+    },
+    {
+      "category": "8_function_pointers",
+      "function": "sb_apply_fnptr",
+      "rva": "0x10b0",
+      "vector": {
+        "args": [
+          10,
+          20,
+          1
+        ],
+        "label": "mode_1_fn_mul_shift"
+      },
+      "A_original_compiled": 4423,
+      "B_emulated_machine_code": 4423,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "unresolved local function-pointer label reference (LAB_/code *)"
+    },
+    {
+      "category": "8_function_pointers",
+      "function": "sb_apply_fnptr",
+      "rva": "0x10b0",
+      "vector": {
+        "args": [
+          4294967295,
+          1,
+          0
+        ],
+        "label": "overflow_mode_0"
+      },
+      "A_original_compiled": 1515893943,
+      "B_emulated_machine_code": 1515893943,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "unresolved local function-pointer label reference (LAB_/code *)"
+    },
+    {
+      "category": "9_virtual_methods",
+      "function": "sb_virtual_dispatch",
+      "rva": "0x12f0",
+      "vector": {
+        "args": [
+          9,
+          15,
+          0
+        ],
+        "label": "base_dispatch"
+      },
+      "A_original_compiled": 6,
+      "B_emulated_machine_code": 6,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_); unresolved local function-pointer label reference (LAB_/code *)"
+    },
+    {
+      "category": "9_virtual_methods",
+      "function": "sb_virtual_dispatch",
+      "rva": "0x12f0",
+      "vector": {
+        "args": [
+          9,
+          15,
+          1
+        ],
+        "label": "derived_dispatch"
+      },
+      "A_original_compiled": 54,
+      "B_emulated_machine_code": 54,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_); unresolved local function-pointer label reference (LAB_/code *)"
+    },
+    {
+      "category": "9_virtual_methods",
+      "function": "sb_virtual_dispatch",
+      "rva": "0x12f0",
+      "vector": {
+        "args": [
+          0,
+          0,
+          1
+        ],
+        "label": "zero_derived"
+      },
+      "A_original_compiled": 119,
+      "B_emulated_machine_code": 119,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_); unresolved local function-pointer label reference (LAB_/code *)"
+    },
+    {
+      "category": "10_floating_point",
+      "function": "sb_float_ops",
+      "rva": "0x11b0",
+      "vector": {
+        "args": [
+          4.0,
+          8.0
+        ],
+        "label": "normal_pos"
+      },
+      "A_original_compiled": 600,
+      "B_emulated_machine_code": null,
+      "B_status": "UNSUPPORTED",
+      "B_note": "emulate_slice GPR interface does not expose XMM0/XMM1 double registers.",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_)"
+    },
+    {
+      "category": "10_floating_point",
+      "function": "sb_float_ops",
+      "rva": "0x11b0",
+      "vector": {
+        "args": [
+          -2.0,
+          4.0
+        ],
+        "label": "negative_a"
+      },
+      "A_original_compiled": -400,
+      "B_emulated_machine_code": null,
+      "B_status": "UNSUPPORTED",
+      "B_note": "emulate_slice GPR interface does not expose XMM0/XMM1 double registers.",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_)"
+    },
+    {
+      "category": "10_floating_point",
+      "function": "sb_float_ops",
+      "rva": "0x11b0",
+      "vector": {
+        "args": [
+          0.0,
+          0.0
+        ],
+        "label": "zero_boundary"
+      },
+      "A_original_compiled": -200,
+      "B_emulated_machine_code": null,
+      "B_status": "UNSUPPORTED",
+      "B_note": "emulate_slice GPR interface does not expose XMM0/XMM1 double registers.",
+      "C_recompiled_ghidra": null,
+      "C_status": "UNSUPPORTED",
+      "C_note": "references binary-internal global/vtable symbols (::vftable/DAT_/PTR_)"
+    },
+    {
+      "category": "11_buffer_operations",
+      "function": "sb_buffer_crc_xor",
+      "rva": "0x1170",
+      "vector": {
+        "buf": "10203040",
+        "key": 90,
+        "label": "normal_4_bytes"
+      },
+      "A_original_compiled": 3076025797,
+      "B_emulated_machine_code": 3076025797,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 3076025797,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "11_buffer_operations",
+      "function": "sb_buffer_crc_xor",
+      "rva": "0x1170",
+      "vector": {
+        "buf": "",
+        "key": 90,
+        "label": "empty_buffer"
+      },
+      "A_original_compiled": 2166136261,
+      "B_emulated_machine_code": 2166136261,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 2166136261,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "11_buffer_operations",
+      "function": "sb_buffer_crc_xor",
+      "rva": "0x1170",
+      "vector": {
+        "buf": "00ff807f01",
+        "key": 255,
+        "label": "boundary_bytes"
+      },
+      "A_original_compiled": 286404473,
+      "B_emulated_machine_code": 286404473,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 286404473,
+      "C_status": "MATCH",
+      "C_note": ""
+    },
+    {
+      "category": "11_buffer_operations",
+      "function": "sb_buffer_crc_xor",
+      "rva": "0x1170",
+      "vector": {
+        "buf": null,
+        "key": 90,
+        "label": "null_buffer_guard"
+      },
+      "A_original_compiled": 0,
+      "B_emulated_machine_code": 0,
+      "B_status": "MATCH",
+      "B_note": "",
+      "C_recompiled_ghidra": 0,
+      "C_status": "MATCH",
+      "C_note": ""
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\native_core_msvc_x86_release.exe",
+  "timing": [
+    {
+      "engine": "pefile_die",
+      "cold_seconds": 0.8556,
+      "warm_seconds": 0.7156,
+      "ok": true
+    },
+    {
+      "engine": "lief",
+      "cold_seconds": 0.0075,
+      "warm_seconds": 0.0075,
+      "ok": true
+    },
+    {
+      "engine": "yara_x",
+      "cold_seconds": 0.0273,
+      "warm_seconds": 0.0132,
+      "ok": true
+    },
+    {
+      "engine": "capstone",
+      "cold_seconds": 0.1698,
+      "warm_seconds": 0.1695,
+      "ok": true
+    },
+    {
+      "engine": "static_strings",
+      "cold_seconds": 0.047,
+      "warm_seconds": 0.0493,
+      "ok": true
+    }
+  ],
+  "memory": [
+    {
+      "engine": "pefile_die",
+      "cold_peak_ram_mb": 1.494,
+      "warm_peak_ram_mb": 1.457
+    },
+    {
+      "engine": "lief",
+      "cold_peak_ram_mb": 1.271,
+      "warm_peak_ram_mb": 1.258
+    },
+    {
+      "engine": "yara_x",
+      "cold_peak_ram_mb": 1.366,
+      "warm_peak_ram_mb": 1.364
+    },
+    {
+      "engine": "capstone",
+      "cold_peak_ram_mb": 1.242,
+      "warm_peak_ram_mb": 1.242
+    },
+    {
+      "engine": "static_strings",
+      "cold_peak_ram_mb": 1.36,
+      "warm_peak_ram_mb": 1.296
+    }
+  ]
+}

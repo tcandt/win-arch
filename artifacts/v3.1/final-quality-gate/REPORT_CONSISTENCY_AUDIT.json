@@ -1,0 +1,97 @@
+{
+  "consistent": false,
+  "finding_count": 6,
+  "findings": [
+    {
+      "id": "UNIT_TEST_PASSED_OK_CONTRADICTION",
+      "severity": "critical",
+      "detail": "unit_tests reports passed=96/96 (0 failures/errors/skipped) yet ok=False."
+    },
+    {
+      "id": "MISSING_TEST_EXIT_CODE",
+      "severity": "high",
+      "detail": "unit_tests lacks independent process exit_code evidence."
+    },
+    {
+      "id": "JSON_VS_MD_INHERITANCE_EDGE_MISMATCH",
+      "severity": "high",
+      "detail": "JSON reports edges=6 while Markdown reports 8 edges."
+    },
+    {
+      "id": "JSON_VS_MD_UNIT_TEST_MISMATCH",
+      "severity": "critical",
+      "detail": "JSON unit_tests=96/96 None while Markdown reports 96/96 PASS."
+    },
+    {
+      "id": "DUPLICATE_TOOL_CALL_COUNT_INFLATION",
+      "severity": "high",
+      "detail": "Report cites verified_operational_calls=19, whereas unique operational tools=17 (duplicates=['wa_auto_analyze'])."
+    },
+    {
+      "id": "SOURCE_BUILD_COMMIT_MISMATCH",
+      "severity": "high",
+      "detail": "HEAD=5b3c6c827ed16b34940c163d05cba900d8e358fa, reported=aca1f1487eaa434970a44c028ca3e56274a66998, build=None"
+    }
+  ],
+  "audited_target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\rc-closure",
+  "rc_test_raw_log_analysis": {
+    "log_file": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\rc-closure\\RC_TEST_RAW.log",
+    "exists": true,
+    "encoding": "utf-8",
+    "newline_style": "CRLF_DOUBLE",
+    "exit_code": null,
+    "wrapper_exit_code": null,
+    "ran": 96,
+    "duration_seconds": 44.335,
+    "passed": 96,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "ok_line_present": true,
+    "fail_line_present": false,
+    "powershell_stderr_wrapper_detected": true,
+    "verdict": "MISSING_EXIT_CODE",
+    "ok": false,
+    "contradictions": [
+      "Independent process exit code was not captured."
+    ]
+  },
+  "rc_tool_deduplication": {
+    "total_calls": 32,
+    "unique_tools_registered": 30,
+    "unique_tools_invoked": 30,
+    "unique_tools_operational_verified": 17,
+    "unique_tools_contract_only": 10,
+    "unique_tools_source_mode_only": 2,
+    "unique_tools_unavailable": 1,
+    "duplicate_tool_calls": {
+      "wa_auto_analyze": [
+        "operational_fast_unicode",
+        "operational_standard",
+        "operational_deep_ghidra_frozen"
+      ]
+    }
+  },
+  "root_causes_documented": [
+    {
+      "contradiction": "RC_CLOSURE_REPORT.json: passed=96, failures=0, errors=0, skipped=0, yet ok=false",
+      "root_cause": "PowerShell 5.1 captured Python unittest stderr into RC_TEST_RAW.log with NativeCommandError wrapper and double-CR CRLF (\\r\\r\\n). finalize_rc_closure_reports.py matched r'^OK(?:\\s*\\(([^)]+)\\))?$' with re.M without stripping \\r, so 'OK\\r\\r' failed to match '$' (which only matches before '\\n').",
+      "fix_applied": "Created canonical parser winarch_mcp.reporting.parse_unittest_execution normalizing CRLF/CR/UTF-16 without mutating logs."
+    },
+    {
+      "contradiction": "RC_CLOSURE_REPORT.md states 8 edges, 8 VTables while RC_CLOSURE_REPORT.json states edges=6, vftables=8",
+      "root_cause": "finalize_rc_closure_reports.py line 377 hardcoded '8 edges, 8 VTables' in Markdown (copied from native_core_msvc_x64_release) instead of reading rtti_on['hierarchy_edge_count'] (=6) from the canonical model.",
+      "fix_applied": "Fixed finalize_rc_closure_reports.py and introduced CanonicalQualityGateReport as single source of truth."
+    },
+    {
+      "contradiction": "19 operational calls counted as capability metric vs 17 unique operational tools",
+      "root_cause": "PORTABLE_30_TOOL_MATRIX.json invoked wa_auto_analyze 3 times (fast_unicode, standard, deep_ghidra_frozen), and finalize_rc_closure_reports.py counted raw rows instead of deduplicating by unique tool ID.",
+      "fix_applied": "Added winarch_mcp.reporting.summarize_unique_tools to deduplicate by unique tool ID."
+    },
+    {
+      "contradiction": "rc-closure/SOURCE_BUILD_PROVENANCE.json & ARTIFACT_INTEGRITY_CHECK.json reference 8bc7995 and 23 files in artifacts/v3.1/final/",
+      "root_cause": "RC.01 artifacts were not regenerated after RC.11/RC.12.",
+      "fix_applied": "FQ.01 generates fresh provenance and integrity checks tied directly to target directory and current HEAD."
+    }
+  ]
+}

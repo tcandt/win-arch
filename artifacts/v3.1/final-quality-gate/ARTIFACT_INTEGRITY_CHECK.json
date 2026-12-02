@@ -1,0 +1,132 @@
+{
+  "exists": true,
+  "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\artifacts\\v3.1\\rc-closure\\SHA256SUMS.txt",
+  "checked_at": "2026-12-02T11:07:05.265115+00:00",
+  "total_files": 20,
+  "matched": 20,
+  "mismatched": [],
+  "extra_unlisted_files": [],
+  "all_hashes_valid": true,
+  "checks": [
+    {
+      "file": "ACCEPTANCE_CLAIM_AUDIT.md",
+      "expected": "aa5749d9d173fd63d06acddfc7b1b75e0df589c9eeac74102c6ebda956d5c5a4",
+      "actual": "aa5749d9d173fd63d06acddfc7b1b75e0df589c9eeac74102c6ebda956d5c5a4",
+      "match": true
+    },
+    {
+      "file": "ARTIFACT_INTEGRITY_CHECK.json",
+      "expected": "8df6059fab97dd2daa3a63adff788c85cb69eccf8dcd2dfd811f255630a56385",
+      "actual": "8df6059fab97dd2daa3a63adff788c85cb69eccf8dcd2dfd811f255630a56385",
+      "match": true
+    },
+    {
+      "file": "FULL_DECOMPILATION_COVERAGE.md",
+      "expected": "bbb9480d6ecb81165a42e3202623109153ef077e3d6bd36fef836a0e4127a6f7",
+      "actual": "bbb9480d6ecb81165a42e3202623109153ef077e3d6bd36fef836a0e4127a6f7",
+      "match": true
+    },
+    {
+      "file": "FULL_DECOMPILATION_MANIFEST.json",
+      "expected": "f6c884db91f4f9e24a2cf1b72292ca97847d6d6b5305600423fe0f00f0e0614f",
+      "actual": "f6c884db91f4f9e24a2cf1b72292ca97847d6d6b5305600423fe0f00f0e0614f",
+      "match": true
+    },
+    {
+      "file": "FULL_FUNCTION_INVENTORY.json",
+      "expected": "1b96bdccdf8d1bf8fba2d4dbf4a71cd6f561417c8585401dc92d93bf81ffb4fa",
+      "actual": "1b96bdccdf8d1bf8fba2d4dbf4a71cd6f561417c8585401dc92d93bf81ffb4fa",
+      "match": true
+    },
+    {
+      "file": "FUNCTION_ENUMERATION_REPORT.json",
+      "expected": "932684cec3411c211bdc6d5b37edc7a04512129671f9dfd80a71834843261f4a",
+      "actual": "932684cec3411c211bdc6d5b37edc7a04512129671f9dfd80a71834843261f4a",
+      "match": true
+    },
+    {
+      "file": "FUNCTION_PAGINATION_TEST.json",
+      "expected": "6d885a7eaef8192bc2c78d7b1f6e0e2a33e43b290971dfb4dbf06a272c3eb599",
+      "actual": "6d885a7eaef8192bc2c78d7b1f6e0e2a33e43b290971dfb4dbf06a272c3eb599",
+      "match": true
+    },
+    {
+      "file": "FUNCTION_RECOVERY_BEFORE_AFTER.json",
+      "expected": "5eeb914dadd09219d494912552d0f6035a849c6e6a0d8f2f9d38f1ca852433cc",
+      "actual": "5eeb914dadd09219d494912552d0f6035a849c6e6a0d8f2f9d38f1ca852433cc",
+      "match": true
+    },
+    {
+      "file": "FUNCTION_TRUNCATION_REGRESSION.log",
+      "expected": "e1c52b82c1642e89662d1e794304e26488f85652768381a8c6987934b1dca573",
+      "actual": "e1c52b82c1642e89662d1e794304e26488f85652768381a8c6987934b1dca573",
+      "match": true
+    },
+    {
+      "file": "LIVE_FORMAT_BENCHMARK_REPORT.json",
+      "expected": "3afa67f4b9894e093b03060e0c7208ee70f3cef2464aaa669f8beec5a1289ab5",
+      "actual": "3afa67f4b9894e093b03060e0c7208ee70f3cef2464aaa669f8beec5a1289ab5",
+      "match": true
+    },
+    {
+      "file": "PE64_CLASS_RECOVERY_REPORT.json",
+      "expected": "c73520ad65f4b1f2e76efe6f55a691bbafcf12b5dfd6cfe38f1ae7a4cbe9051e",
+      "actual": "c73520ad65f4b1f2e76efe6f55a691bbafcf12b5dfd6cfe38f1ae7a4cbe9051e",
+      "match": true
+    },
+    {
+      "file": "PORTABLE_30_TOOL_MATRIX.json",
+      "expected": "d730d932b73a42cdcd37de13a5cf7147bc8e4635d92676ebf7e420eaad8f04ac",
+      "actual": "d730d932b73a42cdcd37de13a5cf7147bc8e4635d92676ebf7e420eaad8f04ac",
+      "match": true
+    },
+    {
+      "file": "PROCESS_TREE_PERFORMANCE.json",
+      "expected": "cb309104c32f60f1cc7e6240d667c4854f7b8cf9e3df1d1d4e22a9b49b951d92",
+      "actual": "cb309104c32f60f1cc7e6240d667c4854f7b8cf9e3df1d1d4e22a9b49b951d92",
+      "match": true
+    },
+    {
+      "file": "RC_BASELINE_AUDIT.json",
+      "expected": "bfbf0839227483de7aa0d6da7c301e7dfdb46ecc406a3c48cea4fc6653deb06e",
+      "actual": "bfbf0839227483de7aa0d6da7c301e7dfdb46ecc406a3c48cea4fc6653deb06e",
+      "match": true
+    },
+    {
+      "file": "RC_CLOSURE_REPORT.json",
+      "expected": "cd4002b327810e2906a7340ac35e70190b0e90fb05275cc7ea77a42a15b8f031",
+      "actual": "cd4002b327810e2906a7340ac35e70190b0e90fb05275cc7ea77a42a15b8f031",
+      "match": true
+    },
+    {
+      "file": "RC_CLOSURE_REPORT.md",
+      "expected": "633a8ad31041cfb055cee5f338c68370ae25852d4891f104ea0009bb3e426fea",
+      "actual": "633a8ad31041cfb055cee5f338c68370ae25852d4891f104ea0009bb3e426fea",
+      "match": true
+    },
+    {
+      "file": "RC_TEST_RAW.log",
+      "expected": "b7cbec8c041c453741b6197c7136f5ff8be46ebd6b985eb8f8feaa1da283bd3a",
+      "actual": "b7cbec8c041c453741b6197c7136f5ff8be46ebd6b985eb8f8feaa1da283bd3a",
+      "match": true
+    },
+    {
+      "file": "RELEASE_BLOCKERS.md",
+      "expected": "3a8f576e04f27924526eec002859051d837d926c19608fecd7f1f0faeb138966",
+      "actual": "3a8f576e04f27924526eec002859051d837d926c19608fecd7f1f0faeb138966",
+      "match": true
+    },
+    {
+      "file": "SEMANTIC_VALIDATION_UNICORN.json",
+      "expected": "e3363ebb0594dbe496e665f691a9c2825ef873cc4dbabecf1dc37b724adb0fa9",
+      "actual": "e3363ebb0594dbe496e665f691a9c2825ef873cc4dbabecf1dc37b724adb0fa9",
+      "match": true
+    },
+    {
+      "file": "SOURCE_BUILD_PROVENANCE.json",
+      "expected": "517c4d55effe79036914bfbaed7b7906ce1cab064bdd68c286de7f38b59631ee",
+      "actual": "517c4d55effe79036914bfbaed7b7906ce1cab064bdd68c286de7f38b59631ee",
+      "match": true
+    }
+  ]
+}

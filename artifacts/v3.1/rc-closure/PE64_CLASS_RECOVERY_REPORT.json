@@ -1,0 +1,353 @@
+{
+  "generated_at": "2026-12-02T08:10:08.037026+00:00",
+  "fixtures": {
+    "pe64_class_hierarchy_rtti_on": {
+      "expected_user_classes": [
+        "AbstractWorker",
+        "ICoreNode",
+        "ISerializable",
+        "NetworkWorker",
+        "StorageWorker"
+      ],
+      "recovered_names": [
+        "AbstractWorker",
+        "ICoreNode",
+        "ISerializable",
+        "NetworkWorker",
+        "StorageWorker",
+        "std::bad_exception",
+        "std::exception",
+        "type_info"
+      ],
+      "matched_user_classes": [
+        "AbstractWorker",
+        "ICoreNode",
+        "ISerializable",
+        "NetworkWorker",
+        "StorageWorker"
+      ],
+      "type_descriptor_count": 8,
+      "concrete_class_count": 5,
+      "base_only_class_count": 3,
+      "hierarchy_edge_count": 6,
+      "vftable_count": 8,
+      "class_graph": {
+        "nodes": [
+          {
+            "name": "AbstractWorker",
+            "role": "base_or_abstract_candidate",
+            "type_descriptor_rva": "0x21b38",
+            "vftable_count": 0,
+            "recovery_sources": [
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "ICoreNode",
+            "role": "base_or_abstract_candidate",
+            "type_descriptor_rva": "0x21af0",
+            "vftable_count": 0,
+            "recovery_sources": [
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "ISerializable",
+            "role": "base_or_abstract_candidate",
+            "type_descriptor_rva": "0x21b10",
+            "vftable_count": 0,
+            "recovery_sources": [
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "NetworkWorker",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x21b60",
+            "vftable_count": 3,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "StorageWorker",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x21b88",
+            "vftable_count": 2,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "std::bad_exception",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x21aa0",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x21ac8",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "type_info",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x21bb0",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "NetworkWorker",
+            "base": "AbstractWorker",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x1e850",
+            "evidence_chd_rva": "0x1e8c8"
+          },
+          {
+            "derived": "NetworkWorker",
+            "base": "ICoreNode",
+            "mdisp": 0,
+            "is_virtual_base": true,
+            "evidence_bcd_rva": "0x1e878",
+            "evidence_chd_rva": "0x1e8c8"
+          },
+          {
+            "derived": "NetworkWorker",
+            "base": "ISerializable",
+            "mdisp": 24,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x1e930",
+            "evidence_chd_rva": "0x1e8c8"
+          },
+          {
+            "derived": "StorageWorker",
+            "base": "AbstractWorker",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x1e850",
+            "evidence_chd_rva": "0x1e9d0"
+          },
+          {
+            "derived": "StorageWorker",
+            "base": "ICoreNode",
+            "mdisp": 0,
+            "is_virtual_base": true,
+            "evidence_bcd_rva": "0x1e878",
+            "evidence_chd_rva": "0x1e9d0"
+          },
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x1eb20",
+            "evidence_chd_rva": "0x1eb70"
+          }
+        ]
+      }
+    },
+    "pe64_class_hierarchy_rtti_off": {
+      "expected_user_classes_recovered": 0,
+      "recovered_names": [
+        "std::bad_exception",
+        "std::exception",
+        "type_info"
+      ],
+      "false_positive_user_classes": [],
+      "note": "Only prebuilt static CRT exception RTTI remains when user code compiles with /GR-; 0 false user classes."
+    },
+    "native_core_msvc_x64_release": {
+      "before_3_1_rc_matched": 1,
+      "after_rc_closure_matched": 4,
+      "type_descriptor_count": 10,
+      "concrete_class_count": 7,
+      "base_only_class_count": 3,
+      "hierarchy_edge_count": 8,
+      "vftable_count": 8,
+      "class_graph": {
+        "nodes": [
+          {
+            "name": "BaseEngine",
+            "role": "base_or_abstract_candidate",
+            "type_descriptor_rva": "0x25b90",
+            "vftable_count": 0,
+            "recovery_sources": [
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "CryptoEngine",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x25bb8",
+            "vftable_count": 2,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "IAuditable",
+            "role": "base_or_abstract_candidate",
+            "type_descriptor_rva": "0x25b68",
+            "vftable_count": 0,
+            "recovery_sources": [
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "IProcessor",
+            "role": "base_or_abstract_candidate",
+            "type_descriptor_rva": "0x25b40",
+            "vftable_count": 0,
+            "recovery_sources": [
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "std::bad_alloc",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x25ac8",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "base_class_descriptor",
+              "complete_object_locator"
+            ]
+          },
+          {
+            "name": "std::bad_array_new_length",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x25a98",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "std::bad_exception",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x25b18",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "std::exception",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x25a70",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "std::runtime_error",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x25af0",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          },
+          {
+            "name": "type_info",
+            "role": "concrete_class",
+            "type_descriptor_rva": "0x25be0",
+            "vftable_count": 1,
+            "recovery_sources": [
+              "complete_object_locator",
+              "base_class_descriptor"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "derived": "std::bad_array_new_length",
+            "base": "std::bad_alloc",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x21a00",
+            "evidence_chd_rva": "0x219a0"
+          },
+          {
+            "derived": "std::bad_array_new_length",
+            "base": "std::exception",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x21950",
+            "evidence_chd_rva": "0x219a0"
+          },
+          {
+            "derived": "std::bad_alloc",
+            "base": "std::exception",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x21950",
+            "evidence_chd_rva": "0x21a28"
+          },
+          {
+            "derived": "std::runtime_error",
+            "base": "std::exception",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x21950",
+            "evidence_chd_rva": "0x21aa8"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "BaseEngine",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x21bd0",
+            "evidence_chd_rva": "0x21c20"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "IProcessor",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x21b28",
+            "evidence_chd_rva": "0x21c20"
+          },
+          {
+            "derived": "CryptoEngine",
+            "base": "IAuditable",
+            "mdisp": 16,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x21c88",
+            "evidence_chd_rva": "0x21c20"
+          },
+          {
+            "derived": "std::bad_exception",
+            "base": "std::exception",
+            "mdisp": 0,
+            "is_virtual_base": false,
+            "evidence_bcd_rva": "0x21950",
+            "evidence_chd_rva": "0x21d78"
+          }
+        ]
+      }
+    }
+  }
+}

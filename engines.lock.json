@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02T07:29:37.568365+00:00",
+  "winarch_version": "3.1.0",
+  "engines": [
+    {
+      "engine_id": "capa",
+      "upstream_repository": "https://github.com/mandiant/capa",
+      "release_tag": "v10.0.0",
+      "asset_filename": "capa-v10.0.0-windows.zip",
+      "download_url": "https://github.com/mandiant/capa/releases/download/v10.0.0/capa-v10.0.0-windows.zip",
+      "published_sha256": "8712991044321dbb2a5b0d60f7a5327a50c9c30a295e7ddb5c1088cb17fb59df",
+      "verified_archive_sha256": "8712991044321dbb2a5b0d60f7a5327a50c9c30a295e7ddb5c1088cb17fb59df",
+      "installed_binary_sha256": "edda89c65a445ce45b35959459932880d78b9f886065336eb3d1e38152b6c01f",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "Apache-2.0",
+      "install_dir": "tools/capa",
+      "executable_relpath": "tools/capa/capa.exe",
+      "version_probe_args": [
+        "--version"
+      ]
+    },
+    {
+      "engine_id": "floss",
+      "upstream_repository": "https://github.com/mandiant/flare-floss",
+      "release_tag": "v3.2.0",
+      "asset_filename": "floss-v3.2.0-windows.zip",
+      "download_url": "https://github.com/mandiant/flare-floss/releases/download/v3.2.0/floss-v3.2.0-windows.zip",
+      "published_sha256": "c0c73bb99d043fedd8e913038b65d1591fd6308cd938d8a91df87b733b369af5",
+      "verified_archive_sha256": "c0c73bb99d043fedd8e913038b65d1591fd6308cd938d8a91df87b733b369af5",
+      "installed_binary_sha256": "944d876e3ce4b4190a58cce6a0c96a5cdc47db40b75d86d717ffe612bde88ca3",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "Apache-2.0",
+      "install_dir": "tools/floss",
+      "executable_relpath": "tools/floss/floss.exe",
+      "version_probe_args": [
+        "--version"
+      ]
+    },
+    {
+      "engine_id": "rizin",
+      "upstream_repository": "https://github.com/rizinorg/rizin",
+      "release_tag": "v0.9.1",
+      "asset_filename": "rizin-windows-static-v0.9.1.zip",
+      "download_url": "https://github.com/rizinorg/rizin/releases/download/v0.9.1/rizin-windows-static-v0.9.1.zip",
+      "published_sha256": "2d14e0a6ecba1196dcd742d63de83bbaffed2a7a78ef5a0a9b4e92a0f73d1d28",
+      "verified_archive_sha256": "2d14e0a6ecba1196dcd742d63de83bbaffed2a7a78ef5a0a9b4e92a0f73d1d28",
+      "installed_binary_sha256": "986c06775f08d7645502f49f630db3f2f443a554f82fa304661fda0b2b00ee79",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "LGPL-3.0",
+      "install_dir": "tools/rizin",
+      "executable_relpath": "tools/rizin/bin/rizin.exe",
+      "version_probe_args": [
+        "-v"
+      ]
+    },
+    {
+      "engine_id": "retdec",
+      "upstream_repository": "https://github.com/avast/retdec",
+      "release_tag": "v5.0",
+      "asset_filename": "RetDec-v5.0-Windows-Release.7z",
+      "download_url": "https://github.com/avast/retdec/releases/download/v5.0/RetDec-v5.0-Windows-Release.7z",
+      "published_sha256": null,
+      "verified_archive_sha256": "496a2d86420115eaa21ac8ff9b202282525f0a46a28a78c983f2cca0643ab101",
+      "installed_binary_sha256": "5441b6e8da5cca9fe03f1a6d9012d7c0795623e21d64075ed06cb5e03341c623",
+      "provenance_status": "CHECKSUM_LOCALLY_RECORDED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "MIT",
+      "install_dir": "tools/retdec",
+      "executable_relpath": "tools/retdec/bin/retdec-decompiler.exe",
+      "version_probe_args": [
+        "--help"
+      ]
+    },
+    {
+      "engine_id": "jadx",
+      "upstream_repository": "https://github.com/skylot/jadx",
+      "release_tag": "v1.5.7",
+      "asset_filename": "jadx-1.5.7.zip",
+      "download_url": "https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip",
+      "published_sha256": "1755e4242ade71a077438723689f404079592ec7764a3a0572f98fef94ebcbf3",
+      "verified_archive_sha256": "1755e4242ade71a077438723689f404079592ec7764a3a0572f98fef94ebcbf3",
+      "installed_binary_sha256": "d5d45da271228cc35ff74b711916c6ac4420cbc6df91ebed42e446af968109cb",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "Apache-2.0",
+      "install_dir": "tools/jadx",
+      "executable_relpath": "tools/jadx/bin/jadx.bat",
+      "version_probe_args": [
+        "--version"
+      ]
+    },
+    {
+      "engine_id": "apktool",
+      "upstream_repository": "https://github.com/iBotPeaches/Apktool",
+      "release_tag": "v3.0.3",
+      "asset_filename": "apktool_3.0.3.jar",
+      "download_url": "https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar",
+      "published_sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
+      "verified_archive_sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
+      "installed_binary_sha256": "dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "Apache-2.0",
+      "install_dir": "tools/apktool",
+      "executable_relpath": "tools/apktool/apktool.jar",
+      "version_probe_args": [
+        "--version"
+      ]
+    },
+    {
+      "engine_id": "ghidra",
+      "upstream_repository": "https://github.com/NationalSecurityAgency/ghidra",
+      "release_tag": "Ghidra_12.2_build",
+      "asset_filename": "ghidra_12.2_PUBLIC_20261016.zip",
+      "download_url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+      "published_sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+      "verified_archive_sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+      "installed_binary_sha256": "dd7b9d17d32ed70a71df82a43a21cdaed6c4ce67064e30f8642c149f81c2ae07",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "Apache-2.0",
+      "install_dir": "tools/ghidra",
+      "executable_relpath": "tools/ghidra/support/analyzeHeadless.bat",
+      "version_probe_args": []
+    },
+    {
+      "engine_id": "jdk21",
+      "upstream_repository": "https://github.com/adoptium/temurin21-binaries",
+      "release_tag": "jdk-21.0.13.1+2",
+      "asset_filename": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+      "download_url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip",
+      "published_sha256": "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2",
+      "verified_archive_sha256": "bbebea1469996b276683c9299c227b294f85c847039c82633218186a4ad4fbf2",
+      "installed_binary_sha256": "780196e053dbbcedd94682aa755d6af037a8fe844ae7e687f4ec10c109cbbcd0",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "GPL-2.0-with-classpath-exception",
+      "install_dir": "tools/jdk",
+      "executable_relpath": "tools/jdk/bin/java.exe",
+      "version_probe_args": [
+        "-version"
+      ]
+    },
+    {
+      "engine_id": "jdk25",
+      "upstream_repository": "https://github.com/adoptium/temurin25-binaries",
+      "release_tag": "jdk-25.0.5.1+2",
+      "asset_filename": "OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "download_url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "published_sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+      "verified_archive_sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+      "installed_binary_sha256": "d412ea875f8d8441db42c15dfacb52d95e76ceaee72d58f4ef81c7a9e5836707",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "GPL-2.0-with-classpath-exception",
+      "install_dir": "tools/jdk25",
+      "executable_relpath": "tools/jdk25/bin/java.exe",
+      "version_probe_args": [
+        "-version"
+      ]
+    },
+    {
+      "engine_id": "diec",
+      "upstream_repository": "https://github.com/horsicq/DIE-engine",
+      "release_tag": "3.21",
+      "asset_filename": "die_win64_portable_3.21_x64.zip",
+      "download_url": "https://github.com/horsicq/DIE-engine/releases/download/3.21/die_win64_portable_3.21_x64.zip",
+      "published_sha256": "078f2934f267392247f9c7b759a1c2457a48bc2000b25b80c2f129955ee4a3b9",
+      "verified_archive_sha256": "078f2934f267392247f9c7b759a1c2457a48bc2000b25b80c2f129955ee4a3b9",
+      "installed_binary_sha256": "dda171a904f6dc3a2c414e99e9d718c8d7500bc26c3dcdc1a72ec0e7d718cfe7",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "MIT",
+      "install_dir": "tools/die",
+      "executable_relpath": "tools/die/diec.exe",
+      "version_probe_args": [
+        "--version"
+      ]
+    },
+    {
+      "engine_id": "x64dbg",
+      "upstream_repository": "https://github.com/x64dbg/x64dbg",
+      "release_tag": "2026.05.27",
+      "asset_filename": "snapshot_2026-05-27_12-11.zip",
+      "download_url": "https://github.com/x64dbg/x64dbg/releases/download/2026.05.27/snapshot_2026-05-27_12-11.zip",
+      "published_sha256": "d41966dfc5b435a372798245300ca0ab7bb8e48bdbf48512c6fb20fcca427697",
+      "verified_archive_sha256": "d41966dfc5b435a372798245300ca0ab7bb8e48bdbf48512c6fb20fcca427697",
+      "installed_binary_sha256": "68d6afc2cc5a5bfd74a1b4066c0651254661355a0e384524cd1a8772adb95092",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "GPL-3.0",
+      "install_dir": "tools/x64dbg",
+      "executable_relpath": "tools/x64dbg/release/x64/x64dbg.exe",
+      "version_probe_args": []
+    },
+    {
+      "engine_id": "x64dbg_mcp",
+      "upstream_repository": "https://github.com/duty1g/x64dbg-mcp-server",
+      "release_tag": "v1.9",
+      "asset_filename": "x64dbg-MCP-Server-v1.9.zip",
+      "download_url": "https://github.com/duty1g/x64dbg-mcp-server/releases/download/v1.9/x64dbg-MCP-Server-v1.9.zip",
+      "published_sha256": "b7d46284190ace5bde7071b98a2aeda970c9588aee5a31ef3e6be1630d34f8ee",
+      "verified_archive_sha256": "b7d46284190ace5bde7071b98a2aeda970c9588aee5a31ef3e6be1630d34f8ee",
+      "installed_binary_sha256": "562dbf08c9cf4148711e0eed359553440e53d6db07faa96a7997c2adb2e60c27",
+      "provenance_status": "UPSTREAM_DIGEST_VERIFIED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "MIT",
+      "install_dir": "tools/x64dbg-mcp-server",
+      "executable_relpath": "tools/x64dbg/release/x64/plugins/x64dbg-MCP-Server.dp64",
+      "version_probe_args": []
+    },
+    {
+      "engine_id": "pe_sieve64",
+      "upstream_repository": "https://github.com/hasherezade/pe-sieve",
+      "release_tag": "v0.4.1.1",
+      "asset_filename": "pe-sieve64.exe",
+      "download_url": "https://github.com/hasherezade/pe-sieve/releases/download/v0.4.1.1/pe-sieve64.exe",
+      "published_sha256": "9f3ff2884a2c61006cd0a92b7572a815b8dc17012be7747a6abd6ca07c503a3b",
+      "verified_archive_sha256": null,
+      "installed_binary_sha256": "9f3ff2884a2c61006cd0a92b7572a815b8dc17012be7747a6abd6ca07c503a3b",
+      "provenance_status": "UPSTREAM_DIGEST_PUBLISHED",
+      "platform": "windows",
+      "architecture": "x86_64",
+      "license": "BSD-2-Clause",
+      "install_dir": "tools/pe-sieve",
+      "executable_relpath": "tools/pe-sieve/pe-sieve64.exe",
+      "version_probe_args": [
+        "/version"
+      ]
+    },
+    {
+      "engine_id": "pe_sieve32",
+      "upstream_repository": "https://github.com/hasherezade/pe-sieve",
+      "release_tag": "v0.4.1.1",
+      "asset_filename": "pe-sieve32.exe",
+      "download_url": "https://github.com/hasherezade/pe-sieve/releases/download/v0.4.1.1/pe-sieve32.exe",
+      "published_sha256": "ee684b34b37af24d1c1e9ca80ceeee6878cc80bb24c0c3793840c9acf905bd59",
+      "verified_archive_sha256": null,
+      "installed_binary_sha256": "ee684b34b37af24d1c1e9ca80ceeee6878cc80bb24c0c3793840c9acf905bd59",
+      "provenance_status": "UPSTREAM_DIGEST_PUBLISHED",
+      "platform": "windows",
+      "architecture": "x86",
+      "license": "BSD-2-Clause",
+      "install_dir": "tools/pe-sieve",
+      "executable_relpath": "tools/pe-sieve/pe-sieve32.exe",
+      "version_probe_args": [
+        "/version"
+      ]
+    }
+  ]
+}

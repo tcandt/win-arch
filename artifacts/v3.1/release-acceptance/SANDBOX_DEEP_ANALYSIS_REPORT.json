@@ -1,0 +1,198 @@
+﻿{
+    "schema_version":  "1.0",
+    "run_id":  "auto_analyze_deep-gm_7uvxm",
+    "status":  "SUCCESS",
+    "ok":  true,
+    "available":  true,
+    "report_generated":  true,
+    "analysis_completed":  true,
+    "required_engines_completed":  true,
+    "cross_validation_completed":  true,
+    "required_engines":  6,
+    "engines_attempted":  12,
+    "engines_succeeded":  12,
+    "engines_failed":  0,
+    "engines_skipped":  0,
+    "engines_unavailable":  1,
+    "errors":  [
+
+               ],
+    "warnings":  [
+                     "Optional engine \u0027retdec\u0027 (retdec_decompile) is UNAVAILABLE."
+                 ],
+    "target":  "C:\\WinArchFixtures\\native_core_msvc_x64_release.exe",
+    "sha256":  "7d03b95cd9a078643ddecf70bd91e15136435cc54519905383961e41b9808bbf",
+    "detected_kind":  "pe",
+    "depth":  "deep",
+    "run_dir":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-gm_7uvxm",
+    "report_json":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-gm_7uvxm\\analysis_report.json",
+    "report_markdown":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-gm_7uvxm\\analysis_report.md",
+    "artifact_manifest":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-gm_7uvxm\\evidence\\artifact_manifest.json",
+    "evidence_db":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\evidence.sqlite",
+    "engines_run":  [
+                        "pe_triage",
+                        "lief",
+                        "yara",
+                        "strings",
+                        "resources",
+                        "entry_disasm",
+                        "capa",
+                        "cpp_classes",
+                        "callbacks",
+                        "rizin_functions",
+                        "rizin_entry_disasm",
+                        "ghidra_decompile",
+                        "retdec_decompile"
+                    ],
+    "engine_status":  {
+                          "pe_triage":  {
+                                            "engine":  "pefile_die",
+                                            "required":  true,
+                                            "status":  "SUCCESS",
+                                            "ok":  true,
+                                            "skipped":  false,
+                                            "duration_seconds":  4.865
+                                        },
+                          "lief":  {
+                                       "engine":  "lief",
+                                       "required":  true,
+                                       "status":  "SUCCESS",
+                                       "ok":  true,
+                                       "skipped":  false,
+                                       "duration_seconds":  0.0361
+                                   },
+                          "yara":  {
+                                       "engine":  "yara_x",
+                                       "required":  true,
+                                       "status":  "SUCCESS",
+                                       "ok":  true,
+                                       "skipped":  false,
+                                       "duration_seconds":  0.0382
+                                   },
+                          "strings":  {
+                                          "engine":  "floss",
+                                          "required":  true,
+                                          "status":  "SUCCESS",
+                                          "ok":  true,
+                                          "skipped":  false,
+                                          "duration_seconds":  3.5014
+                                      },
+                          "resources":  {
+                                            "engine":  "pe_resources",
+                                            "required":  false,
+                                            "status":  "SUCCESS",
+                                            "ok":  true,
+                                            "skipped":  false,
+                                            "duration_seconds":  0.2102
+                                        },
+                          "entry_disasm":  {
+                                               "engine":  "capstone",
+                                               "required":  true,
+                                               "status":  "SUCCESS",
+                                               "ok":  true,
+                                               "skipped":  false,
+                                               "duration_seconds":  0.1703
+                                           },
+                          "capa":  {
+                                       "engine":  "capa",
+                                       "required":  false,
+                                       "status":  "SUCCESS",
+                                       "ok":  true,
+                                       "skipped":  false,
+                                       "duration_seconds":  49.7609
+                                   },
+                          "cpp_classes":  {
+                                              "engine":  "cpp_rtti_analyzer",
+                                              "required":  false,
+                                              "status":  "SUCCESS",
+                                              "ok":  true,
+                                              "skipped":  false,
+                                              "duration_seconds":  0.1635
+                                          },
+                          "callbacks":  {
+                                            "engine":  "callback_initializer_scanner",
+                                            "required":  false,
+                                            "status":  "SUCCESS",
+                                            "ok":  true,
+                                            "skipped":  false,
+                                            "duration_seconds":  0.3776
+                                        },
+                          "rizin_functions":  {
+                                                  "engine":  "rizin",
+                                                  "required":  false,
+                                                  "status":  "SUCCESS",
+                                                  "ok":  true,
+                                                  "skipped":  false,
+                                                  "duration_seconds":  1.7041
+                                              },
+                          "rizin_entry_disasm":  {
+                                                     "engine":  "rizin",
+                                                     "required":  false,
+                                                     "status":  "SUCCESS",
+                                                     "ok":  true,
+                                                     "skipped":  false,
+                                                     "duration_seconds":  1.1421
+                                                 },
+                          "ghidra_decompile":  {
+                                                   "engine":  "ghidra",
+                                                   "required":  true,
+                                                   "status":  "SUCCESS",
+                                                   "ok":  true,
+                                                   "skipped":  false,
+                                                   "duration_seconds":  120.2818
+                                               },
+                          "retdec_decompile":  {
+                                                   "engine":  "retdec",
+                                                   "required":  false,
+                                                   "status":  "UNAVAILABLE",
+                                                   "ok":  false,
+                                                   "skipped":  false,
+                                                   "duration_seconds":  0.0
+                                               }
+                      },
+    "recommendations":  [
+                            "Recovered 10 C++ RTTI classes: inspect vftables and pass top business_seeds to wa_ghidra_export_c.",
+                            "For obfuscated logic or branch solving, use wa_pcode_z3_simplify, wa_symbolic_analyze (angr), wa_triton_analyze (Triton), or wa_emulate_slice (Unicorn)."
+                        ],
+    "summary":  {
+                    "pe":  "x64",
+                    "lief_format":  "PE",
+                    "yara_matches":  [
+
+                                     ],
+                    "capability_count":  12,
+                    "string_counts":  {
+                                          "static":  2244,
+                                          "stack":  0,
+                                          "tight":  0,
+                                          "decoded":  0
+                                      },
+                    "string_indicators":  [
+
+                                          ],
+                    "resource_count":  0,
+                    "cpp_rtti_classes":  10,
+                    "rizin_functions":  443,
+                    "ghidra_functions":  551,
+                    "ghidra_total_discovered":  551,
+                    "ghidra_coverage":  {
+                                            "mode":  "full",
+                                            "total_discovered":  551,
+                                            "external_functions":  0,
+                                            "thunk_functions":  18,
+                                            "total_eligible":  551,
+                                            "total_attempted":  551,
+                                            "total_decompiled":  551,
+                                            "total_resumed_from_checkpoint":  0,
+                                            "total_failed":  0,
+                                            "total_timeout":  0,
+                                            "total_skipped_by_policy":  0,
+                                            "total_not_attempted":  0,
+                                            "inventory_coverage":  1.0,
+                                            "decompilation_coverage_of_eligible":  1.0,
+                                            "decompilation_coverage_of_attempted":  1.0,
+                                            "stop_reason":  "inventory_exhausted"
+                                        },
+                    "cross_validation_status":  "CROSS_VALIDATED"
+                }
+}

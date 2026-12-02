@@ -1,0 +1,6 @@
+{
+  "evidence_db_exists": true,
+  "evidence_db_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\evidence.sqlite",
+  "schema_version": 1,
+  "benchmarks_with_verified_manifests": 4
+}

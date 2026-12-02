@@ -1,0 +1,44 @@
+{
+  "verified_at_utc": "2026-12-02T12:20:45+00:00",
+  "status": "RESTART_REQUIRED",
+  "live_deployment_verified": false,
+  "reason": "C:\\Users\\TINH-NGUYEN\\.gemini\\antigravity\\mcp_config.json was backed up and updated cleanly to dist-v3.1\\winarch-mcp.exe while keeping all other MCP servers and dist\\winarch-mcp.exe (v2.1.0) untouched. However, the active in-session IDE MCP client still holds the v2.1.0 child process in memory (wa_get_server_info returned version=2.1.0, root=...\\dist) and requires an IDE/MCP client reload to bind 3.1.0 live.",
+  "config_file": "C:\\Users\\TINH-NGUYEN\\.gemini\\antigravity\\mcp_config.json",
+  "backup_file": "C:\\Users\\TINH-NGUYEN\\.gemini\\antigravity\\mcp_config.json.v2.1.0.bak",
+  "winarch_mcp_entry_after_update": {
+    "command": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+    "args": [
+      "serve",
+      "--transport",
+      "stdio"
+    ]
+  },
+  "other_mcp_servers_preserved": [
+    "codegraph",
+    "playwright",
+    "chrome-devtools",
+    "agent-desktop",
+    "rea",
+    "game_inspector"
+  ],
+  "previous_v2_1_0_exe_preserved": true,
+  "ide_in_session_probe": {
+    "tool": "wa_get_server_info",
+    "observed_version": "2.1.0",
+    "observed_root": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist"
+  },
+  "candidate_stdio_probe_direct": {
+    "executable": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+    "observed_version": "3.1.0",
+    "tools_count": 30,
+    "skills_count": 8,
+    "engine_registry_entries": 25,
+    "ghidra_headless_available": true,
+    "workspace_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\workspace"
+  },
+  "rollback_procedure": [
+    "1. Restore backup: Copy-Item -Force \"C:\\Users\\TINH-NGUYEN\\.gemini\\antigravity\\mcp_config.json.v2.1.0.bak\" \"C:\\Users\\TINH-NGUYEN\\.gemini\\antigravity\\mcp_config.json\"",
+    "2. Confirm previous binary dist\\winarch-mcp.exe (v2.1.0) is still intact.",
+    "3. Reload/restart the Antigravity IDE MCP client."
+  ]
+}

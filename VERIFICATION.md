@@ -1,94 +1,64 @@
-# Verification — WinArch-MCP 2.0.0
+# Verification — WinArch-MCP 3.1.0 (RELEASE_CANDIDATE — RC Closure Complete)
 
-Verified on Windows 11 x64, Python 3.14.5, on 2026-11-30.
+Verified on Windows 11 x64 (`Windows-11-10.0.26200-SP0`), Python `3.14.5`, on `2026-12-02` (branch `feat/win-arch-3.1`, baseline `8f462064acdfcf652351e32da3278811db044f91`).
 
-## 2.0.0 validation (2026-11-30)
+## 3.1.0 RC Closure Validation Summary (2026-12-02)
 
-- 26 source tests passed, including all 11 named MCP tools and four skill resources.
-- Real Frida loader hooks recorded API calls on a test-owned Python fixture process.
-- Real pe-sieve64 scanned a separate test-owned process; exit codes 1/2 correctly
-  mean successful scan, whereas 0 is help/info. The original upstream return-code
-  header is saved in workspace/tool-install-2.0.0.
-- Unicorn executed generated x86 and x64 PE instruction fixtures, verified register
-  results, data-buffer read-back and finite-loop step limits. It never natively
-  loaded the test PE files.
-- The updated Ghidra export Java script compiled and exported the EXE loader function
-  004023B0 in a real Headless smoke test, using portable JDK 25.
-- The original protected core hash is rejected before any Headless launch.
-- The guest PowerShell launcher and installer parse successfully; .wsb XML parses
-  with Networking Disable and explicit read-only input mappings.
-- Source capture worker self-test passed. The target capture itself is reserved for
-  the user-triggered Windows Sandbox run; it has not been run on the host.
-- Main environment and separate Frida CLI environment pass pip check. Qiling is
-  skipped due to its Pillow dependency incompatibility with Python 3.14. Frida CLI
-  uses a separate environment because its websockets <14 requirement conflicts
-  with FastMCP's >=15 requirement; the adapter uses the Frida library directly.
+- **Release Decision**: `RELEASE_CANDIDATE` (Host verification closed: Gates A–D `VERIFIED`, Gate E `PARTIAL` with PE32/PE64/`.NET`/`ELF64` verified and Android/Mach-O/ARM64 honestly `NOT_TESTED`, Gate F host-verified with clean Windows VM + remote CI pending promotion to `RELEASED`).
+- **Full Test Suite**: **96/96 passed**, `0` failed, `0` errors, `0` skipped in `44.335s` (`artifacts/v3.1/rc-closure/RC_TEST_RAW.log`).
+- **MCP Tool Catalog**: **30 `wa_*` tools** and **8 `skill://` prompts/resources** verified in both Source Mode and Frozen Portable EXE Mode (`dist-v3.1/winarch-mcp.exe`).
+- **Uncapped Full Decompilation & Zero Silent Truncation (`RC.02`–`RC.04`)**:
+  - Removed the `150`-function cap (`WinArchExportC.java` `max == 0` unlimited mode + uncapped `FULL_FUNCTION_INVENTORY.json`, `FUNCTION_STATUS_MATRIX.json`, `DECOMPILATION_COVERAGE.json`, `DECOMPILATION_FAILURES.json`; Rizin `full_inventory.json` + pagination).
+  - `native_core_msvc_x86_release.exe`: **`590/590` (100.0%)** decompiled (up from `150`), user MAP recall `0.7273 -> 0.8182` (`9/9` written user C++ functions; remaining 2 MAP symbols are compiler EH handlers), `4/4` RTTI, `43/43` Ghidra↔Rizin RVA matches, `CROSS_VALIDATED` (`40` insns, `0` mismatches).
+  - `native_core_msvc_x64_release.exe`: **`550/550` (100.0%)** decompiled (`100.0%` precision vs `.map`), user MAP recall `0.70 -> 0.80` (`8/8` written user C++ functions), PE64 RTTI **`1/4 -> 4/4`**, `6/6` Ghidra↔Rizin RVA matches, `CROSS_VALIDATED` (`40` insns, `0` mismatches).
+  - `gui_dialog_msvc_x86_release.exe`: **`428/428` (100.0%)** decompiled, `2/2` RTTI, `3/3` PE Resources, `40/40` Ghidra↔Rizin RVA matches, `CROSS_VALIDATED` (`40` insns, `0` mismatches).
+  - `native_core_clang_x64_release.exe`: **`95/95` (100.0%)** decompiled in `deep` mode, `95/95` Ghidra↔Rizin RVA matches, `CROSS_VALIDATED` (`28` insns, `0` mismatches).
+  - **`>1,000`-Function Regression (`many_functions_1024_msvc_x64.exe`)**: MSVC MAP `1,025` user / `1,556` total functions; Ghidra enumerated **`1,533`** functions (`truncated=false`) even when decompile cap was `25` (`25` decompiled + `1,508` accounted `NOT_ATTEMPTED`); Rizin enumerated **`1,030`** functions with disjoint pagination (`50` + `50`) and saved `full_inventory.json`.
+- **Complete PE64 C++ Class Graph (`RC.05`)**:
+  - `pe64_class_hierarchy_rtti_on.exe`: **`5/5`** user classes recovered (`ICoreNode`, `ISerializable`, `AbstractWorker`, `NetworkWorker`, `StorageWorker`) including virtual & multiple inheritance edges (`8` hierarchy edges, `8` VTables).
+  - `pe64_class_hierarchy_rtti_off.exe`: **`0/5`** false-positive user classes (only prebuilt static CRT exception RTTI remains).
+- **Independent Cross-Validation & Observable Semantic Validation (`RC.06`)**:
+  - `cross_validation/instructions.py` cross-validates Capstone vs Rizin instruction boundaries, lengths, normalized mnemonics, and branch targets (distinguishing `REPRESENTATION_DIFFERENCE` vs `CONFIRMED_MISMATCH`, separate from disk-byte integrity).
+  - Unicorn semantic check on `wa_bench_arithmetic(rcx=10, rdx=16)` (`0x1620..0x162e`): expected `3536884594` (`0xd2d09372`), emulated `3536884594` (`stop_reason=range_end`) -> **`DIRECTLY_VERIFIED`**.
+- **Portable Frozen EXE 30/30 Tool Matrix (`RC.08`)**:
+  - `dist-v3.1/winarch-mcp.exe` (`116,884,990` bytes, `SHA-256: 31c4b61d471e3b0b396a06380cc7eac7000bb08ef3467d06357f8a5b87a3aac9`) + isolated `tools/winarch-emulator.exe`.
+  - **30/30** unique MCP tools exercised across 32 frozen calls from a Unicode + space temp directory (`WinArch Test Tiếng Việt \gui dialog mẫu.exe`): **`19` `VERIFIED_OPERATIONAL`** (including `wa_auto_analyze(fast/standard/deep)` with Ghidra Headless, `wa_query_evidence` SQLite, `wa_ghidra_query`, `wa_ghidra_export_c`, `wa_emulate_slice` worker isolation, `wa_extract_dotnet_source`, `wa_analyze_cpp_classes`, `wa_inspect_binary`/`wa_disassemble` on ELF64) + **`10` `CONTRACT_VERIFIED`** + **`3` honest `UNAVAILABLE_VERIFIED` / `SOURCE_MODE_ONLY_VERIFIED`**, **`0` failures**.
+- **Live Multi-Format Benchmarks (`RC.09`)**:
+  - `.NET` (`DotNetBench.exe` + `DotNetBenchLib.dll` via `csc.exe` + ILSpy): **`5/5`** symbols recovered (`VERIFIED`).
+  - `ELF64` (`freestanding_elf64.elf` via `clang` + `ld.lld`): LIEF + Capstone (`15` insns) + Rizin (`3` funcs) + Ghidra (`3/3` decompiled) + `capa` honestly `UNSUPPORTED` (`VERIFIED`).
+  - Android APK & Mach-O/ARM64 live compiled fixtures: honestly **`NOT_TESTED`** (SDK/cross-linkers absent on this host).
+- **Full Process-Tree Performance (`RC.10` — `psutil` recursive tree RSS, distinct from `tracemalloc`)**:
+  - Deep uncapped pipelines: `47.2s–106.5s` wall-clock, peak Python RSS `89.5–105.0 MB`, peak full process-tree RSS **`1,038.5–1,136.2 MB`** (incl. `java.exe`, `decompile.exe`, `capa.exe`, `floss.exe`, `rizin.exe`, `diec.exe`).
+- **Supply Chain Lockfiles**: `engines.lock.json` (`13/13` verified via `scripts/install_all_engines.ps1 -VerifyOnly`), `requirements.lock` (`109` pinned packages), `pip check` clean.
 
-See workspace/v2-validation for logs, and workspace/360Auto-reconstructed for
-exports produced through the rebuilt executable. Final build/protocol results
-are recorded in workspace/v2-validation/REPORT.md.
+Raw RC Closure artifacts and checksums: `artifacts/v3.1/rc-closure/` (`SHA256SUMS.txt` — 20 verified files) and baseline delivery `artifacts/v3.1/final/`.
 
-- A real packaged-mode probe exposed Unicorn JIT incompatibility with the CFG
-  PyInstaller bootloader (exit 0xC0000409). The emulator now uses its own worker;
-  only that owned worker's GuardCF header is configured for JIT compatibility.
-  The main server retains CFG. Build records retain before/after worker hashes.
-  This is subprocess fault containment, not an OS sandbox.
+### Known Limitations & Open Release Blockers (`artifacts/v3.1/rc-closure/RELEASE_BLOCKERS.md`)
+1. RetDec Windows v5.0 dynamically requires `libcrypto-1_1-x64.dll` (OpenSSL 1.1, EOL, not bundled upstream) and is honestly reported `UNAVAILABLE` (`missing_runtime_dll`).
+2. `angr` and `triton-library` remain source-mode (`.venv`) engines (`WinArch Portable Core` vs `Full` profile split).
+3. Clean-machine Windows VM deployment verification is `NOT_TESTED` (verified from an isolated Unicode temp directory on the developer Windows 11 x64 host).
+4. `.github/workflows/ci.yml` has not executed remotely on GitHub Actions yet (awaiting push authorization).
+5. Live compiled Android APK, Mach-O, and ARM64 fixtures are `NOT_TESTED` on this Windows x64 host.
 
-## Original 1.0.0 verification history
-
-- Clean `.venv` created and dependencies installed through `start.bat check`.
-- `winarch --version` reports version, author placeholder, email placeholder and MIT license.
-- 16 source tests passed, including portable Java selection and environment isolation,
-  x32/x64 routing, extraction output isolation, external Python in frozen mode,
-  the Headless command/report contract, and core/protocol coverage.
-- 5 protocol tests passed again with `WINARCH_TEST_COMMAND` selecting the built executable.
-  In this run, the stdio and SSE server tests exercised `dist/winarch-mcp.exe`; the other
-  protocol tests continued exercising source APIs and local upstream MCP fixtures.
-- `build_exe.bat` produced `dist/winarch-mcp.exe`, approximately 29.7 MiB.
-- Frozen `--version` and `check` passed from a different working directory.
-- Frozen paths resolve external tools beside the executable; dependency metadata is present.
-- The bundled archive includes `WinArchQuery.java` and excludes the external `tools/` folder.
-- `start.bat check` stdout parses as a single JSON object.
-- JSON configuration examples parse successfully.
-- `pip check` reports no broken dependencies.
-
-## Scope
-
-PE parsing was exercised on a real Windows Python executable. HTTP/SSE bridge tests use
-local MCP fixtures with the configured tool contracts.
-
-Ghidra 12.2, Temurin 21 and Temurin 25, x64dbg snapshot 2026.05.27 and debugger MCP
-plugins v1.9 are now installed. Ghidra 12.2 declares Java 25 as its minimum;
-the adapter supplies portable JDK 25 to its child process without changing global Java.
-Official release ZIPs matched published SHA-256 digests. Both plugin PE architectures
-were checked. Config and skills match the copies in dist. The existing dist/tools
-junction points to the project's tools directory.
-
-Real Ghidra Headless runs through the built MCP executable compiled and ran
-WinArchQuery.java on byte-identical copies of 360Auto.exe and 360AutoExt.dll.
-Functions, strings, selected pseudocode and LoadLibraryW references were collected.
-The protected 360Auto.dll was excluded from Ghidra analysis.
-
-A real authenticated x32dbg plugin session at 127.0.0.1:9095 returned
-isDebugging=false / NO_TARGET through both source and frozen bridges. It was then
-closed. x64dbg's plugin is installed and configured on port 9094 but its runtime
-was not separately probed. No 360Auto target executable or DLL was executed.
-
-Detect It Easy was exercised for all three target PE files. ILSpy, dnSpyEx and
-pyinstxtractor paths exist; their full runtime behavior is outside this integration
-verification. Optional ASAR is still absent.
-
-Raw installation/probe records: workspace/tool-install-2026-11-30.
-Architecture report and unchanged-input hashes: workspace/360Auto-analysis-2026-11-30.
-Previous stdio server processes were stopped to replace the locked executable;
-clients using those old processes need to reconnect.
-
-## Reproduce
-
+### Reproduce 3.1.0 RC Closure Verification
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\build_exe.bat
-$env:WINARCH_TEST_COMMAND = '["C:\\path\\to\\winarch-mcp\\dist\\winarch-mcp.exe","serve"]'
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_protocol.py -v
-Remove-Item Env:\WINARCH_TEST_COMMAND
+powershell -ExecutionPolicy Bypass -File .\scripts\install_all_engines.ps1 -VerifyOnly
+.\.venv\Scripts\python.exe scripts\run_rc_closure_suite.py
+$env:WINARCH_DISTPATH = "dist-v3.1"; cmd.exe /c build_exe.bat
+.\.venv\Scripts\python.exe scripts\verify_portable_30_tools.py
+.\.venv\Scripts\python.exe scripts\finalize_rc_closure_reports.py
 ```
+
+---
+
+## Previous Verification History (2.0.0 & 1.0.0)
+
+### 2.0.0 validation (2026-11-30)
+- 26 source tests passed, including all 11 named MCP tools and four skill resources.
+- Real Frida loader hooks recorded API calls on a test-owned Python fixture process.
+- Real pe-sieve64 scanned a separate test-owned process; Unicorn executed x86/x64 PE fixtures via isolated non-CFG worker `tools/winarch-emulator.exe`.
+- Ghidra 12.2 Headless smoke test exported loader function `004023B0` using portable JDK 25.
+
+### 1.0.0 validation
+- Clean `.venv` created; 16 source tests and 5 frozen protocol tests passed; Ghidra 12.2, Temurin JDK 21/25, x64dbg snapshot, and x32dbg/x64dbg MCP plugins verified.

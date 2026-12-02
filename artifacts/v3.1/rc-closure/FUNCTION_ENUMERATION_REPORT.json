@@ -1,0 +1,30 @@
+{
+  "fixture": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\many_functions_1024_msvc_x64.exe",
+  "sha256": "2a4a9f20c4156c43e6f94b6c0d504f537626d7d9beb1975a90a497797ea1328f",
+  "map_user_functions": 1025,
+  "map_all_functions": 1556,
+  "ghidra_requested_decompile_cap": 25,
+  "ghidra_full_inventory_discovered": 1533,
+  "ghidra_full_inventory_truncated": false,
+  "ghidra_decompiled_count": 25,
+  "ghidra_not_attempted_accounted": 1508,
+  "exceeds_1000_functions_without_truncation": true,
+  "rizin_raw_total": 1030,
+  "rizin_page1_len": 50,
+  "rizin_page2_len": 50,
+  "rizin_full_inventory_saved": true,
+  "process_tree_perf": {
+    "wall_clock_seconds": 40.581,
+    "python_self_cpu_seconds": 3.203,
+    "peak_python_rss_mb": 89.54,
+    "peak_children_rss_mb": 1049.87,
+    "peak_process_tree_rss_mb": 1136.21,
+    "peak_process_tree_private_mb": 1229.29,
+    "observed_child_processes": [
+      "cmd.exe",
+      "conhost.exe",
+      "decompile.exe",
+      "java.exe"
+    ]
+  }
+}

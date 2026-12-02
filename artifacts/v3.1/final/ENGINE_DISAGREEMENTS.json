@@ -1,0 +1,26 @@
+[
+  {
+    "fixture": "native_core_msvc_x86_release",
+    "target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\native_core_msvc_x86_release.exe",
+    "disagreement_count": 0,
+    "disagreements": []
+  },
+  {
+    "fixture": "native_core_msvc_x64_release",
+    "target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\native_core_msvc_x64_release.exe",
+    "disagreement_count": 0,
+    "disagreements": []
+  },
+  {
+    "fixture": "gui_dialog_msvc_x86_release",
+    "target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\gui_dialog_msvc_x86_release.exe",
+    "disagreement_count": 0,
+    "disagreements": []
+  },
+  {
+    "fixture": "native_core_clang_x64_release",
+    "target": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\native_core_clang_x64_release.exe",
+    "disagreement_count": 0,
+    "disagreements": []
+  }
+]

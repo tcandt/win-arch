@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "8f462064acdfcf652351e32da3278811db044f91",
+  "fixes": [
+    {
+      "id": "P0.01",
+      "component": "src/winarch_mcp/orchestrator.py",
+      "issue": "ghidra_export_c imported but unused in auto_analyze Phase 4",
+      "resolution": "Integrated _headless_export_c as REQUIRED Primary Decompiler in deep profile with version, Java version, command, duration, and validated artifact manifest",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "P0.02",
+      "component": "src/winarch_mcp/pipeline_models.py + orchestrator.py",
+      "issue": "Unconditional ok=True false success in auto_analyze",
+      "resolution": "Strict PipelineStatus and EngineStatus contracts; skipped/unavailable never counted as succeeded",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "P0.03",
+      "component": "src/winarch_mcp/adapters/retdec.py",
+      "issue": "Returned ok=True on missing/empty/malformed C output",
+      "resolution": "Strict artifact validation + 0xC0000135 missing DLL detection + 7 regression test cases",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "P0.04",
+      "component": "src/winarch_mcp/artifacts.py",
+      "issue": "No global artifact validation or provenance manifest",
+      "resolution": "Implemented validate_artifact() and artifact_manifest.json with SHA-256, size, producer, run_id, and validation_status",
+      "status": "VERIFIED"
+    }
+  ]
+}

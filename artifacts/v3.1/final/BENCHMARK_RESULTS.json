@@ -1,0 +1,627 @@
+{
+  "generated_at": "2026-12-02T07:35:06.691122+00:00",
+  "benchmark_count": 4,
+  "fixtures": [
+    {
+      "name": "native_core_msvc_x86_release",
+      "binary": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\native_core_msvc_x86_release.exe",
+      "sha256": "0298d32ed320a00583b793fae05de5a8d464634d44ad3c34245d9748dbe27489",
+      "size_bytes": 119808,
+      "compiler": "MSVC x86 (/O2 /GR /EHsc /MT)",
+      "depth": "deep",
+      "pipeline_status": "SUCCESS",
+      "analysis_completed": true,
+      "duration_seconds": 116.592,
+      "peak_python_ram_mb": 4.17,
+      "arch_match": true,
+      "observed_arch": "x86",
+      "address_mapping_verified": true,
+      "exports": {
+        "expected": 4,
+        "matched": 4,
+        "missing": []
+      },
+      "imports": {
+        "expected": 2,
+        "matched": 2,
+        "missing": []
+      },
+      "cpp_rtti": {
+        "expected_classes": [
+          "IProcessor",
+          "IAuditable",
+          "BaseEngine",
+          "CryptoEngine"
+        ],
+        "matched_classes": [
+          "IProcessor",
+          "IAuditable",
+          "BaseEngine",
+          "CryptoEngine"
+        ],
+        "missing_classes": [],
+        "total_classes_recovered": 10,
+        "total_vtables_recovered": 8
+      },
+      "resources": {
+        "expected": [],
+        "matched": [],
+        "type_counts": {}
+      },
+      "ground_truth_functions": {
+        "user_obj_functions_count": 11,
+        "all_map_functions_count": 623,
+        "ghidra_exported_count": 150,
+        "ghidra_matched_in_all_map": 146,
+        "ghidra_precision_vs_all_map": 0.9733,
+        "ghidra_recall_vs_user_map": 0.7273,
+        "rizin_discovered_count": 43,
+        "rizin_matched_in_all_map": 42,
+        "rizin_precision_vs_all_map": 0.9767,
+        "rizin_recall_vs_user_map": 0.4545,
+        "ghidra_vs_rizin_exact_matches": 20,
+        "ghidra_metrics_user": {
+          "ground_truth_count": 11,
+          "discovered_count": 150,
+          "exact_matches": 8,
+          "precision": 0.0533,
+          "recall": 0.7273
+        },
+        "rizin_metrics_user": {
+          "ground_truth_count": 11,
+          "discovered_count": 43,
+          "exact_matches": 5,
+          "precision": 0.1163,
+          "recall": 0.4545
+        }
+      },
+      "run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\auto_analyze_deep-5l_ob9j2",
+      "engine_status": {
+        "pe_triage": {
+          "engine": "pefile_die",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.4729
+        },
+        "lief": {
+          "engine": "lief",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0051
+        },
+        "yara": {
+          "engine": "yara_x",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0149
+        },
+        "strings": {
+          "engine": "floss",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 1.322
+        },
+        "resources": {
+          "engine": "pe_resources",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0573
+        },
+        "entry_disasm": {
+          "engine": "capstone",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0515
+        },
+        "capa": {
+          "engine": "capa",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 62.9886
+        },
+        "cpp_classes": {
+          "engine": "cpp_rtti_analyzer",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.6344
+        },
+        "rizin_functions": {
+          "engine": "rizin",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.2346
+        },
+        "ghidra_decompile": {
+          "engine": "ghidra",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 50.4241
+        },
+        "retdec_decompile": {
+          "engine": "retdec",
+          "required": false,
+          "status": "UNAVAILABLE",
+          "ok": false,
+          "skipped": false,
+          "duration_seconds": 0.0406
+        }
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "name": "native_core_msvc_x64_release",
+      "binary": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\native_core_msvc_x64_release.exe",
+      "sha256": "7d03b95cd9a078643ddecf70bd91e15136435cc54519905383961e41b9808bbf",
+      "size_bytes": 156672,
+      "compiler": "MSVC x64 (/O2 /GR /EHsc /MT)",
+      "depth": "deep",
+      "pipeline_status": "SUCCESS",
+      "analysis_completed": true,
+      "duration_seconds": 113.005,
+      "peak_python_ram_mb": 4.99,
+      "arch_match": true,
+      "observed_arch": "x64",
+      "address_mapping_verified": true,
+      "exports": {
+        "expected": 4,
+        "matched": 4,
+        "missing": []
+      },
+      "imports": {
+        "expected": 2,
+        "matched": 2,
+        "missing": []
+      },
+      "cpp_rtti": {
+        "expected_classes": [
+          "IProcessor",
+          "IAuditable",
+          "BaseEngine",
+          "CryptoEngine"
+        ],
+        "matched_classes": [
+          "CryptoEngine"
+        ],
+        "missing_classes": [
+          "BaseEngine",
+          "IAuditable",
+          "IProcessor"
+        ],
+        "total_classes_recovered": 7,
+        "total_vtables_recovered": 8
+      },
+      "resources": {
+        "expected": [],
+        "matched": [],
+        "type_counts": {}
+      },
+      "ground_truth_functions": {
+        "user_obj_functions_count": 10,
+        "all_map_functions_count": 569,
+        "ghidra_exported_count": 150,
+        "ghidra_matched_in_all_map": 150,
+        "ghidra_precision_vs_all_map": 1.0,
+        "ghidra_recall_vs_user_map": 0.7,
+        "rizin_discovered_count": 6,
+        "rizin_matched_in_all_map": 6,
+        "rizin_precision_vs_all_map": 1.0,
+        "rizin_recall_vs_user_map": 0.5,
+        "ghidra_vs_rizin_exact_matches": 6,
+        "ghidra_metrics_user": {
+          "ground_truth_count": 10,
+          "discovered_count": 150,
+          "exact_matches": 7,
+          "precision": 0.0467,
+          "recall": 0.7
+        },
+        "rizin_metrics_user": {
+          "ground_truth_count": 10,
+          "discovered_count": 6,
+          "exact_matches": 5,
+          "precision": 0.8333,
+          "recall": 0.5
+        }
+      },
+      "run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-gq6bcm2k",
+      "engine_status": {
+        "pe_triage": {
+          "engine": "pefile_die",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.654
+        },
+        "lief": {
+          "engine": "lief",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0089
+        },
+        "yara": {
+          "engine": "yara_x",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0234
+        },
+        "strings": {
+          "engine": "floss",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 1.6897
+        },
+        "resources": {
+          "engine": "pe_resources",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.105
+        },
+        "entry_disasm": {
+          "engine": "capstone",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0603
+        },
+        "capa": {
+          "engine": "capa",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 60.9808
+        },
+        "cpp_classes": {
+          "engine": "cpp_rtti_analyzer",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.1735
+        },
+        "rizin_functions": {
+          "engine": "rizin",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.2713
+        },
+        "ghidra_decompile": {
+          "engine": "ghidra",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 48.9552
+        },
+        "retdec_decompile": {
+          "engine": "retdec",
+          "required": false,
+          "status": "UNAVAILABLE",
+          "ok": false,
+          "skipped": false,
+          "duration_seconds": 0.0412
+        }
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "name": "gui_dialog_msvc_x86_release",
+      "binary": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\gui_dialog_msvc_x86_release.exe",
+      "sha256": "7aa40370b5454f3631848b7ad72f2ef86bfc425e35b23774a51d64eacb16d9a8",
+      "size_bytes": 89088,
+      "compiler": "MSVC x86 GUI (/O2 /GR /SUBSYSTEM:WINDOWS + RC)",
+      "depth": "deep",
+      "pipeline_status": "SUCCESS",
+      "analysis_completed": true,
+      "duration_seconds": 126.444,
+      "peak_python_ram_mb": 3.85,
+      "arch_match": true,
+      "observed_arch": "x86",
+      "address_mapping_verified": true,
+      "exports": {
+        "expected": 0,
+        "matched": 0,
+        "missing": []
+      },
+      "imports": {
+        "expected": 4,
+        "matched": 4,
+        "missing": []
+      },
+      "cpp_rtti": {
+        "expected_classes": [
+          "IWindowController",
+          "MainDialogController"
+        ],
+        "matched_classes": [
+          "IWindowController",
+          "MainDialogController"
+        ],
+        "missing_classes": [],
+        "total_classes_recovered": 5,
+        "total_vtables_recovered": 4
+      },
+      "resources": {
+        "expected": [
+          "RT_DIALOG",
+          "RT_STRING",
+          "RT_VERSION"
+        ],
+        "matched": [
+          "RT_DIALOG",
+          "RT_STRING",
+          "RT_VERSION"
+        ],
+        "type_counts": {
+          "RT_DIALOG": 1,
+          "RT_STRING": 1,
+          "RT_VERSION": 1
+        }
+      },
+      "ground_truth_functions": {
+        "user_obj_functions_count": 4,
+        "all_map_functions_count": 468,
+        "ghidra_exported_count": 150,
+        "ghidra_matched_in_all_map": 145,
+        "ghidra_precision_vs_all_map": 0.9667,
+        "ghidra_recall_vs_user_map": 0.25,
+        "rizin_discovered_count": 40,
+        "rizin_matched_in_all_map": 39,
+        "rizin_precision_vs_all_map": 0.975,
+        "rizin_recall_vs_user_map": 0.25,
+        "ghidra_vs_rizin_exact_matches": 26,
+        "ghidra_metrics_user": {
+          "ground_truth_count": 4,
+          "discovered_count": 150,
+          "exact_matches": 1,
+          "precision": 0.0067,
+          "recall": 0.25
+        },
+        "rizin_metrics_user": {
+          "ground_truth_count": 4,
+          "discovered_count": 40,
+          "exact_matches": 1,
+          "precision": 0.025,
+          "recall": 0.25
+        }
+      },
+      "run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\gui_dialog_msvc_x86_release-7aa40370b5454f36\\auto_analyze_deep-sr4r_gqa",
+      "engine_status": {
+        "pe_triage": {
+          "engine": "pefile_die",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.559
+        },
+        "lief": {
+          "engine": "lief",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0097
+        },
+        "yara": {
+          "engine": "yara_x",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0291
+        },
+        "strings": {
+          "engine": "floss",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 1.6784
+        },
+        "resources": {
+          "engine": "pe_resources",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.1096
+        },
+        "entry_disasm": {
+          "engine": "capstone",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0635
+        },
+        "capa": {
+          "engine": "capa",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 71.185
+        },
+        "cpp_classes": {
+          "engine": "cpp_rtti_analyzer",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.7697
+        },
+        "rizin_functions": {
+          "engine": "rizin",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.2352
+        },
+        "ghidra_decompile": {
+          "engine": "ghidra",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 51.6565
+        },
+        "retdec_decompile": {
+          "engine": "retdec",
+          "required": false,
+          "status": "UNAVAILABLE",
+          "ok": false,
+          "skipped": false,
+          "duration_seconds": 0.0514
+        }
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "name": "native_core_clang_x64_release",
+      "binary": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\benchmarks\\bin\\native_core_clang_x64_release.exe",
+      "sha256": "3b8671f1665a4a9a24ef93339f3a6c8cff0373196f3bfcdd551326cfd1ca2e07",
+      "size_bytes": 92160,
+      "compiler": "LLVM-MinGW clang++ x64 (-O2)",
+      "depth": "standard",
+      "pipeline_status": "SUCCESS",
+      "analysis_completed": true,
+      "duration_seconds": 23.557,
+      "peak_python_ram_mb": 3.89,
+      "arch_match": true,
+      "observed_arch": "x64",
+      "address_mapping_verified": true,
+      "exports": {
+        "expected": 4,
+        "matched": 4,
+        "missing": []
+      },
+      "imports": {
+        "expected": 2,
+        "matched": 2,
+        "missing": []
+      },
+      "cpp_rtti": {
+        "expected_classes": [],
+        "matched_classes": [],
+        "missing_classes": [],
+        "total_classes_recovered": 0,
+        "total_vtables_recovered": 0
+      },
+      "resources": {
+        "expected": [],
+        "matched": [],
+        "type_counts": {}
+      },
+      "ground_truth_functions": null,
+      "run_dir": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\workspace\\native_core_clang_x64_release-3b8671f1665a4a9a\\auto_analyze_standard-qyy3v6su",
+      "engine_status": {
+        "pe_triage": {
+          "engine": "pefile_die",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.698
+        },
+        "lief": {
+          "engine": "lief",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0092
+        },
+        "yara": {
+          "engine": "yara_x",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0374
+        },
+        "strings": {
+          "engine": "floss",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 1.8626
+        },
+        "resources": {
+          "engine": "pe_resources",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.1236
+        },
+        "entry_disasm": {
+          "engine": "capstone",
+          "required": true,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.0702
+        },
+        "capa": {
+          "engine": "capa",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 20.1177
+        },
+        "cpp_classes": {
+          "engine": "cpp_rtti_analyzer",
+          "required": false,
+          "status": "NOT_APPLICABLE",
+          "ok": false,
+          "skipped": true,
+          "duration_seconds": 0.298
+        },
+        "rizin_functions": {
+          "engine": "rizin",
+          "required": false,
+          "status": "SUCCESS",
+          "ok": true,
+          "skipped": false,
+          "duration_seconds": 0.3641
+        }
+      },
+      "status": "VERIFIED"
+    }
+  ]
+}

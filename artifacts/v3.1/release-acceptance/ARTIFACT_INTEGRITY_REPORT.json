@@ -1,0 +1,28 @@
+{
+  "checked_at_utc": "2026-12-02T12:36:00.675838+00:00",
+  "final_quality_gate": {
+    "exists": true,
+    "total_files": 40,
+    "matched": 40,
+    "mismatched": [],
+    "extra_unlisted_files": [],
+    "all_hashes_valid": true
+  },
+  "rc_closure": {
+    "exists": true,
+    "total_files": 20,
+    "matched": 20,
+    "mismatched": [],
+    "extra_unlisted_files": [],
+    "all_hashes_valid": true
+  },
+  "portable_package_extracted": {
+    "exists": true,
+    "total_files": 24,
+    "matched": 24,
+    "mismatched": [],
+    "extra_unlisted_files": [],
+    "all_hashes_valid": true
+  },
+  "all_valid": true
+}

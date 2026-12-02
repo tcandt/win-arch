@@ -1,0 +1,78 @@
+﻿{
+    "generated_at_utc":  "2026-12-02T12:23:25.2332558Z",
+    "tools_listed_count":  30,
+    "sqlite_evidence_db_exists":  true,
+    "sqlite_evidence_db_bytes":  421888,
+    "calls":  [
+                  {
+                      "id":  10,
+                      "tool":  "wa_get_server_info",
+                      "mode":  "info",
+                      "duration_seconds":  0.029,
+                      "mcp_is_error":  false,
+                      "ok":  true,
+                      "error_code":  null,
+                      "status":  null
+                  },
+                  {
+                      "id":  11,
+                      "tool":  "wa_auto_analyze",
+                      "mode":  "fast_x86",
+                      "duration_seconds":  0.837,
+                      "mcp_is_error":  false,
+                      "ok":  true,
+                      "error_code":  null,
+                      "status":  "SUCCESS"
+                  },
+                  {
+                      "id":  12,
+                      "tool":  "wa_auto_analyze",
+                      "mode":  "deep_x64",
+                      "duration_seconds":  101.542,
+                      "mcp_is_error":  false,
+                      "ok":  true,
+                      "error_code":  null,
+                      "status":  "SUCCESS"
+                  },
+                  {
+                      "id":  13,
+                      "tool":  "wa_query_evidence",
+                      "mode":  "sqlite_runs",
+                      "duration_seconds":  0.006,
+                      "mcp_is_error":  false,
+                      "ok":  true,
+                      "error_code":  null,
+                      "status":  null
+                  },
+                  {
+                      "id":  14,
+                      "tool":  "wa_query_evidence",
+                      "mode":  "sqlite_functions",
+                      "duration_seconds":  0.005,
+                      "mcp_is_error":  false,
+                      "ok":  true,
+                      "error_code":  null,
+                      "status":  null
+                  },
+                  {
+                      "id":  15,
+                      "tool":  "wa_retdec_decompile",
+                      "mode":  "optional_missing",
+                      "duration_seconds":  0.006,
+                      "mcp_is_error":  false,
+                      "ok":  false,
+                      "error_code":  "tool_missing",
+                      "status":  "UNAVAILABLE"
+                  },
+                  {
+                      "id":  16,
+                      "tool":  "wa_symbolic_analyze",
+                      "mode":  "source_only",
+                      "duration_seconds":  0.005,
+                      "mcp_is_error":  false,
+                      "ok":  false,
+                      "error_code":  "dependency_missing",
+                      "status":  null
+                  }
+              ]
+}

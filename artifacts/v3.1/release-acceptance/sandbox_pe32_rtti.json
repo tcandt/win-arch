@@ -1,0 +1,1238 @@
+﻿{
+    "ok":  true,
+    "available":  true,
+    "status":  "SUCCESS",
+    "rtti_found":  true,
+    "schema_version":  "2.0",
+    "engine":  "cpp_rtti_analyzer",
+    "bitness":  32,
+    "target":  "C:\\WinArchFixtures\\native_core_msvc_x86_release.exe",
+    "sha256":  "0298d32ed320a00583b793fae05de5a8d464634d44ad3c34245d9748dbe27489",
+    "run_dir":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\cpp_rtti-wt5vl318",
+    "output_dir":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\cpp_rtti-wt5vl318\\rtti",
+    "type_count":  10,
+    "type_descriptor_count":  10,
+    "concrete_class_count":  7,
+    "base_only_class_count":  3,
+    "direct_edge_count":  7,
+    "transitive_edge_count":  2,
+    "hierarchy_edge_count":  9,
+    "duplicate_relationships_deduplicated":  5,
+    "vftable_count":  8,
+    "classification_counts":  {
+                                  "unclassified":  3,
+                                  "business_candidate":  1,
+                                  "third_party":  6
+                              },
+    "class_graph":  {
+                        "schema_version":  "2.0",
+                        "nodes":  [
+                                      {
+                                          "name":  "BaseEngine",
+                                          "raw_name":  null,
+                                          "role":  "abstract_or_base_class",
+                                          "is_concrete":  false,
+                                          "is_abstract_or_base_only":  true,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c9c8",
+                                          "type_descriptor_va":  "0x41c9c8",
+                                          "vftable_count":  0,
+                                          "classification":  "unclassified",
+                                          "recovery_sources":  [
+                                                                   "standalone_type_descriptor",
+                                                                   "base_class_descriptor"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "TD:0x41c9c8"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "CryptoEngine",
+                                          "raw_name":  null,
+                                          "role":  "concrete_class",
+                                          "is_concrete":  true,
+                                          "is_abstract_or_base_only":  false,
+                                          "multiple_inheritance":  true,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c9e4",
+                                          "type_descriptor_va":  "0x41c9e4",
+                                          "vftable_count":  2,
+                                          "classification":  "unclassified",
+                                          "recovery_sources":  [
+                                                                   "complete_object_locator"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "COL:0x41acd0",
+                                                                "COL:0x41ad40"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "IAuditable",
+                                          "raw_name":  null,
+                                          "role":  "abstract_or_base_class",
+                                          "is_concrete":  false,
+                                          "is_abstract_or_base_only":  true,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c9ac",
+                                          "type_descriptor_va":  "0x41c9ac",
+                                          "vftable_count":  0,
+                                          "classification":  "unclassified",
+                                          "recovery_sources":  [
+                                                                   "standalone_type_descriptor",
+                                                                   "base_class_descriptor"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "TD:0x41c9ac"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "IProcessor",
+                                          "raw_name":  null,
+                                          "role":  "abstract_or_base_class",
+                                          "is_concrete":  false,
+                                          "is_abstract_or_base_only":  true,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c990",
+                                          "type_descriptor_va":  "0x41c990",
+                                          "vftable_count":  0,
+                                          "classification":  "business_candidate",
+                                          "recovery_sources":  [
+                                                                   "standalone_type_descriptor",
+                                                                   "base_class_descriptor"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "TD:0x41c990"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "std::bad_alloc",
+                                          "raw_name":  null,
+                                          "role":  "concrete_class",
+                                          "is_concrete":  true,
+                                          "is_abstract_or_base_only":  false,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c934",
+                                          "type_descriptor_va":  "0x41c934",
+                                          "vftable_count":  1,
+                                          "classification":  "third_party",
+                                          "recovery_sources":  [
+                                                                   "complete_object_locator"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "COL:0x41abd0"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "std::bad_array_new_length",
+                                          "raw_name":  null,
+                                          "role":  "concrete_class",
+                                          "is_concrete":  true,
+                                          "is_abstract_or_base_only":  false,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c90c",
+                                          "type_descriptor_va":  "0x41c90c",
+                                          "vftable_count":  1,
+                                          "classification":  "third_party",
+                                          "recovery_sources":  [
+                                                                   "complete_object_locator"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "COL:0x41ab48"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "std::bad_exception",
+                                          "raw_name":  null,
+                                          "role":  "concrete_class",
+                                          "is_concrete":  true,
+                                          "is_abstract_or_base_only":  false,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c970",
+                                          "type_descriptor_va":  "0x41c970",
+                                          "vftable_count":  1,
+                                          "classification":  "third_party",
+                                          "recovery_sources":  [
+                                                                   "complete_object_locator"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "COL:0x41ad9c"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "std::exception",
+                                          "raw_name":  null,
+                                          "role":  "concrete_class",
+                                          "is_concrete":  true,
+                                          "is_abstract_or_base_only":  false,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c8f0",
+                                          "type_descriptor_va":  "0x41c8f0",
+                                          "vftable_count":  1,
+                                          "classification":  "third_party",
+                                          "recovery_sources":  [
+                                                                   "complete_object_locator"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "COL:0x41ab00"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "std::runtime_error",
+                                          "raw_name":  null,
+                                          "role":  "concrete_class",
+                                          "is_concrete":  true,
+                                          "is_abstract_or_base_only":  false,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1c950",
+                                          "type_descriptor_va":  "0x41c950",
+                                          "vftable_count":  1,
+                                          "classification":  "third_party",
+                                          "recovery_sources":  [
+                                                                   "complete_object_locator"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "COL:0x41abe4"
+                                                            ]
+                                      },
+                                      {
+                                          "name":  "type_info",
+                                          "raw_name":  null,
+                                          "role":  "concrete_class",
+                                          "is_concrete":  true,
+                                          "is_abstract_or_base_only":  false,
+                                          "multiple_inheritance":  false,
+                                          "virtual_inheritance":  false,
+                                          "type_descriptor_rva":  "0x1ca00",
+                                          "type_descriptor_va":  "0x41ca00",
+                                          "vftable_count":  1,
+                                          "classification":  "third_party",
+                                          "recovery_sources":  [
+                                                                   "complete_object_locator"
+                                                               ],
+                                          "evidence_refs":  [
+                                                                "COL:0x41ad54"
+                                                            ]
+                                      }
+                                  ],
+                        "edges":  [
+                                      {
+                                          "derived":  "BaseEngine",
+                                          "base":  "IProcessor",
+                                          "edge_kind":  "DIRECT",
+                                          "is_direct":  true,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "single_nonvirtual",
+                                          "mdisp":  0,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  null,
+                                          "evidence_bcd_rva":  "0x1ac48",
+                                          "evidence_chd_rva":  "0x1ace4"
+                                      },
+                                      {
+                                          "derived":  "CryptoEngine",
+                                          "base":  "BaseEngine",
+                                          "edge_kind":  "DIRECT",
+                                          "is_direct":  true,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "multiple_nonvirtual",
+                                          "mdisp":  0,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  null,
+                                          "evidence_bcd_rva":  "0x1acb4",
+                                          "evidence_chd_rva":  "0x1ace4"
+                                      },
+                                      {
+                                          "derived":  "CryptoEngine",
+                                          "base":  "IAuditable",
+                                          "edge_kind":  "DIRECT",
+                                          "is_direct":  true,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "multiple_nonvirtual",
+                                          "mdisp":  8,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  null,
+                                          "evidence_bcd_rva":  "0x1ad24",
+                                          "evidence_chd_rva":  "0x1ace4"
+                                      },
+                                      {
+                                          "derived":  "CryptoEngine",
+                                          "base":  "IProcessor",
+                                          "edge_kind":  "TRANSITIVE",
+                                          "is_direct":  false,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "multiple_nonvirtual",
+                                          "mdisp":  0,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  "BaseEngine",
+                                          "evidence_bcd_rva":  "0x1ac48",
+                                          "evidence_chd_rva":  "0x1ace4"
+                                      },
+                                      {
+                                          "derived":  "std::bad_alloc",
+                                          "base":  "std::exception",
+                                          "edge_kind":  "DIRECT",
+                                          "is_direct":  true,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "single_nonvirtual",
+                                          "mdisp":  0,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  null,
+                                          "evidence_bcd_rva":  "0x1ab2c",
+                                          "evidence_chd_rva":  "0x1ab5c"
+                                      },
+                                      {
+                                          "derived":  "std::bad_array_new_length",
+                                          "base":  "std::bad_alloc",
+                                          "edge_kind":  "DIRECT",
+                                          "is_direct":  true,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "single_nonvirtual",
+                                          "mdisp":  0,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  null,
+                                          "evidence_bcd_rva":  "0x1ab98",
+                                          "evidence_chd_rva":  "0x1ab5c"
+                                      },
+                                      {
+                                          "derived":  "std::bad_array_new_length",
+                                          "base":  "std::exception",
+                                          "edge_kind":  "TRANSITIVE",
+                                          "is_direct":  false,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "single_nonvirtual",
+                                          "mdisp":  0,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  "std::bad_alloc",
+                                          "evidence_bcd_rva":  "0x1ab2c",
+                                          "evidence_chd_rva":  "0x1ab5c"
+                                      },
+                                      {
+                                          "derived":  "std::bad_exception",
+                                          "base":  "std::exception",
+                                          "edge_kind":  "DIRECT",
+                                          "is_direct":  true,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "single_nonvirtual",
+                                          "mdisp":  0,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  null,
+                                          "evidence_bcd_rva":  "0x1ab2c",
+                                          "evidence_chd_rva":  "0x1adb0"
+                                      },
+                                      {
+                                          "derived":  "std::runtime_error",
+                                          "base":  "std::exception",
+                                          "edge_kind":  "DIRECT",
+                                          "is_direct":  true,
+                                          "is_virtual_base":  false,
+                                          "inheritance_style":  "single_nonvirtual",
+                                          "mdisp":  0,
+                                          "pdisp":  -1,
+                                          "vdisp":  0,
+                                          "via_intermediate":  null,
+                                          "evidence_bcd_rva":  "0x1ab2c",
+                                          "evidence_chd_rva":  "0x1abf8"
+                                      }
+                                  ]
+                    },
+    "classes_truncated":  false,
+    "classes":  [
+                    {
+                        "type_descriptor_va":  "0x41c9c8",
+                        "mangled_name":  ".?AVBaseEngine@@",
+                        "name":  "BaseEngine",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "unclassified",
+                        "library_indicators":  [
+
+                                               ],
+                        "locators":  [
+
+                                     ],
+                        "vftables":  [
+
+                                     ],
+                        "type_descriptor_rva":  "0x1c9c8",
+                        "has_complete_object_locator":  false,
+                        "role":  "abstract_or_base_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "standalone_type_descriptor",
+                                                 "base_class_descriptor"
+                                             ],
+                        "evidence_refs":  [
+                                              "TD:0x41c9c8"
+                                          ],
+                        "base_classes":  [
+
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41c9e4",
+                        "mangled_name":  ".?AVCryptoEngine@@",
+                        "name":  "CryptoEngine",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "unclassified",
+                        "library_indicators":  [
+
+                                               ],
+                        "locators":  [
+                                         {
+                                             "va":  "0x41acd0",
+                                             "object_offset":  0,
+                                             "constructor_offset":  0,
+                                             "hierarchy_va":  "0x41ace4",
+                                             "hierarchy_attributes":  1,
+                                             "base_descriptors":  [
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c9e4",
+                                                                          "bcd_va":  "0x41ad08",
+                                                                          "name":  "CryptoEngine",
+                                                                          "contained_bases":  3,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c9c8",
+                                                                          "bcd_va":  "0x41acb4",
+                                                                          "name":  "BaseEngine",
+                                                                          "contained_bases":  1,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c990",
+                                                                          "bcd_va":  "0x41ac48",
+                                                                          "name":  "IProcessor",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c9ac",
+                                                                          "bcd_va":  "0x41ad24",
+                                                                          "name":  "IAuditable",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  8,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      }
+                                                                  ],
+                                             "unresolved_base_descriptors":  [
+
+                                                                             ]
+                                         },
+                                         {
+                                             "va":  "0x41ad40",
+                                             "object_offset":  8,
+                                             "constructor_offset":  0,
+                                             "hierarchy_va":  "0x41ace4",
+                                             "hierarchy_attributes":  1,
+                                             "base_descriptors":  [
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c9e4",
+                                                                          "bcd_va":  "0x41ad08",
+                                                                          "name":  "CryptoEngine",
+                                                                          "contained_bases":  3,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c9c8",
+                                                                          "bcd_va":  "0x41acb4",
+                                                                          "name":  "BaseEngine",
+                                                                          "contained_bases":  1,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c990",
+                                                                          "bcd_va":  "0x41ac48",
+                                                                          "name":  "IProcessor",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c9ac",
+                                                                          "bcd_va":  "0x41ad24",
+                                                                          "name":  "IAuditable",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  8,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      }
+                                                                  ],
+                                             "unresolved_base_descriptors":  [
+
+                                                                             ]
+                                         }
+                                     ],
+                        "vftables":  [
+                                         {
+                                             "va":  "0x4151d0",
+                                             "meta_ptr_va":  "0x4151cc",
+                                             "locator_va":  "0x41acd0",
+                                             "methods":  [
+                                                             {
+                                                                 "index":  0,
+                                                                 "va":  "0x401180",
+                                                                 "rva":  "0x1180"
+                                                             },
+                                                             {
+                                                                 "index":  1,
+                                                                 "va":  "0x401260",
+                                                                 "rva":  "0x1260"
+                                                             },
+                                                             {
+                                                                 "index":  2,
+                                                                 "va":  "0x4012a0",
+                                                                 "rva":  "0x12a0"
+                                                             }
+                                                         ],
+                                             "method_list_truncated":  false,
+                                             "authority":  "validated_rtti_pointer_topology"
+                                         },
+                                         {
+                                             "va":  "0x4151e0",
+                                             "meta_ptr_va":  "0x4151dc",
+                                             "locator_va":  "0x41ad40",
+                                             "methods":  [
+                                                             {
+                                                                 "index":  0,
+                                                                 "va":  "0x401171",
+                                                                 "rva":  "0x1171"
+                                                             },
+                                                             {
+                                                                 "index":  1,
+                                                                 "va":  "0x401230",
+                                                                 "rva":  "0x1230"
+                                                             }
+                                                         ],
+                                             "method_list_truncated":  false,
+                                             "authority":  "validated_rtti_pointer_topology"
+                                         }
+                                     ],
+                        "type_descriptor_rva":  "0x1c9e4",
+                        "has_complete_object_locator":  true,
+                        "role":  "concrete_class",
+                        "multiple_inheritance":  true,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "complete_object_locator"
+                                             ],
+                        "evidence_refs":  [
+                                              "COL:0x41acd0",
+                                              "COL:0x41ad40"
+                                          ],
+                        "base_classes":  [
+                                             "BaseEngine",
+                                             "IProcessor",
+                                             "IAuditable"
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41c9ac",
+                        "mangled_name":  ".?AVIAuditable@@",
+                        "name":  "IAuditable",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "unclassified",
+                        "library_indicators":  [
+
+                                               ],
+                        "locators":  [
+
+                                     ],
+                        "vftables":  [
+
+                                     ],
+                        "type_descriptor_rva":  "0x1c9ac",
+                        "has_complete_object_locator":  false,
+                        "role":  "abstract_or_base_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "standalone_type_descriptor",
+                                                 "base_class_descriptor"
+                                             ],
+                        "evidence_refs":  [
+                                              "TD:0x41c9ac"
+                                          ],
+                        "base_classes":  [
+
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41c990",
+                        "mangled_name":  ".?AVIProcessor@@",
+                        "name":  "IProcessor",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "business_candidate",
+                        "library_indicators":  [
+
+                                               ],
+                        "locators":  [
+
+                                     ],
+                        "vftables":  [
+
+                                     ],
+                        "type_descriptor_rva":  "0x1c990",
+                        "has_complete_object_locator":  false,
+                        "role":  "abstract_or_base_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "standalone_type_descriptor",
+                                                 "base_class_descriptor"
+                                             ],
+                        "evidence_refs":  [
+                                              "TD:0x41c990"
+                                          ],
+                        "base_classes":  [
+
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41c934",
+                        "mangled_name":  ".?AVbad_alloc@std@@",
+                        "name":  "std::bad_alloc",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "third_party",
+                        "library_indicators":  [
+                                                   "MSVC/STL"
+                                               ],
+                        "locators":  [
+                                         {
+                                             "va":  "0x41abd0",
+                                             "object_offset":  0,
+                                             "constructor_offset":  0,
+                                             "hierarchy_va":  "0x41abb4",
+                                             "hierarchy_attributes":  0,
+                                             "base_descriptors":  [
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c934",
+                                                                          "bcd_va":  "0x41ab98",
+                                                                          "name":  "std::bad_alloc",
+                                                                          "contained_bases":  1,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c8f0",
+                                                                          "bcd_va":  "0x41ab2c",
+                                                                          "name":  "std::exception",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      }
+                                                                  ],
+                                             "unresolved_base_descriptors":  [
+
+                                                                             ]
+                                         }
+                                     ],
+                        "vftables":  [
+                                         {
+                                             "va":  "0x415194",
+                                             "meta_ptr_va":  "0x415190",
+                                             "locator_va":  "0x41abd0",
+                                             "methods":  [
+                                                             {
+                                                                 "index":  0,
+                                                                 "va":  "0x4011a0",
+                                                                 "rva":  "0x11a0"
+                                                             },
+                                                             {
+                                                                 "index":  1,
+                                                                 "va":  "0x401370",
+                                                                 "rva":  "0x1370"
+                                                             }
+                                                         ],
+                                             "method_list_truncated":  false,
+                                             "authority":  "validated_rtti_pointer_topology"
+                                         }
+                                     ],
+                        "type_descriptor_rva":  "0x1c934",
+                        "has_complete_object_locator":  true,
+                        "role":  "concrete_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "complete_object_locator"
+                                             ],
+                        "evidence_refs":  [
+                                              "COL:0x41abd0"
+                                          ],
+                        "base_classes":  [
+                                             "std::exception"
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41c90c",
+                        "mangled_name":  ".?AVbad_array_new_length@std@@",
+                        "name":  "std::bad_array_new_length",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "third_party",
+                        "library_indicators":  [
+                                                   "MSVC/STL"
+                                               ],
+                        "locators":  [
+                                         {
+                                             "va":  "0x41ab48",
+                                             "object_offset":  0,
+                                             "constructor_offset":  0,
+                                             "hierarchy_va":  "0x41ab5c",
+                                             "hierarchy_attributes":  0,
+                                             "base_descriptors":  [
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c90c",
+                                                                          "bcd_va":  "0x41ab7c",
+                                                                          "name":  "std::bad_array_new_length",
+                                                                          "contained_bases":  2,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c934",
+                                                                          "bcd_va":  "0x41ab98",
+                                                                          "name":  "std::bad_alloc",
+                                                                          "contained_bases":  1,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c8f0",
+                                                                          "bcd_va":  "0x41ab2c",
+                                                                          "name":  "std::exception",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      }
+                                                                  ],
+                                             "unresolved_base_descriptors":  [
+
+                                                                             ]
+                                         }
+                                     ],
+                        "vftables":  [
+                                         {
+                                             "va":  "0x4151a0",
+                                             "meta_ptr_va":  "0x41519c",
+                                             "locator_va":  "0x41ab48",
+                                             "methods":  [
+                                                             {
+                                                                 "index":  0,
+                                                                 "va":  "0x4011a0",
+                                                                 "rva":  "0x11a0"
+                                                             },
+                                                             {
+                                                                 "index":  1,
+                                                                 "va":  "0x401370",
+                                                                 "rva":  "0x1370"
+                                                             }
+                                                         ],
+                                             "method_list_truncated":  false,
+                                             "authority":  "validated_rtti_pointer_topology"
+                                         }
+                                     ],
+                        "type_descriptor_rva":  "0x1c90c",
+                        "has_complete_object_locator":  true,
+                        "role":  "concrete_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "complete_object_locator"
+                                             ],
+                        "evidence_refs":  [
+                                              "COL:0x41ab48"
+                                          ],
+                        "base_classes":  [
+                                             "std::bad_alloc",
+                                             "std::exception"
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41c970",
+                        "mangled_name":  ".?AVbad_exception@std@@",
+                        "name":  "std::bad_exception",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "third_party",
+                        "library_indicators":  [
+                                                   "MSVC/STL"
+                                               ],
+                        "locators":  [
+                                         {
+                                             "va":  "0x41ad9c",
+                                             "object_offset":  0,
+                                             "constructor_offset":  0,
+                                             "hierarchy_va":  "0x41adb0",
+                                             "hierarchy_attributes":  0,
+                                             "base_descriptors":  [
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c970",
+                                                                          "bcd_va":  "0x41adcc",
+                                                                          "name":  "std::bad_exception",
+                                                                          "contained_bases":  1,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c8f0",
+                                                                          "bcd_va":  "0x41ab2c",
+                                                                          "name":  "std::exception",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      }
+                                                                  ],
+                                             "unresolved_base_descriptors":  [
+
+                                                                             ]
+                                         }
+                                     ],
+                        "vftables":  [
+                                         {
+                                             "va":  "0x415290",
+                                             "meta_ptr_va":  "0x41528c",
+                                             "locator_va":  "0x41ad9c",
+                                             "methods":  [
+                                                             {
+                                                                 "index":  0,
+                                                                 "va":  "0x404030",
+                                                                 "rva":  "0x4030"
+                                                             },
+                                                             {
+                                                                 "index":  1,
+                                                                 "va":  "0x401370",
+                                                                 "rva":  "0x1370"
+                                                             }
+                                                         ],
+                                             "method_list_truncated":  false,
+                                             "authority":  "validated_rtti_pointer_topology"
+                                         }
+                                     ],
+                        "type_descriptor_rva":  "0x1c970",
+                        "has_complete_object_locator":  true,
+                        "role":  "concrete_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "complete_object_locator"
+                                             ],
+                        "evidence_refs":  [
+                                              "COL:0x41ad9c"
+                                          ],
+                        "base_classes":  [
+                                             "std::exception"
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41c8f0",
+                        "mangled_name":  ".?AVexception@std@@",
+                        "name":  "std::exception",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "third_party",
+                        "library_indicators":  [
+                                                   "MSVC/STL"
+                                               ],
+                        "locators":  [
+                                         {
+                                             "va":  "0x41ab00",
+                                             "object_offset":  0,
+                                             "constructor_offset":  0,
+                                             "hierarchy_va":  "0x41ab14",
+                                             "hierarchy_attributes":  0,
+                                             "base_descriptors":  [
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c8f0",
+                                                                          "bcd_va":  "0x41ab2c",
+                                                                          "name":  "std::exception",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      }
+                                                                  ],
+                                             "unresolved_base_descriptors":  [
+
+                                                                             ]
+                                         }
+                                     ],
+                        "vftables":  [
+                                         {
+                                             "va":  "0x415174",
+                                             "meta_ptr_va":  "0x415170",
+                                             "locator_va":  "0x41ab00",
+                                             "methods":  [
+                                                             {
+                                                                 "index":  0,
+                                                                 "va":  "0x4011a0",
+                                                                 "rva":  "0x11a0"
+                                                             },
+                                                             {
+                                                                 "index":  1,
+                                                                 "va":  "0x401370",
+                                                                 "rva":  "0x1370"
+                                                             }
+                                                         ],
+                                             "method_list_truncated":  false,
+                                             "authority":  "validated_rtti_pointer_topology"
+                                         }
+                                     ],
+                        "type_descriptor_rva":  "0x1c8f0",
+                        "has_complete_object_locator":  true,
+                        "role":  "concrete_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "complete_object_locator"
+                                             ],
+                        "evidence_refs":  [
+                                              "COL:0x41ab00"
+                                          ],
+                        "base_classes":  [
+
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41c950",
+                        "mangled_name":  ".?AVruntime_error@std@@",
+                        "name":  "std::runtime_error",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "third_party",
+                        "library_indicators":  [
+                                                   "MSVC/STL"
+                                               ],
+                        "locators":  [
+                                         {
+                                             "va":  "0x41abe4",
+                                             "object_offset":  0,
+                                             "constructor_offset":  0,
+                                             "hierarchy_va":  "0x41abf8",
+                                             "hierarchy_attributes":  0,
+                                             "base_descriptors":  [
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c950",
+                                                                          "bcd_va":  "0x41ac14",
+                                                                          "name":  "std::runtime_error",
+                                                                          "contained_bases":  1,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      },
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41c8f0",
+                                                                          "bcd_va":  "0x41ab2c",
+                                                                          "name":  "std::exception",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      }
+                                                                  ],
+                                             "unresolved_base_descriptors":  [
+
+                                                                             ]
+                                         }
+                                     ],
+                        "vftables":  [
+                                         {
+                                             "va":  "0x4151c4",
+                                             "meta_ptr_va":  "0x4151c0",
+                                             "locator_va":  "0x41abe4",
+                                             "methods":  [
+                                                             {
+                                                                 "index":  0,
+                                                                 "va":  "0x4011a0",
+                                                                 "rva":  "0x11a0"
+                                                             },
+                                                             {
+                                                                 "index":  1,
+                                                                 "va":  "0x401370",
+                                                                 "rva":  "0x1370"
+                                                             }
+                                                         ],
+                                             "method_list_truncated":  false,
+                                             "authority":  "validated_rtti_pointer_topology"
+                                         }
+                                     ],
+                        "type_descriptor_rva":  "0x1c950",
+                        "has_complete_object_locator":  true,
+                        "role":  "concrete_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "complete_object_locator"
+                                             ],
+                        "evidence_refs":  [
+                                              "COL:0x41abe4"
+                                          ],
+                        "base_classes":  [
+                                             "std::exception"
+                                         ]
+                    },
+                    {
+                        "type_descriptor_va":  "0x41ca00",
+                        "mangled_name":  ".?AVtype_info@@",
+                        "name":  "type_info",
+                        "demangle_method":  "dbghelp",
+                        "classification":  "third_party",
+                        "library_indicators":  [
+                                                   "MSVC/STL"
+                                               ],
+                        "locators":  [
+                                         {
+                                             "va":  "0x41ad54",
+                                             "object_offset":  0,
+                                             "constructor_offset":  0,
+                                             "hierarchy_va":  "0x41ad68",
+                                             "hierarchy_attributes":  0,
+                                             "base_descriptors":  [
+                                                                      {
+                                                                          "type_descriptor_va":  "0x41ca00",
+                                                                          "bcd_va":  "0x41ad80",
+                                                                          "name":  "type_info",
+                                                                          "contained_bases":  0,
+                                                                          "mdisp":  0,
+                                                                          "pdisp":  -1,
+                                                                          "vdisp":  0,
+                                                                          "is_virtual_base":  false,
+                                                                          "attributes":  "0x40"
+                                                                      }
+                                                                  ],
+                                             "unresolved_base_descriptors":  [
+
+                                                                             ]
+                                         }
+                                     ],
+                        "vftables":  [
+                                         {
+                                             "va":  "0x415284",
+                                             "meta_ptr_va":  "0x415280",
+                                             "locator_va":  "0x41ad54",
+                                             "methods":  [
+                                                             {
+                                                                 "index":  0,
+                                                                 "va":  "0x401700",
+                                                                 "rva":  "0x1700"
+                                                             },
+                                                             {
+                                                                 "index":  1,
+                                                                 "va":  "0x4030d0",
+                                                                 "rva":  "0x30d0"
+                                                             }
+                                                         ],
+                                             "method_list_truncated":  false,
+                                             "authority":  "validated_rtti_pointer_topology"
+                                         }
+                                     ],
+                        "type_descriptor_rva":  "0x1ca00",
+                        "has_complete_object_locator":  true,
+                        "role":  "concrete_class",
+                        "multiple_inheritance":  false,
+                        "virtual_inheritance":  false,
+                        "recovery_sources":  [
+                                                 "complete_object_locator"
+                                             ],
+                        "evidence_refs":  [
+                                              "COL:0x41ad54"
+                                          ],
+                        "base_classes":  [
+
+                                         ]
+                    }
+                ],
+    "top_seeds":  [
+                      {
+                          "address":  "0x40742d",
+                          "address_kind":  "va",
+                          "name":  "string_ref_15e14",
+                          "class_name":  null,
+                          "subsystem":  "file_module",
+                          "score":  65,
+                          "evidence":  [
+                                           {
+                                               "kind":  "string_xref_function_candidate",
+                                               "string_id":  181,
+                                               "string_va":  "0x415e14",
+                                               "reference":  {
+                                                                 "instruction_va":  "0x407459",
+                                                                 "mnemonic":  "push",
+                                                                 "operands":  "0x415e14",
+                                                                 "bytes":  "68145e4100",
+                                                                 "operand_kind":  "immediate",
+                                                                 "boundary_authority":  "candidate_decode_from_matching_operand",
+                                                                 "function_entry_candidate":  "0x40742d",
+                                                                 "function_boundary_authority":  "prologue_to_site_linear_decode"
+                                                             }
+                                           },
+                                           {
+                                               "kind":  "string_xref_function_candidate",
+                                               "string_id":  183,
+                                               "string_va":  "0x415e2c",
+                                               "reference":  {
+                                                                 "instruction_va":  "0x40746a",
+                                                                 "mnemonic":  "push",
+                                                                 "operands":  "0x415e2c",
+                                                                 "bytes":  "682c5e4100",
+                                                                 "operand_kind":  "immediate",
+                                                                 "boundary_authority":  "candidate_decode_from_matching_operand",
+                                                                 "function_entry_candidate":  "0x40742d",
+                                                                 "function_boundary_authority":  "prologue_to_site_linear_decode"
+                                                             }
+                                           }
+                                       ]
+                      },
+                      {
+                          "address":  "0x4083d3",
+                          "address_kind":  "va",
+                          "name":  "string_ref_1665c",
+                          "class_name":  null,
+                          "subsystem":  "architecture_keyword",
+                          "score":  65,
+                          "evidence":  [
+                                           {
+                                               "kind":  "string_xref_function_candidate",
+                                               "string_id":  256,
+                                               "string_va":  "0x41665c",
+                                               "reference":  {
+                                                                 "instruction_va":  "0x4083e6",
+                                                                 "mnemonic":  "push",
+                                                                 "operands":  "0x41665c",
+                                                                 "bytes":  "685c664100",
+                                                                 "operand_kind":  "immediate",
+                                                                 "boundary_authority":  "candidate_decode_from_matching_operand",
+                                                                 "function_entry_candidate":  "0x4083d3",
+                                                                 "function_boundary_authority":  "prologue_to_site_linear_decode"
+                                                             }
+                                           },
+                                           {
+                                               "kind":  "string_xref_function_candidate",
+                                               "string_id":  256,
+                                               "string_va":  "0x41665c",
+                                               "reference":  {
+                                                                 "instruction_va":  "0x4083f0",
+                                                                 "mnemonic":  "push",
+                                                                 "operands":  "0x41665c",
+                                                                 "bytes":  "685c664100",
+                                                                 "operand_kind":  "immediate",
+                                                                 "boundary_authority":  "candidate_decode_from_matching_operand",
+                                                                 "function_entry_candidate":  "0x4083d3",
+                                                                 "function_boundary_authority":  "prologue_to_site_linear_decode"
+                                                             }
+                                           }
+                                       ]
+                      }
+                  ],
+    "artifacts":  [
+                      {
+                          "relative_path":  "rtti/rtti_classes.json",
+                          "absolute_path":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\cpp_rtti-wt5vl318\\rtti\\rtti_classes.json",
+                          "size_bytes":  30611,
+                          "sha256":  "000910799ad558ed1576ba6760817d5f14700f4cd7a64207739f59955fda6838",
+                          "artifact_type":  "rtti_classes",
+                          "engine_producer":  "cpp_rtti_analyzer",
+                          "engine_version":  "3.1.0",
+                          "run_id":  "cpp_rtti-wt5vl318",
+                          "created_at":  "2026-12-02T11:49:34.644246+00:00",
+                          "validation_status":  "VALID",
+                          "valid":  true
+                      },
+                      {
+                          "relative_path":  "rtti/strings_catalog.json",
+                          "absolute_path":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\cpp_rtti-wt5vl318\\rtti\\strings_catalog.json",
+                          "size_bytes":  459181,
+                          "sha256":  "80dadc4a597e921c09dbe46377f47a2d2c238500df79599cbfdc437b58208af5",
+                          "artifact_type":  "strings_catalog",
+                          "engine_producer":  "cpp_rtti_analyzer",
+                          "engine_version":  "3.1.0",
+                          "run_id":  "cpp_rtti-wt5vl318",
+                          "created_at":  "2026-12-02T11:49:34.648480+00:00",
+                          "validation_status":  "VALID",
+                          "valid":  true
+                      },
+                      {
+                          "relative_path":  "rtti/business_seeds.json",
+                          "absolute_path":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x86_release-0298d32ed320a005\\cpp_rtti-wt5vl318\\rtti\\business_seeds.json",
+                          "size_bytes":  4416,
+                          "sha256":  "50b40dc8da4179d17ae2e06dd68644f1b369da463abc8ebd5250bd38b5b11b33",
+                          "artifact_type":  "business_seeds",
+                          "engine_producer":  "cpp_rtti_analyzer",
+                          "engine_version":  "3.1.0",
+                          "run_id":  "cpp_rtti-wt5vl318",
+                          "created_at":  "2026-12-02T11:49:34.657781+00:00",
+                          "validation_status":  "VALID",
+                          "valid":  true
+                      }
+                  ],
+    "string_count":  1314,
+    "xref_count":  4,
+    "candidate_count":  2
+}

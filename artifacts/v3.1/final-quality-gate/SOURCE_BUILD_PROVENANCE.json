@@ -1,0 +1,234 @@
+{
+  "checked_at": "2026-12-02T11:12:18.906403+00:00",
+  "branch": "feat/win-arch-3.1",
+  "head_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+  "reported_source_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+  "build_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+  "source_build_commit_mismatch": false,
+  "reported_commit_mismatch": false,
+  "dirty_src_or_test_files": [],
+  "working_tree_clean_for_core": true,
+  "build_artifact": {
+    "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+    "size_bytes": 116913711,
+    "sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf",
+    "mtime_utc": "2026-12-02T11:07:01.085359+00:00"
+  },
+  "baseline_rc_closure_commit": "0044955",
+  "commit_history_since_rc_closure": [
+    "5b3c6c8 fix(fq): read rc_closure_contradictions_diagnosed dynamically from REPORT_CONSISTENCY_AUDIT.json",
+    "bb342d8 fix(fq): fix x64 WndProc callback window, uncapped FQ06 CV/CFG, canonical reporting parity, and FQ04/07/08 gaps",
+    "0f28aaa chore(fq): finalize v3.1 final quality gate artifacts and provenance",
+    "a81df11 feat(fq): fix report consistency, add checkpoint/resume, callback seeds, canonical PE32/64 class graph, full instruction/CFG CV, and semantic benchmarks"
+  ],
+  "build_provenance": {
+    "build_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+    "timestamp_utc": "2026-12-02T11:07:04.999031+00:00",
+    "exe_path": "dist-v3.1\\\\winarch-mcp.exe",
+    "exe_size_bytes": 116913711,
+    "exe_sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf",
+    "emulator_path": "tools\\\\winarch-emulator.exe",
+    "emulator_size_bytes": 29972705,
+    "emulator_sha256": "9c32ed8a1f115087f90a1b13f48d29abb9e855f871af3453b830b0e6009ff1ed"
+  },
+  "ci_workflow": {
+    "path": ".github/workflows/ci.yml",
+    "exists": true,
+    "remote_ci_status": "NOT_TESTED",
+    "note": "Branch feat/win-arch-3.1 has not been pushed to remote per directive; local suite is not counted as remote CI PASS."
+  },
+  "hashed_inventory": {
+    "main_executable": [
+      {
+        "path": "dist-v3.1/winarch-mcp.exe",
+        "size_bytes": 116913711,
+        "sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf"
+      }
+    ],
+    "worker_executables": [
+      {
+        "path": "tools/winarch-emulator.exe",
+        "size_bytes": 29972705,
+        "sha256": "9c32ed8a1f115087f90a1b13f48d29abb9e855f871af3453b830b0e6009ff1ed"
+      }
+    ],
+    "locks_and_config": [
+      {
+        "path": "config.yaml",
+        "size_bytes": 3397,
+        "sha256": "2fb0974ad89fe82a3c8c1154d6c8a84074c574788cef4afcd1a0e79538a70c59"
+      },
+      {
+        "path": "engines.lock.json",
+        "size_bytes": 11997,
+        "sha256": "4b8649a5cb8b7588344d0db2e44963166e56f6fbbb73971ba8c74ee5639ed500"
+      },
+      {
+        "path": "requirements.lock",
+        "size_bytes": 2043,
+        "sha256": "a7d76092de91b85792a506ddb92ed2490b784f2b5ff8dd101501494ebbeb7f78"
+      }
+    ],
+    "skills": [
+      {
+        "path": "skills/01_binary_triage.md",
+        "size_bytes": 696,
+        "sha256": "74b52746e4bcb05b6ce700c91e856debc892606cc5c624d0509db8818f3d916c"
+      },
+      {
+        "path": "skills/02_architecture_blueprint.md",
+        "size_bytes": 647,
+        "sha256": "ce36160d68078bcaa55d91cd848be2a2e53c437ca8d8577106c545a0c60752bf"
+      },
+      {
+        "path": "skills/03_runtime_diagnostics.md",
+        "size_bytes": 657,
+        "sha256": "a063346ab76d79ee417e4354f5fd8f16941a3e230bcd419be87ed2dd54e46816"
+      },
+      {
+        "path": "skills/04_evidence_re_workflow.md",
+        "size_bytes": 1763,
+        "sha256": "50361b13bf05c44ba79824aa7c1db0c7f96f705e2ba9b52d177d995ea77f8072"
+      },
+      {
+        "path": "skills/04_full_reconstruction.md",
+        "size_bytes": 6740,
+        "sha256": "ec80348e86bf0d0b6420fb7db9d2c3a306f981bae871cbeb62a8dbc9d9e4a19c"
+      },
+      {
+        "path": "skills/05_vmp_pcode_z3.md",
+        "size_bytes": 3438,
+        "sha256": "dc7f22607de721728d621f1937e3d45804dd4f1f7fa1b34f003511f6fe2da722"
+      },
+      {
+        "path": "skills/06_autonomous_multi_engine.md",
+        "size_bytes": 2842,
+        "sha256": "ccec64eeb44201f62344c8d1818c8f29ff47b770b7393fe9cca9bb993a1f09fc"
+      },
+      {
+        "path": "skills/07_cross_validation_and_evidence.md",
+        "size_bytes": 2539,
+        "sha256": "c4ec8a9df1835470b5f28b5b5684cae431ac1cb8c32a45da123d4123d1ff85c2"
+      }
+    ],
+    "rules": [
+      {
+        "path": "rules/winarch_default.yar",
+        "size_bytes": 4406,
+        "sha256": "8ad58c83a82283dc5657e6418decc577ab373d334b0c4f383cc86707d233e67a"
+      }
+    ],
+    "benchmark_binaries": [
+      {
+        "path": "benchmarks/bin/DotNetBench.exe",
+        "size_bytes": 4096,
+        "sha256": "78e02bed15534c977259e4dce1236e6769b9321448ca2b32bd61319bae0c7118"
+      },
+      {
+        "path": "benchmarks/bin/DotNetBenchLib.dll",
+        "size_bytes": 3584,
+        "sha256": "c0218ee720a3e004c0484cd89e6271a6b79be3a0f0d6bdb01c14bf5d5a2a976f"
+      },
+      {
+        "path": "benchmarks/bin/gui_arch_msvc_x64_release.exe",
+        "size_bytes": 757248,
+        "sha256": "bf67161443a5cf390e2019803643d0a200a4ccb52156fb4ea36bc2783d388d90"
+      },
+      {
+        "path": "benchmarks/bin/gui_arch_msvc_x86_release.exe",
+        "size_bytes": 580608,
+        "sha256": "f1dc4f481da407fae05d0c4c31e8ce544284289373e16149ed4e7603a061241a"
+      },
+      {
+        "path": "benchmarks/bin/gui_dialog_msvc_x86_release.exe",
+        "size_bytes": 89088,
+        "sha256": "7aa40370b5454f3631848b7ad72f2ef86bfc425e35b23774a51d64eacb16d9a8"
+      },
+      {
+        "path": "benchmarks/bin/many_functions_10000_msvc_x64.exe",
+        "size_bytes": 2345984,
+        "sha256": "fc4f9c90035bfea4a277da2e97a06eba8cc03b350a50c0d122c5ee4770e8ea2f"
+      },
+      {
+        "path": "benchmarks/bin/many_functions_1024_msvc_x64.exe",
+        "size_bytes": 183296,
+        "sha256": "2a4a9f20c4156c43e6f94b6c0d504f537626d7d9beb1975a90a497797ea1328f"
+      },
+      {
+        "path": "benchmarks/bin/many_functions_5000_msvc_x64.exe",
+        "size_bytes": 1541120,
+        "sha256": "05d8f53ed25d42d592b38f09d74a5eb05803bf0976875025b26483c8d3ddad91"
+      },
+      {
+        "path": "benchmarks/bin/native_core_clang_x64_release.exe",
+        "size_bytes": 92160,
+        "sha256": "3b8671f1665a4a9a24ef93339f3a6c8cff0373196f3bfcdd551326cfd1ca2e07"
+      },
+      {
+        "path": "benchmarks/bin/native_core_msvc_x64_release.exe",
+        "size_bytes": 156672,
+        "sha256": "7d03b95cd9a078643ddecf70bd91e15136435cc54519905383961e41b9808bbf"
+      },
+      {
+        "path": "benchmarks/bin/native_core_msvc_x86_debug.exe",
+        "size_bytes": 953856,
+        "sha256": "5324d0ab9b6a828270d282006a584d0b5fcdb0a14482c588d0ee682f8ed2efa9"
+      },
+      {
+        "path": "benchmarks/bin/native_core_msvc_x86_release.exe",
+        "size_bytes": 119808,
+        "sha256": "0298d32ed320a00583b793fae05de5a8d464634d44ad3c34245d9748dbe27489"
+      },
+      {
+        "path": "benchmarks/bin/owned_py_probe.exe",
+        "size_bytes": 9261139,
+        "sha256": "158d654e1e1e5b55f6a74ee85a59d60099bb96f2548ae03b324dc72c626b288d"
+      },
+      {
+        "path": "benchmarks/bin/OwnedWinArchBench.apk",
+        "size_bytes": 12691,
+        "sha256": "9dc22ed27134eaf09d5d926a0c51fdc395486f48347eb9b8acd4fff52a25618c"
+      },
+      {
+        "path": "benchmarks/bin/pe64_class_hierarchy_rtti_off.exe",
+        "size_bytes": 141312,
+        "sha256": "80c8eb14187935b958cecbfb0bb45a15e87330e2442098c99b4658d5aba6c054"
+      },
+      {
+        "path": "benchmarks/bin/pe64_class_hierarchy_rtti_on.exe",
+        "size_bytes": 141824,
+        "sha256": "7d019a5feea202c7a2b62effdcbeeffaf7ce0bdbe596a1ec44123651c91996d5"
+      },
+      {
+        "path": "benchmarks/bin/semantic_bench_msvc_x64.dll",
+        "size_bytes": 104960,
+        "sha256": "adfc73f8c787112b20c436345424d7163bfa978824037df90bfab12feeecb44e"
+      },
+      {
+        "path": "benchmarks/bin/semantic_bench_msvc_x64.exe",
+        "size_bytes": 740864,
+        "sha256": "f48101d741af52b4374bbc27167a31261ad170d96a2c248730c590f3cb2055da"
+      },
+      {
+        "path": "benchmarks/bin/semantic_bench_msvc_x86.exe",
+        "size_bytes": 563712,
+        "sha256": "748b3a7142d83903e0db721992e019dd57d6487a679bb9d9ce12dfdae00477b6"
+      },
+      {
+        "path": "benchmarks/bin/type_class_bench_msvc_x64_rtti_off.exe",
+        "size_bytes": 739840,
+        "sha256": "2a9426428ee32780f429ab3aebb77e891c9d06c5dbd8790b7286845d82f2eeba"
+      },
+      {
+        "path": "benchmarks/bin/type_class_bench_msvc_x64_rtti_on.exe",
+        "size_bytes": 741376,
+        "sha256": "d85c6bb9b04e3f08576ef295de2f4ea3f3a645ddb7cb924e19a1b6b1040db2b5"
+      },
+      {
+        "path": "benchmarks/bin/type_class_bench_msvc_x86_rtti_on.exe",
+        "size_bytes": 564224,
+        "sha256": "1ce37c4f39c0e1d485c62d2b856b1901a5b2461228ca5a5e5c52967bd87efba2"
+      }
+    ]
+  }
+}

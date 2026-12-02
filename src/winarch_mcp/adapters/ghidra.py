@@ -7,6 +7,7 @@ import json
 import os
 import re
 import tempfile
+import time
 import math
 from collections import Counter
 from pathlib import Path
@@ -14,6 +15,7 @@ from typing import Any
 
 import anyio
 
+from ..artifacts import validate_artifact
 from ..config import AppConfig, bundled_path
 from ..workspace import WorkspaceManager, file_sha256, safe_name
 from .common import failure, missing_tool, run_command, target_file
@@ -101,6 +103,28 @@ def prepare_section_scope(path, allowed_sections=None, skip_high_entropy_section
                                "evidence": row.get("evidence", []),
                                "create_function": bool(row.get("create_function", True))})
         return policy, normalized
+
+
+def ghidra_release_version(launcher: Path) -> str:
+    """Read Ghidra application.version from application.properties."""
+    props = launcher.parent.parent / "Ghidra" / "application.properties"
+    if props.is_file():
+        m = re.search(r"(?m)^application\.version=(.+)$", props.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1).strip()
+    return "unknown"
+
+
+def java_release_version(java_home: str | None) -> str:
+    """Read JAVA_VERSION from portable JDK release file."""
+    if not java_home:
+        return "unknown"
+    rel = Path(java_home) / "release"
+    if rel.is_file():
+        m = re.search(r'JAVA_VERSION="([^"]+)"', rel.read_text(encoding="utf-8", errors="replace"))
+        if m:
+            return m.group(1).strip()
+    return "unknown"
 
 
 def java_environment(
@@ -215,6 +239,7 @@ def _headless_export_c(
     analysis_timeout_seconds: int | None = None, import_apis: list[str] | None = None,
     allowed_sections: list[str] | None = None, skip_high_entropy_sections: bool = False,
     seed_addresses: list[dict[str, Any] | str] | None = None,
+    resume_dir: str | Path | None = None,
 ) -> dict[str, Any]:
     """Export bounded pseudocode from an unprotected module into a fresh workspace."""
     try:
@@ -268,10 +293,48 @@ def _headless_export_c(
                                                  "confidence": match["confidence"]})
             if len(pointer_bindings) > 50000:
                 raise ValueError("API pointer selection budget exceeded.")
+        resume_completed: dict[str, str] = {}
+        if resume_dir is not None:
+            import shutil as _shutil
+
+            rpath = Path(resume_dir).resolve()
+            rsource = rpath / "source"
+            cp_file = rpath / "DECOMPILATION_CHECKPOINT.jsonl"
+            sm_file = rpath / "FUNCTION_STATUS_MATRIX.json"
+            cp_rows: list[dict[str, Any]] = []
+            if cp_file.is_file():
+                for ln in cp_file.read_text(encoding="utf-8", errors="replace").splitlines():
+                    ln = ln.strip()
+                    if not ln:
+                        continue
+                    try:
+                        cp_rows.append(json.loads(ln))
+                    except ValueError:
+                        continue
+            elif sm_file.is_file():
+                try:
+                    cp_rows = json.loads(sm_file.read_text(encoding="utf-8"))
+                except ValueError:
+                    cp_rows = []
+            for row in cp_rows:
+                st = str(row.get("status", ""))
+                rel = row.get("file")
+                if st in {"DECOMPILED", "THUNK"} and rel and rsource.is_dir():
+                    src_c = rsource / rel
+                    if src_c.is_file() and src_c.stat().st_size > 0:
+                        dst_c = source / rel
+                        dst_c.parent.mkdir(parents=True, exist_ok=True)
+                        _shutil.copy2(src_c, dst_c)
+                        if row.get("address"):
+                            resume_completed[str(row["address"]).lower()] = str(rel)
+                        if row.get("rva"):
+                            resume_completed[str(row["rva"]).lower()] = str(rel)
+
         export_options = {
             "functions": functions or [], "extra_entries": extra_entries or [],
             "import_apis": import_apis or [], "pointer_bindings": pointer_bindings,
             **scope,
+            "resume_completed": resume_completed,
             "analysis_receipt": str(output / "analysis-options.json") if uses_prescript else None,
             "prioritize_api_groups": path.stat().st_size > 16 * 1024 * 1024 and not functions,
             "budget_seconds": max(1, min(120, int(config.headless_timeout - 60)))
@@ -302,10 +365,17 @@ def _headless_export_c(
             "export_c", options, "0", str(max_functions), str(report), str(source), str(timeout_seconds),
         ]
         java_env = java_environment(config, launcher, output / "ghidra-state")
+        t0 = time.perf_counter()
         result = run_command(command, timeout=config.headless_timeout, cwd=output, logs_dir=output,
                              env=java_env)
+        duration = round(time.perf_counter() - t0, 4)
+        ghidra_ver = ghidra_release_version(launcher)
+        java_ver = java_release_version(java_env["JAVA_HOME"] if java_env else None)
         result.update(
-            backend="headless", target=str(path), output_dir=str(source),
+            backend="headless", engine="ghidra", engine_version=ghidra_ver,
+            java_version=java_ver, command=command, duration_seconds=duration,
+            output_level="LEVEL_B_DECOMPILER_PSEUDOCODE",
+            target=str(path), output_dir=str(source), run_dir=str(output),
             report=str(report), max_functions=max_functions, sha256=digest,
             target_binding="imported_selected_file",
             auto_analysis_budget_seconds=analysis_budget,
@@ -319,33 +389,114 @@ def _headless_export_c(
         if uses_prescript:
             receipt_path = output / "analysis-options.json"
             if not receipt_path.is_file() or not json.loads(receipt_path.read_text()).get("completed"):
-                result.update(ok=False, error={"code": "section_scope_not_applied",
+                result.update(ok=False, status="FAILED", error={"code": "section_scope_not_applied",
                               "message": "PreScript did not complete; automatic analysis was disabled."})
+        artifacts: list[dict[str, Any]] = []
         if result.get("ok") and report.is_file():
-            data = json.loads(report.read_text(encoding="utf-8"))
-            result["ok"] = bool(data.get("ok"))
-            if not result["ok"]:
-                result["error"] = {"code": "export_failed",
-                                   "message": data.get("error", "Ghidra export reported failure.")}
-            result["data"] = {key: value for key, value in data.items() if key != "functions"}
-            result["index"] = str(source / "index.json")
-            from .pcode_z3 import simplify_raw_pcode
-            fallbacks = []
-            for row in data.get("functions", []):
-                if row.get("raw_pcode") and len(fallbacks) < 64:
-                    raw_path = Path(row["raw_pcode"])
-                    if raw_path.resolve().is_relative_to(source.resolve()) and raw_path.is_file():
-                        raw_data = json.loads(raw_path.read_text(encoding="utf8"))
-                        simplified = raw_path.with_suffix(".simplified.json")
-                        workspace_result = simplify_raw_pcode(raw_data)
-                        WorkspaceManager(config).write_json(simplified, workspace_result)
-                        fallbacks.append({"address": row["address"], "raw_pcode": str(raw_path),
-                                          "assembly": row.get("assembly"), "simplified": str(simplified),
-                                          "complete_for_analyzed_body": raw_data.get("complete_for_analyzed_body")})
-            result["fallbacks"] = fallbacks
+            report_art = validate_artifact(
+                report, artifact_type="ghidra_export_report", engine_producer="ghidra",
+                engine_version=ghidra_ver, run_id=output.name, base_dir=output, require_json=True,
+            )
+            artifacts.append(report_art)
+            if not report_art["valid"]:
+                result.update(ok=False, status="INVALID_OUTPUT", error={
+                    "code": "invalid_output", "message": report_art.get("error", "Invalid export.json")})
+            else:
+                data = json.loads(report.read_text(encoding="utf-8"))
+                result["ok"] = bool(data.get("ok"))
+                result["status"] = "SUCCESS" if result["ok"] else "FAILED"
+                if not result["ok"]:
+                    result["error"] = {"code": "export_failed",
+                                       "message": data.get("error", "Ghidra export reported failure.")}
+                result["data"] = {key: value for key, value in data.items() if key != "functions"}
+                result["functions"] = data.get("functions", [])
+                result["coverage"] = data.get("coverage", {})
+                result["index"] = str(source / "index.json")
+                full_inv_path = output / "FULL_FUNCTION_INVENTORY.json"
+                if full_inv_path.is_file():
+                    inv_parsed = json.loads(full_inv_path.read_text(encoding="utf-8"))
+                    try:
+                        from ..address_space import AddressMappingError, BinaryAddressSpace
+                        addr_space = BinaryAddressSpace.from_file(path)
+                        for fn_row in inv_parsed.get("functions", []):
+                            if fn_row.get("is_external"):
+                                fn_row["address_provenance"] = {"kind": "external", "section": fn_row.get("section")}
+                            elif fn_row.get("rva"):
+                                try:
+                                    rva_int = int(str(fn_row["rva"]), 16)
+                                    prov = addr_space.resolve_rva(rva_int)
+                                    fn_row["address_provenance"] = {
+                                        "va": prov["va"],
+                                        "rva": prov["rva"],
+                                        "file_offset": prov["file_offset"],
+                                        "section": prov["section"],
+                                        "executable": prov["executable"],
+                                    }
+                                except (ValueError, AddressMappingError):
+                                    fn_row["address_provenance"] = {"kind": "unmapped", "rva": fn_row.get("rva")}
+                        full_inv_path.write_text(json.dumps(inv_parsed, indent=2), encoding="utf-8")
+                    except Exception:
+                        pass
+                    inv_art = validate_artifact(
+                        full_inv_path, artifact_type="full_function_inventory",
+                        engine_producer="ghidra", engine_version=ghidra_ver,
+                        run_id=output.name, base_dir=output, require_json=True,
+                    )
+                    artifacts.append(inv_art)
+                    result["full_inventory_path"] = str(full_inv_path)
+                    result["total_discovered_functions"] = inv_parsed.get("total_discovered", len(inv_parsed.get("functions", [])))
+                    result["full_inventory_truncated"] = False
+                cp_path = output / "DECOMPILATION_CHECKPOINT.jsonl"
+                if cp_path.is_file():
+                    result["checkpoint_path"] = str(cp_path)
+                for extra_name, art_type in (
+                    ("FUNCTION_STATUS_MATRIX.json", "function_status_matrix"),
+                    ("DECOMPILATION_COVERAGE.json", "decompilation_coverage"),
+                    ("DECOMPILATION_FAILURES.json", "decompilation_failures"),
+                ):
+                    ep = output / extra_name
+                    if ep.is_file():
+                        artifacts.append(validate_artifact(
+                            ep, artifact_type=art_type, engine_producer="ghidra",
+                            engine_version=ghidra_ver, run_id=output.name, base_dir=output, require_json=True,
+                        ))
+                        result[art_type + "_path"] = str(ep)
+                if (source / "index.json").is_file():
+                    artifacts.append(validate_artifact(
+                        source / "index.json", artifact_type="ghidra_function_index",
+                        engine_producer="ghidra", engine_version=ghidra_ver,
+                        run_id=output.name, base_dir=output, require_json=True,
+                    ))
+                from .pcode_z3 import simplify_raw_pcode
+                fallbacks = []
+                for row in data.get("functions", []):
+                    if row.get("raw_pcode") and len(fallbacks) < 64:
+                        raw_path = Path(row["raw_pcode"])
+                        if raw_path.resolve().is_relative_to(source.resolve()) and raw_path.is_file():
+                            raw_data = json.loads(raw_path.read_text(encoding="utf8"))
+                            simplified = raw_path.with_suffix(".simplified.json")
+                            workspace_result = simplify_raw_pcode(raw_data)
+                            WorkspaceManager(config).write_json(simplified, workspace_result)
+                            fallbacks.append({"address": row["address"], "raw_pcode": str(raw_path),
+                                              "assembly": row.get("assembly"), "simplified": str(simplified),
+                                              "complete_for_analyzed_body": raw_data.get("complete_for_analyzed_body")})
+                result["fallbacks"] = fallbacks
         elif result.get("ok"):
-            result.update(ok=False, error={"code": "output_missing",
+            result.update(ok=False, status="INVALID_OUTPUT", error={"code": "output_missing",
                                            "message": "Export completed without export.json."})
+        else:
+            result["status"] = "TIMEOUT" if result.get("timed_out") else "FAILED"
+            cp_path = output / "DECOMPILATION_CHECKPOINT.jsonl"
+            if cp_path.is_file():
+                result["checkpoint_path"] = str(cp_path)
+        for log_name in ("stdout.log", "stderr.log"):
+            lp = output / log_name
+            if lp.is_file():
+                artifacts.append(validate_artifact(
+                    lp, artifact_type=f"ghidra_{log_name}", engine_producer="ghidra",
+                    engine_version=ghidra_ver, run_id=output.name, base_dir=output, min_bytes=0,
+                ))
+        result["artifacts"] = artifacts
         WorkspaceManager(config).write_json(output / "result.json", result)
         return result
     except (OSError, ValueError, json.JSONDecodeError) as exc:
@@ -353,16 +504,17 @@ def _headless_export_c(
 
 
 async def ghidra_export_c(
-    target: str, config: AppConfig, max_functions: int = 500, timeout_seconds: int = 10,
+    target: str, config: AppConfig, max_functions: int = 0, timeout_seconds: int = 10,
     output_dir: str = "reconstructed_src", functions: list[str] | None = None,
     extra_entries: list[str] | None = None,
     analysis_timeout_seconds: int | None = None, import_apis: list[str] | None = None,
     allowed_sections: list[str] | None = None, skip_high_entropy_sections: bool = False,
     seed_addresses: list[dict[str, Any] | str] | None = None,
+    resume_dir: str | None = None,
 ) -> dict[str, Any]:
-    """Export C-like pseudocode for one bounded, non-protected PE module."""
-    if not 1 <= max_functions <= 5000 or not 1 <= timeout_seconds <= 600:
-        return failure("invalid_argument", "max_functions must be 1..5000 and timeout_seconds 1..600.")
+    """Export C-like pseudocode for one bounded or full (max_functions=0) non-protected module."""
+    if not 0 <= max_functions <= 50000 or not 1 <= timeout_seconds <= 600:
+        return failure("invalid_argument", "max_functions must be 0..50000 (0=unlimited) and timeout_seconds 1..600.")
     return await anyio.to_thread.run_sync(
         _headless_export_c, target, config, max_functions, timeout_seconds, output_dir, functions, extra_entries,
-        analysis_timeout_seconds, import_apis, allowed_sections, skip_high_entropy_sections, seed_addresses)
+        analysis_timeout_seconds, import_apis, allowed_sections, skip_high_entropy_sections, seed_addresses, resume_dir)

@@ -1,0 +1,410 @@
+{
+  "generated_at": "2026-12-02T10:50:48.991708+00:00",
+  "pdb_stripped_mode": true,
+  "note": "Executed on isolated PDB-free binary copies so Ghidra inferred types reflect pure binary analysis (never PDB-assisted and never treated as ground truth).",
+  "checks": [
+    {
+      "arch": "x64",
+      "pdb_present": false,
+      "ground_truth_function": "tc_inspect_packet",
+      "ground_truth_signature": "uint64_t __cdecl tc_inspect_packet(const TelemetryPacket* pkt, int32_t bias, uint8_t scale)",
+      "ground_truth_aspects": {
+        "param_count": 3,
+        "param_widths_bits": [
+          64,
+          32,
+          8
+        ],
+        "signedness": [
+          "ptr",
+          "signed",
+          "unsigned"
+        ],
+        "return_bits": 64,
+        "struct_offsets": [
+          0,
+          4,
+          5,
+          7,
+          11,
+          27
+        ]
+      },
+      "ghidra_matched_name": "tc_inspect_packet",
+      "ghidra_rva": "0x3576",
+      "ghidra_calling_convention": "__fastcall",
+      "ghidra_return_type": "longlong",
+      "ghidra_parameters": [
+        {
+          "name": "param_1",
+          "type": "int *"
+        },
+        {
+          "name": "param_2",
+          "type": "int"
+        },
+        {
+          "name": "param_3",
+          "type": "byte"
+        }
+      ],
+      "ghidra_signature": "longlong tc_inspect_packet(int * param_1, int param_2, byte param_3)",
+      "aspect_evaluations": [
+        {
+          "aspect": "parameter_count",
+          "expected": 3,
+          "observed": 3,
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_parameter_recovery_vs_source"
+        },
+        {
+          "aspect": "parameter_widths",
+          "expected_bits": [
+            64,
+            32,
+            8
+          ],
+          "observed_types": [
+            "int *",
+            "int",
+            "byte"
+          ],
+          "status": "MATCH",
+          "confidence": "CROSS_VALIDATED",
+          "provenance": "ghidra_type_width_vs_source"
+        },
+        {
+          "aspect": "signedness_and_pointer_types",
+          "expected": [
+            "ptr",
+            "signed",
+            "unsigned"
+          ],
+          "observed_types": [
+            "int *",
+            "int",
+            "byte"
+          ],
+          "status": "MATCH",
+          "mismatches": [],
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_type_signedness_vs_source"
+        },
+        {
+          "aspect": "return_type_width",
+          "expected_bits": 64,
+          "observed": "longlong",
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_return_type_vs_source"
+        },
+        {
+          "aspect": "struct_field_offsets",
+          "expected_offsets": [
+            0,
+            4,
+            5,
+            7,
+            11,
+            27
+          ],
+          "recovered_offsets": [
+            0,
+            4,
+            5,
+            7,
+            11,
+            27
+          ],
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_pointer_offset_recovery_vs_struct_layout"
+        }
+      ],
+      "c_pseudocode_excerpt": "/* Ghidra approximation (LEVEL B pseudocode); not original source.\nAddress: 140003576 (RVA 0x3576); category: thunk.\nDecompiler warnings and undefined types are retained. */\n\n\nlonglong tc_inspect_packet(int *param_1,int param_2,byte param_3)\n\n{\n                    /* 0x3576  1  tc_inspect_packet */\n  if (param_1 == (int *)0x0) {\n    return 0;\n  }\n  return (ulonglong)\n         ((uint)*(byte *)(param_1 + 1) + (uint)*(ushort *)((longlong)param_1 + 5) + *param_1) +\n         ((longlong)*(int *)((longlong)param_1 + 7) + (longlong)param_2) * (ulonglong)param_3 +\n         (ulonglong)*(uint *)((longlong)param_1 + 0x1b) + *(longlong *)((longlong)param_1 + 0xb);\n}\n\n",
+      "provenance": "ghidra_stripped_no_pdb_type_inference_vs_source_ground_truth",
+      "confidence": "CROSS_VALIDATED",
+      "assessment": "Without PDB, Ghidra recovers pointer base + exact byte offsets (+0x0, +0x4, +0x5, +0x7, +0xb, +0x1b) and 64-bit return, while parameter types remain generic integer/pointer widths."
+    },
+    {
+      "arch": "x64",
+      "pdb_present": false,
+      "ground_truth_function": "BasePipeline::BasePipeline",
+      "ground_truth_signature": "BasePipeline::BasePipeline(uint32_t id)",
+      "ground_truth_aspects": {
+        "array_dimension": "uint32_t history_[4] (16 bytes at +0xc..+0x18)"
+      },
+      "ghidra_matched_name": "FUN_140007310",
+      "ghidra_rva": "0x7310",
+      "ghidra_calling_convention": "__fastcall",
+      "ghidra_return_type": "undefined8 *",
+      "ghidra_parameters": [
+        {
+          "name": "param_1",
+          "type": "undefined8 *"
+        },
+        {
+          "name": "param_2",
+          "type": "int"
+        }
+      ],
+      "ghidra_signature": "undefined8 * FUN_140007310(undefined8 * param_1, int param_2)",
+      "aspect_evaluations": [
+        {
+          "aspect": "array_dimension_recovery",
+          "expected": "uint32_t history_[4] (16 bytes at +0xc..+0x18)",
+          "status": "UNRECOVERED_WITHOUT_PDB",
+          "confidence": "DECOMPILER_LIMITATION_RECORDED",
+          "detail": "Fixed-size array history_[4] is emitted as scalar offset stores (+0x10..+0x1c) in stripped binary without PDB.",
+          "provenance": "ghidra_stripped_c_vs_source"
+        }
+      ],
+      "c_pseudocode_excerpt": "/* Ghidra approximation (LEVEL B pseudocode); not original source.\nAddress: 140007310 (RVA 0x7310); category: user_candidate.\nDecompiler warnings and undefined types are retained. */\n\n\nundefined8 * FUN_140007310(undefined8 *param_1,int param_2)\n\n{\n  *param_1 = BasePipeline::vftable;\n  *(undefined ***)((longlong)*(int *)(param_1[1] + 4) + 8 + (longlong)param_1) =\n       BasePipeline::vftable;\n  *(int *)(param_1 + 2) = param_2;\n  *(int *)((longlong)param_1 + 0x14) = param_2;\n  *(int *)(param_1 + 3) = param_2 + 1;\n  *(int *)((longlong)param_1 + 0x1c) = param_2 + 2;\n  *(int *)(param_1 + 4) = param_2 + 3;\n  return param_1;\n}\n\n",
+      "provenance": "ghidra_stripped_no_pdb_type_inference_vs_source_ground_truth",
+      "confidence": "CROSS_VALIDATED",
+      "assessment": "Without PDB, array writes at +0xc/+0x10/+0x14/+0x18 appear as individual offset stores on `this` unless array type is manually reconstructed."
+    },
+    {
+      "arch": "x64",
+      "pdb_present": false,
+      "ground_truth_function": "main (virtual dispatch to IStreamNode::node_tag & IConfigurable::configure)",
+      "ground_truth_signature": "int main(void) invoking virtual slot calls on SecureChannel",
+      "ground_truth_aspects": {
+        "virtual_dispatch": "SecureChannel vftable slots for node_tag() and configure()"
+      },
+      "ghidra_matched_name": "FUN_140007730",
+      "ghidra_rva": "0x7730",
+      "ghidra_calling_convention": "__fastcall",
+      "ghidra_return_type": "undefined8",
+      "ghidra_parameters": [],
+      "ghidra_signature": "undefined8 FUN_140007730(void)",
+      "aspect_evaluations": [
+        {
+          "aspect": "virtual_dispatch_relationship",
+          "expected": "SecureChannel vftable slots for node_tag() and configure()",
+          "status": "RECOVERED_INDIRECT_VTABLE_SLOT",
+          "confidence": "CROSS_VALIDATED",
+          "provenance": "ghidra_vtable_slot_call_and_rtti_vftable"
+        }
+      ],
+      "c_pseudocode_excerpt": "/* Ghidra approximation (LEVEL B pseudocode); not original source.\nAddress: 140007730 (RVA 0x7730); category: user_candidate.\nDecompiler warnings and undefined types are retained. */\n\n\n/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */\n\nundefined8 FUN_140007730(void)\n\n{\n  uint uVar1;\n  int iVar2;\n  uint uVar3;\n  ulonglong uVar4;\n  longlong lVar5;\n  longlong *plVar6;\n  undefined1 auStack_f8 [32];\n  int local_d8;\n  ulonglong local_d0;\n  undefined4 local_c8;\n  int local_b8;\n  undefined1 local_b4;\n  undefined2 local_b3;\n  undefined4 local_b1;\n  undefined8 local_ad;\n  undefined4 local_a5;\n  undefined4 local_a1;\n  undefined4 local_9d;\n  undefined4 local_99;\n  undefined8 local_88;\n  longlong local_80 [4];\n  longlong local_60 [5];\n  ulonglong local_38;\n  \n  local_38 = DAT_1400ae000 ^ (ulonglong)auStack_f8;\n  local_b8 = 0x57415443;\n  local_b4 = 5;\n  local_b3 = 0x20fb;\n  local_b1 = 0xfffffff4;\n  local_ad = 1700000000;\n  local_a5 = 1;\n  local_a1 = 2;\n ",
+      "provenance": "ghidra_stripped_no_pdb_type_inference_vs_source_ground_truth",
+      "confidence": "CROSS_VALIDATED",
+      "assessment": "Without PDB, Ghidra recovers vtable pointer writes and indirect virtual dispatch calls via vtable slot offsets."
+    },
+    {
+      "arch": "x64",
+      "pdb_present": false,
+      "ground_truth_function": "SecureChannel::configure",
+      "ground_truth_signature": "int32_t __thiscall SecureChannel::configure(SecureChannel* this, uint16_t port, uint8_t mode)",
+      "ground_truth_aspects": {
+        "param_count": 3,
+        "param_widths_bits": [
+          64,
+          16,
+          8
+        ],
+        "return_bits": 32,
+        "calling_convention": "__thiscall/__fastcall"
+      },
+      "ghidra_matched_name": "FUN_140007640",
+      "ghidra_rva": "0x7640",
+      "ghidra_calling_convention": "__fastcall",
+      "ghidra_return_type": "int",
+      "ghidra_parameters": [
+        {
+          "name": "param_1",
+          "type": "longlong"
+        },
+        {
+          "name": "param_2",
+          "type": "ushort"
+        },
+        {
+          "name": "param_3",
+          "type": "byte"
+        }
+      ],
+      "ghidra_signature": "int FUN_140007640(longlong param_1, ushort param_2, byte param_3)",
+      "aspect_evaluations": [
+        {
+          "aspect": "calling_convention",
+          "expected": "__thiscall/__fastcall",
+          "observed": "__fastcall",
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_abi_recovery_vs_source"
+        },
+        {
+          "aspect": "parameter_count",
+          "expected": 3,
+          "observed": 3,
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_parameter_recovery_vs_source"
+        },
+        {
+          "aspect": "parameter_widths",
+          "expected_bits": [
+            64,
+            16,
+            8
+          ],
+          "observed_types": [
+            "longlong",
+            "ushort",
+            "byte"
+          ],
+          "status": "MATCH",
+          "confidence": "CROSS_VALIDATED",
+          "provenance": "ghidra_type_width_vs_source"
+        },
+        {
+          "aspect": "return_type_width",
+          "expected_bits": 32,
+          "observed": "int",
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_return_type_vs_source"
+        }
+      ],
+      "c_pseudocode_excerpt": "/* Ghidra approximation (LEVEL B pseudocode); not original source.\nAddress: 140007640 (RVA 0x7640); category: user_candidate.\nDecompiler warnings and undefined types are retained. */\n\n\nint FUN_140007640(longlong param_1,ushort param_2,byte param_3)\n\n{\n  *(ushort *)(param_1 + 8) = param_2;\n  *(byte *)(param_1 + 10) = param_3;\n  return (uint)param_2 + (uint)param_3;\n}\n\n",
+      "provenance": "ghidra_stripped_no_pdb_type_inference_vs_source_ground_truth",
+      "confidence": "CROSS_VALIDATED",
+      "assessment": "Without PDB, virtual override recovers 3 parameters (this pointer + 16-bit port + 8-bit mode) and 32-bit return."
+    },
+    {
+      "arch": "x86",
+      "pdb_present": false,
+      "ground_truth_function": "tc_inspect_packet",
+      "ground_truth_signature": "uint64_t __cdecl tc_inspect_packet(const TelemetryPacket* pkt, int32_t bias, uint8_t scale)",
+      "ground_truth_aspects": {
+        "param_count": 3,
+        "calling_convention": "__cdecl",
+        "return_bits": 64
+      },
+      "ghidra_matched_name": "tc_inspect_packet",
+      "ghidra_rva": "0x37ab",
+      "ghidra_calling_convention": "__cdecl",
+      "ghidra_return_type": "undefined8",
+      "ghidra_parameters": [
+        {
+          "name": "param_1",
+          "type": "int *"
+        },
+        {
+          "name": "param_2",
+          "type": "uint"
+        },
+        {
+          "name": "param_3",
+          "type": "byte"
+        }
+      ],
+      "ghidra_signature": "undefined8 tc_inspect_packet(int * param_1, uint param_2, byte param_3)",
+      "aspect_evaluations": [
+        {
+          "aspect": "calling_convention",
+          "expected": "__cdecl",
+          "observed": "__cdecl",
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_abi_recovery_vs_source"
+        },
+        {
+          "aspect": "parameter_count",
+          "expected": 3,
+          "observed": 3,
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_parameter_recovery_vs_source"
+        },
+        {
+          "aspect": "return_type_width",
+          "expected_bits": 64,
+          "observed": "undefined8",
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_return_type_vs_source"
+        }
+      ],
+      "c_pseudocode_excerpt": "/* Ghidra approximation (LEVEL B pseudocode); not original source.\nAddress: 004037ab (RVA 0x37ab); category: thunk.\nDecompiler warnings and undefined types are retained. */\n\n\nundefined8 __cdecl tc_inspect_packet(int *param_1,uint param_2,byte param_3)\n\n{\n  byte bVar1;\n  ushort uVar2;\n  int iVar3;\n  uint uVar4;\n  uint uVar5;\n  longlong lVar6;\n  \n                    /* 0x37ab  1  tc_inspect_packet */\n  if (param_1 == (int *)0x0) {\n    return 0;\n  }\n  bVar1 = *(byte *)(param_1 + 1);\n  uVar2 = *(ushort *)((int)param_1 + 5);\n  uVar4 = *(uint *)((int)param_1 + 7);\n  iVar3 = *param_1;\n  lVar6 = __allmul(uVar4 + param_2,\n                   ((int)uVar4 >> 0x1f) + ((int)param_2 >> 0x1f) + (uint)CARRY4(uVar4,param_2),\n                   (uint)param_3,0);\n  lVar6 = lVar6 + (ulonglong)((uint)uVar2 + (uint)bVar1 + iVar3);\n  uVar4 = (uint)lVar6;\n  uVar5 = uVar4 + *(uint *)((int)param_1 + 0x1b);\n  return CONCAT44((int)((ulonglong)lVar6 >> 0x20) +\n                  (uint)CARRY4(uVar4,*(uint *)((int)par",
+      "provenance": "ghidra_stripped_no_pdb_type_inference_vs_source_ground_truth",
+      "confidence": "CROSS_VALIDATED",
+      "assessment": "Without PDB on x86, Ghidra recovers 3 parameters, __cdecl convention, and 64-bit EDX:EAX return CONCAT44."
+    },
+    {
+      "arch": "x86",
+      "pdb_present": false,
+      "ground_truth_function": "tc_stdcall_fold",
+      "ground_truth_signature": "uint32_t __stdcall tc_stdcall_fold(uint16_t a, int16_t b, uint8_t c)",
+      "ground_truth_aspects": {
+        "param_count": 3,
+        "param_widths_bits": [
+          16,
+          16,
+          8
+        ],
+        "calling_convention": "__stdcall"
+      },
+      "ghidra_matched_name": "tc_stdcall_fold",
+      "ghidra_rva": "0x1d52",
+      "ghidra_calling_convention": "__stdcall",
+      "ghidra_return_type": "uint",
+      "ghidra_parameters": [
+        {
+          "name": "param_1",
+          "type": "ushort"
+        },
+        {
+          "name": "param_2",
+          "type": "short"
+        },
+        {
+          "name": "param_3",
+          "type": "byte"
+        }
+      ],
+      "ghidra_signature": "uint tc_stdcall_fold(ushort param_1, short param_2, byte param_3)",
+      "aspect_evaluations": [
+        {
+          "aspect": "calling_convention",
+          "expected": "__stdcall",
+          "observed": "__stdcall",
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_abi_recovery_vs_source"
+        },
+        {
+          "aspect": "parameter_count",
+          "expected": 3,
+          "observed": 3,
+          "status": "MATCH",
+          "confidence": "DIRECTLY_VERIFIED",
+          "provenance": "ghidra_parameter_recovery_vs_source"
+        },
+        {
+          "aspect": "parameter_widths",
+          "expected_bits": [
+            16,
+            16,
+            8
+          ],
+          "observed_types": [
+            "ushort",
+            "short",
+            "byte"
+          ],
+          "status": "MATCH",
+          "confidence": "CROSS_VALIDATED",
+          "provenance": "ghidra_type_width_vs_source"
+        }
+      ],
+      "c_pseudocode_excerpt": "/* Ghidra approximation (LEVEL B pseudocode); not original source.\nAddress: 00401d52 (RVA 0x1d52); category: export_or_entry.\nDecompiler warnings and undefined types are retained. */\n\n\n/* __stdcall tc_stdcall_fold,12 */\n\nuint tc_stdcall_fold(ushort param_1,short param_2,byte param_3)\n\n{\n                    /* 0x1d52  2  _tc_stdcall_fold@12 */\n  return (int)param_2 * (uint)param_3 ^ (uint)param_1 << 8;\n}\n\n",
+      "provenance": "ghidra_stripped_no_pdb_type_inference_vs_source_ground_truth",
+      "confidence": "CROSS_VALIDATED",
+      "assessment": "Without PDB, ret 0xc enables accurate __stdcall recovery and sub-word cast widths."
+    }
+  ]
+}

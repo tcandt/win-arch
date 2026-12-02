@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-02T07:37:56.932773+00:00",
+  "returncode": 0,
+  "total_discovered": 93,
+  "total_executed": 93,
+  "passed": 93,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 91.233,
+  "ok": true
+}

@@ -1,0 +1,29 @@
+{
+  "source": "SANDBOX_DEEP_ANALYSIS_REPORT.json",
+  "guest_artifact_manifest_path": "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-gm_7uvxm\\evidence\\artifact_manifest.json",
+  "guest_report_json": "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-gm_7uvxm\\analysis_report.json",
+  "guest_report_markdown": "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\native_core_msvc_x64_release-7d03b95cd9a07864\\auto_analyze_deep-gm_7uvxm\\analysis_report.md",
+  "guest_evidence_db": "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\evidence.sqlite",
+  "deep_run_id": "auto_analyze_deep-gm_7uvxm",
+  "deep_status": "SUCCESS",
+  "cross_validation_summary": null,
+  "ghidra_full_decompile_coverage": {
+    "mode": "full",
+    "total_discovered": 590,
+    "external_functions": 0,
+    "thunk_functions": 8,
+    "total_eligible": 590,
+    "total_attempted": 590,
+    "total_decompiled": 590,
+    "total_resumed_from_checkpoint": 0,
+    "total_failed": 0,
+    "total_timeout": 0,
+    "total_skipped_by_policy": 0,
+    "total_not_attempted": 0,
+    "inventory_coverage": 1.0,
+    "decompilation_coverage_of_eligible": 1.0,
+    "decompilation_coverage_of_attempted": 1.0,
+    "stop_reason": "inventory_exhausted"
+  },
+  "note": "Manifest generated and validated inside isolated guest workspace during wa_auto_analyze(deep)."
+}

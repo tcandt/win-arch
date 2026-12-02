@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-02T07:52:44.621573+00:00",
+  "current_head": "8bc799586e0f98ffc52c1d3181a42ea94fb71f1f",
+  "current_branch": "feat/win-arch-3.1",
+  "reported_commit_in_acceptance_json": "df3eb0e81251efed8330c965ecf346871ae5580c",
+  "commit_drift_detected": true,
+  "commits_since_reported_acceptance": [
+    "8bc7995 test(mcp): assert 8 workflow skills in protocol tests and ignore dist-v3.1",
+    "96b4593 docs(verification): release Win-Arch 3.1.0 RC with verified acceptance artifacts, changelog, and updated docs"
+  ],
+  "portable_exe_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+  "portable_exe_sha_matches_report": true,
+  "portable_exe_built_before_final_commit": true,
+  "note": "Commit 96b4593 and 8bc7995 landed after generate_final_v31_delivery.py ran at df3eb0e; RC closure must re-verify on the final RC commit."
+}

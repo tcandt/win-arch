@@ -1,0 +1,409 @@
+{
+  "generated_at": "2026-12-02T10:33:38.181100+00:00",
+  "fixtures": {
+    "pe64_class_hierarchy_rtti_on": {
+      "total_vftables_recovered": 8,
+      "user_class_vftables": [
+        {
+          "class": "NetworkWorker",
+          "vftable_rva": "0x16318",
+          "method_count": 1,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x1400010a0",
+              "rva": "0x10a0"
+            }
+          ]
+        },
+        {
+          "class": "NetworkWorker",
+          "vftable_rva": "0x16328",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x140001010",
+              "rva": "0x1010"
+            },
+            {
+              "index": 1,
+              "va": "0x140001090",
+              "rva": "0x1090"
+            }
+          ]
+        },
+        {
+          "class": "NetworkWorker",
+          "vftable_rva": "0x16340",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x140001000",
+              "rva": "0x1000"
+            },
+            {
+              "index": 1,
+              "va": "0x1400010bc",
+              "rva": "0x10bc"
+            }
+          ]
+        },
+        {
+          "class": "StorageWorker",
+          "vftable_rva": "0x16360",
+          "method_count": 1,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x1400010b0",
+              "rva": "0x10b0"
+            }
+          ]
+        },
+        {
+          "class": "StorageWorker",
+          "vftable_rva": "0x16370",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x14000101c",
+              "rva": "0x101c"
+            },
+            {
+              "index": 1,
+              "va": "0x1400010d8",
+              "rva": "0x10d8"
+            }
+          ]
+        }
+      ]
+    },
+    "pe64_class_hierarchy_rtti_off": {
+      "total_vftables_recovered": 3,
+      "user_class_vftables": []
+    },
+    "native_core_msvc_x64_release": {
+      "total_vftables_recovered": 8,
+      "user_class_vftables": [
+        {
+          "class": "CryptoEngine",
+          "vftable_rva": "0x193a8",
+          "method_count": 3,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x1400011d0",
+              "rva": "0x11d0"
+            },
+            {
+              "index": 1,
+              "va": "0x1400012f0",
+              "rva": "0x12f0"
+            },
+            {
+              "index": 2,
+              "va": "0x140001340",
+              "rva": "0x1340"
+            }
+          ]
+        },
+        {
+          "class": "CryptoEngine",
+          "vftable_rva": "0x193c8",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x1400011c4",
+              "rva": "0x11c4"
+            },
+            {
+              "index": 1,
+              "va": "0x1400012c0",
+              "rva": "0x12c0"
+            }
+          ]
+        }
+      ]
+    },
+    "native_core_msvc_x86_release": {
+      "total_vftables_recovered": 8,
+      "user_class_vftables": [
+        {
+          "class": "CryptoEngine",
+          "vftable_rva": "0x4151d0",
+          "method_count": 3,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x401180",
+              "rva": "0x1180"
+            },
+            {
+              "index": 1,
+              "va": "0x401260",
+              "rva": "0x1260"
+            },
+            {
+              "index": 2,
+              "va": "0x4012a0",
+              "rva": "0x12a0"
+            }
+          ]
+        },
+        {
+          "class": "CryptoEngine",
+          "vftable_rva": "0x4151e0",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x401171",
+              "rva": "0x1171"
+            },
+            {
+              "index": 1,
+              "va": "0x401230",
+              "rva": "0x1230"
+            }
+          ]
+        }
+      ]
+    },
+    "type_class_bench_msvc_x64_rtti_on": {
+      "total_vftables_recovered": 16,
+      "user_class_vftables": [
+        {
+          "class": "BasePipeline",
+          "vftable_rva": "0x95f68",
+          "method_count": 1,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x14000333c",
+              "rva": "0x333c"
+            }
+          ]
+        },
+        {
+          "class": "BasePipeline",
+          "vftable_rva": "0x95f80",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x140003f85",
+              "rva": "0x3f85"
+            },
+            {
+              "index": 1,
+              "va": "0x14000333c",
+              "rva": "0x333c"
+            }
+          ]
+        },
+        {
+          "class": "IConfigurable",
+          "vftable_rva": "0x95f48",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x1400016f9",
+              "rva": "0x16f9"
+            },
+            {
+              "index": 1,
+              "va": "0x14000333c",
+              "rva": "0x333c"
+            }
+          ]
+        },
+        {
+          "class": "IStreamNode",
+          "vftable_rva": "0x95f28",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x140003274",
+              "rva": "0x3274"
+            },
+            {
+              "index": 1,
+              "va": "0x14000333c",
+              "rva": "0x333c"
+            }
+          ]
+        },
+        {
+          "class": "SecureChannel",
+          "vftable_rva": "0x95fa0",
+          "method_count": 1,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x1400016d6",
+              "rva": "0x16d6"
+            }
+          ]
+        },
+        {
+          "class": "SecureChannel",
+          "vftable_rva": "0x95fb8",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x140001ae1",
+              "rva": "0x1ae1"
+            },
+            {
+              "index": 1,
+              "va": "0x1400031d4",
+              "rva": "0x31d4"
+            }
+          ]
+        },
+        {
+          "class": "SecureChannel",
+          "vftable_rva": "0x95fd8",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x140003297",
+              "rva": "0x3297"
+            },
+            {
+              "index": 1,
+              "va": "0x140001389",
+              "rva": "0x1389"
+            }
+          ]
+        }
+      ]
+    },
+    "type_class_bench_msvc_x64_rtti_off": {
+      "total_vftables_recovered": 9,
+      "user_class_vftables": []
+    },
+    "type_class_bench_msvc_x86_rtti_on": {
+      "total_vftables_recovered": 16,
+      "user_class_vftables": [
+        {
+          "class": "BasePipeline",
+          "vftable_rva": "0x479e74",
+          "method_count": 1,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x403940",
+              "rva": "0x3940"
+            }
+          ]
+        },
+        {
+          "class": "BasePipeline",
+          "vftable_rva": "0x479e80",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x402abd",
+              "rva": "0x2abd"
+            },
+            {
+              "index": 1,
+              "va": "0x403940",
+              "rva": "0x3940"
+            }
+          ]
+        },
+        {
+          "class": "IConfigurable",
+          "vftable_rva": "0x479e64",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x403f85",
+              "rva": "0x3f85"
+            },
+            {
+              "index": 1,
+              "va": "0x403940",
+              "rva": "0x3940"
+            }
+          ]
+        },
+        {
+          "class": "IStreamNode",
+          "vftable_rva": "0x479e54",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x402b80",
+              "rva": "0x2b80"
+            },
+            {
+              "index": 1,
+              "va": "0x403940",
+              "rva": "0x3940"
+            }
+          ]
+        },
+        {
+          "class": "SecureChannel",
+          "vftable_rva": "0x479e90",
+          "method_count": 1,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x401c30",
+              "rva": "0x1c30"
+            }
+          ]
+        },
+        {
+          "class": "SecureChannel",
+          "vftable_rva": "0x479e9c",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x4040bb",
+              "rva": "0x40bb"
+            },
+            {
+              "index": 1,
+              "va": "0x403445",
+              "rva": "0x3445"
+            }
+          ]
+        },
+        {
+          "class": "SecureChannel",
+          "vftable_rva": "0x479eac",
+          "method_count": 2,
+          "methods": [
+            {
+              "index": 0,
+              "va": "0x402d60",
+              "rva": "0x2d60"
+            },
+            {
+              "index": 1,
+              "va": "0x4029c3",
+              "rva": "0x29c3"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
