@@ -69,9 +69,10 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
     async def test_all_tools_prompts_and_resources(self):
         async with Client(create_server()) as client:
             tools = await client.list_tools()
-            self.assertEqual(len(tools), 28)
+            self.assertEqual(len(tools), 30)
             self.assertEqual({tool.name for tool in tools}, {
-                "wa_get_server_info", "wa_auto_analyze", "wa_inspect_pe", "wa_inspect_binary",
+                "wa_get_server_info", "wa_engine_registry", "wa_query_evidence",
+                "wa_auto_analyze", "wa_inspect_pe", "wa_inspect_binary",
                 "wa_yara_scan", "wa_extract_strings", "wa_capa_analyze", "wa_extract_resources",
                 "wa_disassemble", "wa_analyze_cpp_classes", "wa_rizin_analyze",
                 "wa_ghidra_query", "wa_ghidra_export_c", "wa_retdec_decompile",
@@ -162,7 +163,7 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
             try:
                 await asyncio.to_thread(wait_listening, process, port)
                 async with Client(SSETransport(f"http://127.0.0.1:{port}/sse")) as client:
-                    self.assertEqual(len(await client.list_tools()), 28)
+                    self.assertEqual(len(await client.list_tools()), 30)
                     self.assertEqual((await client.call_tool("wa_get_server_info")).data["version"],
                                      __version__)
             finally:
@@ -207,7 +208,7 @@ class StdioTests(unittest.TestCase):
                 self.assertIn(__email__, initialized["instructions"])
                 process.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n')
                 process.stdin.flush()
-                self.assertEqual(len(request("tools/list", {}, 2)["tools"]), 28)
+                self.assertEqual(len(request("tools/list", {}, 2)["tools"]), 30)
                 self.assertEqual(len(request("prompts/list", {}, 3)["prompts"]), 7)
                 self.assertEqual(len(request("resources/list", {}, 4)["resources"]), 7)
                 call = request("tools/call", {"name": "wa_get_server_info", "arguments": {}}, 5)

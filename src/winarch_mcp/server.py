@@ -33,6 +33,8 @@ from .adapters.vmp_unpack import vmp_unpack
 from .adapters.x64dbg import x64dbg_bridge
 from .adapters.yara_scanner import yara_scan
 from .config import AppConfig, load_config
+from .engine_registry import EngineRegistry
+from .evidence_db import EvidenceDatabase
 from .orchestrator import auto_analyze
 from .setup_tools import check_tools
 from .skill_loader import register_skills
@@ -60,12 +62,52 @@ def create_server(config: AppConfig | None = None) -> Any:
     @mcp.tool(name="wa_get_server_info", annotations={"readOnlyHint": True})
     def wa_get_server_info() -> dict[str, Any]:
         """Return version, author, license, config paths and full multi-engine readiness."""
+        reg = EngineRegistry(app_config)
         return {
             "ok": True, "name": __title__, "description": __description__,
             "version": __version__, "author": __author__, "email": __email__,
             "license": __license__, "server_ready": True, "tools": check_tools(app_config),
+            "engine_registry_summary": reg.capability_matrix(live_probe=False),
             "root": str(app_config.root), "workspace": str(workspace.root),
         }
+
+    @mcp.tool(name="wa_engine_registry", annotations={"readOnlyHint": True})
+    async def wa_engine_registry(
+        action: Literal["list", "health", "capabilities", "get"] = "capabilities",
+        engine_id: str | None = None,
+        live_probe: bool = False,
+    ) -> dict[str, Any]:
+        """Inspect Win-Arch Unified Engine Registry, capabilities, and 6-level live health probes."""
+        reg = EngineRegistry(app_config)
+        if action == "get":
+            if not engine_id:
+                return {"ok": False, "error": {"code": "invalid_argument", "message": "engine_id is required for action='get'."}}
+            entry = await anyio.to_thread.run_sync(partial(reg.get_engine, engine_id, live_probe=live_probe))
+            if entry is None:
+                return {"ok": False, "error": {"code": "not_found", "message": f"Unknown engine_id '{engine_id}'."}}
+            return {"ok": True, "engine": entry}
+        if action == "health":
+            return {"ok": True, **(await anyio.to_thread.run_sync(partial(reg.health_summary, live_probe=True)))}
+        if action == "list":
+            engines = await anyio.to_thread.run_sync(partial(reg.list_engines, live_probe=live_probe))
+            return {"ok": True, "total": len(engines), "engines": engines}
+        return {"ok": True, **(await anyio.to_thread.run_sync(partial(reg.capability_matrix, live_probe=live_probe)))}
+
+    @mcp.tool(name="wa_query_evidence", annotations={"readOnlyHint": True})
+    async def wa_query_evidence(
+        entity: Literal["binaries", "runs", "engines", "sections", "imports", "exports",
+                        "functions", "classes", "vtables", "resources", "artifacts", "discrepancies"] = "runs",
+        binary_sha256: str | None = None,
+        run_id: str | None = None,
+        search: str = "",
+        offset: int = 0,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        """Query the unified SQLite Evidence Database (functions, classes, vtables, artifacts, discrepancies)."""
+        db = EvidenceDatabase(app_config.workspace_dir / "evidence.sqlite")
+        return await anyio.to_thread.run_sync(partial(
+            db.query, entity, binary_sha256=binary_sha256, run_id=run_id,
+            search=search, offset=offset, limit=limit))
 
     # --- Autonomous Multi-Engine Orchestrator ---
 
