@@ -1,0 +1,94 @@
+﻿{
+    "ok":  true,
+    "available":  true,
+    "completed":  true,
+    "steps":  4,
+    "stop_reason":  "range_end",
+    "error":  null,
+    "target":  "C:\\WinArchFixtures\\native_core_msvc_x64_release.exe",
+    "sha256":  "7d03b95cd9a078643ddecf70bd91e15136435cc54519905383961e41b9808bbf",
+    "architecture":  "x64",
+    "image_base":  "0x140000000",
+    "start_rva":  "0x1620",
+    "end_rva":  "0x162e",
+    "registers":  {
+                      "rax":  "0xd2d09372",
+                      "rbx":  "0x0",
+                      "rcx":  "0x5a5a123e",
+                      "rdx":  "0x10",
+                      "rsi":  "0x0",
+                      "rdi":  "0x0",
+                      "rsp":  "0x700000ff00",
+                      "rbp":  "0x0",
+                      "r8":  "0x0",
+                      "r9":  "0x0",
+                      "r10":  "0x0",
+                      "r11":  "0x0",
+                      "r12":  "0x0",
+                      "r13":  "0x0",
+                      "r14":  "0x0",
+                      "r15":  "0x0"
+                  },
+    "read_back":  [
+
+                  ],
+    "windows_environment":  {
+                                "enabled":  true,
+                                "semantics":  "synthetic; not a Windows loader",
+                                "teb":  "0x7ffde000",
+                                "peb":  "0x7ffdf000",
+                                "segment":  "gs",
+                                "peb_state":  "zero-filled synthetic memory; fields not validated"
+                            },
+    "execution_scope":  "slice",
+    "execution_trace":  [
+
+                        ],
+    "executed_blocks":  [
+
+                        ],
+    "last_memory_writes":  [
+
+                           ],
+    "last_register_changes":  [
+
+                              ],
+    "trace_counts":  {
+                         "memory_writes":  0,
+                         "register_changes":  0
+                     },
+    "cpu_model_assumptions":  [
+
+                              ],
+    "trace_truncated":  false,
+    "final_pc":  "0x14000162e",
+    "disassembly":  [
+                        {
+                            "address":  "0x140001620",
+                            "mnemonic":  "xor",
+                            "op_str":  "ecx, 0x5a5a1234"
+                        },
+                        {
+                            "address":  "0x140001626",
+                            "mnemonic":  "lea",
+                            "op_str":  "eax, [rdx + rdx*2]"
+                        },
+                        {
+                            "address":  "0x140001629",
+                            "mnemonic":  "add",
+                            "op_str":  "eax, ecx"
+                        },
+                        {
+                            "address":  "0x14000162b",
+                            "mnemonic":  "ror",
+                            "op_str":  "eax, 0x1d"
+                        }
+                    ],
+    "limitations":  [
+                        "Synthetic TIB/PEB only; OS, APIs, TLS, relocations and loader are not modeled.",
+                        "Unknown calls are never silently skipped or assigned invented return values.",
+                        "Execution is bounded to the selected slice or executable module sections."
+                    ],
+    "backend":  "isolated_unicorn_worker",
+    "run_dir":  "C:\\SandboxRun\\WinArch-3.1.0-Windows-x64-Portable\\workspace\\emulation\\slice-4wkf9jey"
+}

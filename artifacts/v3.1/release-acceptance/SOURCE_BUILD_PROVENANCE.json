@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-12-02T11:25:02.368303+00:00",
+  "branch": "feat/win-arch-3.1",
+  "head_commit": "d3237f8097c6279e2ad4c0a08bd5550d806974c2",
+  "verified_build_commit": "5b3c6c827ed16b34940c163d05cba900d8e358fa",
+  "diff_build_to_head": {
+    "range": "5b3c6c8..HEAD",
+    "changed_file_count": 31,
+    "changed_files": [
+      "M\tartifacts/v3.1/final-quality-gate/APPLICATION_ARCHITECTURE.md",
+      "M\tartifacts/v3.1/final-quality-gate/ARTIFACT_INTEGRITY_CHECK.json",
+      "M\tartifacts/v3.1/final-quality-gate/CFG_CROSSCHECK.json",
+      "M\tartifacts/v3.1/final-quality-gate/CLASS_GRAPH_VALIDATION.json",
+      "M\tartifacts/v3.1/final-quality-gate/CROSS_VALIDATION_COVERAGE.json",
+      "M\tartifacts/v3.1/final-quality-gate/DISAGREEMENT_CLASSIFICATION.json",
+      "M\tartifacts/v3.1/final-quality-gate/FINAL_QUALITY_GATE.json",
+      "M\tartifacts/v3.1/final-quality-gate/FINAL_QUALITY_GATE.md",
+      "M\tartifacts/v3.1/final-quality-gate/FULL_INSTRUCTION_CROSSCHECK.json",
+      "M\tartifacts/v3.1/final-quality-gate/FUNCTION_MISS_ROOT_CAUSE.json",
+      "M\tartifacts/v3.1/final-quality-gate/FUNCTION_RANGE_CROSSCHECK.json",
+      "M\tartifacts/v3.1/final-quality-gate/GUI_CALLBACK_GRAPH.json",
+      "M\tartifacts/v3.1/final-quality-gate/GUI_EVENT_HANDLER_MAP.json",
+      "M\tartifacts/v3.1/final-quality-gate/INHERITANCE_EDGE_RECONCILIATION.json",
+      "M\tartifacts/v3.1/final-quality-gate/LIVE_FORMAT_AND_CLEAN_ENV_VERIFICATION.json",
+      "M\tartifacts/v3.1/final-quality-gate/PORTABLE_REBUILD_PROVENANCE.json",
+      "M\tartifacts/v3.1/final-quality-gate/PORTABLE_UNIQUE_TOOL_MATRIX.json",
+      "M\tartifacts/v3.1/final-quality-gate/RECONSTRUCTED_BUILD_RESULTS.json",
+      "M\tartifacts/v3.1/final-quality-gate/REPORT_CONSISTENCY_AUDIT.json",
+      "M\tartifacts/v3.1/final-quality-gate/REPORT_GENERATOR_REGRESSION.log",
+      "M\tartifacts/v3.1/final-quality-gate/SECONDARY_DECOMPILER_DECISION.json",
+      "M\tartifacts/v3.1/final-quality-gate/SEMANTIC_VALIDATION_RESULTS.json",
+      "M\tartifacts/v3.1/final-quality-gate/SHA256SUMS.txt",
+      "M\tartifacts/v3.1/final-quality-gate/SOURCE_BUILD_PROVENANCE.json",
+      "M\tartifacts/v3.1/final-quality-gate/TEST_EXIT_CODE_EVIDENCE.json",
+      "M\tartifacts/v3.1/final-quality-gate/TEST_RAW.log",
+      "M\tartifacts/v3.1/final-quality-gate/TYPE_RECOVERY_ACCURACY.json",
+      "M\tartifacts/v3.1/final-quality-gate/VTABLE_VALIDATION.json",
+      "A\tartifacts/v3.1/final-quality-gate/fq07_reconstructed_c/ghidra_mechanically_adapted.obj",
+      "M\tartifacts/v3.1/final-quality-gate/fq07_reconstructed_c/reconstructed_semantic_x64.dll",
+      "M\tartifacts/v3.1/final-quality-gate/fq07_reconstructed_c/reconstructed_semantic_x64.exp"
+    ],
+    "source_test_config_build_changes": [],
+    "doc_or_artifact_only": true,
+    "rebuild_required": false
+  },
+  "binaries": {
+    "portable_mcp_exe": {
+      "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\winarch-mcp.exe",
+      "size_bytes": 116913711,
+      "sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf"
+    },
+    "isolated_emulator_worker": {
+      "path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\tools\\winarch-emulator.exe",
+      "size_bytes": 29972705,
+      "sha256": "9c32ed8a1f115087f90a1b13f48d29abb9e855f871af3453b830b0e6009ff1ed"
+    }
+  },
+  "fq_prov_matches_exe_sha256": true
+}

@@ -1,0 +1,37 @@
+﻿WinArch Windows Sandbox Clean-Environment Log
+[2026-12-02 18:48:57] Collecting clean Windows Sandbox environment facts...
+[2026-12-02 18:49:11] ReadOnly --version rc=0 out=WinArch-MCP 3.1.0
+Author: tcandt <tinhyt2018@gmail.com>
+License: MIT
+[2026-12-02 18:49:18] ReadOnly check rc=0 len=6839
+[2026-12-02 18:49:18] Extracting portable ZIP to C:\SandboxRun ...
+[2026-12-02 18:49:20] ZIP extraction SHA256SUMS verified: ok=23 bad=0
+[2026-12-02 18:49:24] Extracted check rc=0 len=7907
+[2026-12-02 18:49:24] Starting MCP server via stdio JSON-RPC...
+[2026-12-02 18:49:28] MCP initialize ok; tools/list count=30
+[2026-12-02 18:49:28] CALL [10] wa_get_server_info (core_operational): ok=True isErr=False err= (0.075s)
+[2026-12-02 18:49:28] CALL [11] wa_engine_registry (core_operational): ok=True isErr=False err= (0.048s)
+[2026-12-02 18:49:33] CALL [12] wa_inspect_pe (unicode_and_spaces_path): ok=True isErr=False err= (5.026s)
+[2026-12-02 18:49:33] CALL [13] wa_inspect_binary (independent_structural_lief_pe64): ok=True isErr=False err= (0.076s)
+[2026-12-02 18:49:33] CALL [14] wa_inspect_binary (independent_structural_lief_elf64): ok=True isErr=False err= (0.047s)
+[2026-12-02 18:49:33] CALL [15] wa_yara_scan (core_operational): ok=True isErr=False err= (0.104s)
+[2026-12-02 18:49:34] CALL [16] wa_extract_strings (core_operational): ok=True isErr=False err= (0.06s)
+[2026-12-02 18:49:34] CALL [17] wa_extract_resources (resource_extraction_unicode): ok=True isErr=False err= (0.167s)
+[2026-12-02 18:49:34] CALL [18] wa_disassemble (core_operational_capstone): ok=True isErr=False err= (0.144s)
+[2026-12-02 18:49:34] CALL [19] wa_analyze_cpp_classes (pe32_rtti): ok=True isErr=False err= (0.345s)
+[2026-12-02 18:49:34] CALL [20] wa_analyze_cpp_classes (pe64_rtti): ok=True isErr=False err= (0.24s)
+[2026-12-02 18:49:36] CALL [21] wa_rizin_analyze (core_operational_rizin): ok=True isErr=False err= (1.414s)
+[2026-12-02 18:50:40] CALL [22] wa_capa_analyze (core_operational_capa): ok=True isErr=False err= (64.383s)
+[2026-12-02 18:52:27] CALL [23] wa_ghidra_query (core_operational_ghidra_query): ok=True isErr=False err= (106.962s)
+[2026-12-02 18:54:27] CALL [24] wa_ghidra_export_c (ghidra_headless_full_decompilation): ok=True isErr=False err= (119.951s)
+[2026-12-02 18:55:25] CALL [25] wa_pcode_z3_simplify (core_operational_pcode_z3): ok=True isErr=False err= (58.197s)
+[2026-12-02 18:55:27] CALL [26] wa_emulate_slice (unicorn_worker_owned_fixture): ok=True isErr=False err= (2.073s)
+[2026-12-02 18:55:33] CALL [27] wa_auto_analyze (fast_unicode): ok=True isErr=False err= (5.533s)
+[2026-12-02 18:56:50] CALL [28] wa_auto_analyze (standard): ok=True isErr=False err= (76.796s)
+[2026-12-02 18:59:52] CALL [29] wa_auto_analyze (deep_ghidra_pe64): ok=True isErr=False err= (182.19s)
+[2026-12-02 18:59:52] CALL [30] wa_query_evidence (sqlite_evidence_query_runs): ok=True isErr=False err= (0.038s)
+[2026-12-02 18:59:52] CALL [31] wa_query_evidence (sqlite_evidence_query_classes): ok=True isErr=False err= (0.037s)
+[2026-12-02 18:59:52] CALL [32] wa_inspect_pe (structured_error_invalid_target): ok=False isErr=False err=invalid_target (0.033s)
+[2026-12-02 18:59:52] CALL [33] wa_retdec_decompile (missing_optional_provider): ok=False isErr=False err=tool_missing (0.036s)
+[2026-12-02 18:59:52] CALL [34] wa_symbolic_analyze (source_mode_only_provider): ok=False isErr=False err=dependency_missing (0.041s)
+[2026-12-02 18:59:53] Sandbox acceptance finished successfully!

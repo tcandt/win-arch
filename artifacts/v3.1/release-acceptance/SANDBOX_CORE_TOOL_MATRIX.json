@@ -1,0 +1,258 @@
+﻿{
+    "generated_at_utc":  "2026-12-02T11:59:53.6043293Z",
+    "tools_listed_count":  30,
+    "sqlite_evidence_db_created":  true,
+    "sqlite_evidence_db_size":  602112,
+    "call_records":  [
+                         {
+                             "id":  10,
+                             "tool":  "wa_get_server_info",
+                             "mode":  "core_operational",
+                             "duration_seconds":  0.075,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  11,
+                             "tool":  "wa_engine_registry",
+                             "mode":  "core_operational",
+                             "duration_seconds":  0.048,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  12,
+                             "tool":  "wa_inspect_pe",
+                             "mode":  "unicode_and_spaces_path",
+                             "duration_seconds":  5.026,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  13,
+                             "tool":  "wa_inspect_binary",
+                             "mode":  "independent_structural_lief_pe64",
+                             "duration_seconds":  0.076,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  14,
+                             "tool":  "wa_inspect_binary",
+                             "mode":  "independent_structural_lief_elf64",
+                             "duration_seconds":  0.047,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  15,
+                             "tool":  "wa_yara_scan",
+                             "mode":  "core_operational",
+                             "duration_seconds":  0.104,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  16,
+                             "tool":  "wa_extract_strings",
+                             "mode":  "core_operational",
+                             "duration_seconds":  0.06,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  17,
+                             "tool":  "wa_extract_resources",
+                             "mode":  "resource_extraction_unicode",
+                             "duration_seconds":  0.167,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  18,
+                             "tool":  "wa_disassemble",
+                             "mode":  "core_operational_capstone",
+                             "duration_seconds":  0.144,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  "SUCCESS"
+                         },
+                         {
+                             "id":  19,
+                             "tool":  "wa_analyze_cpp_classes",
+                             "mode":  "pe32_rtti",
+                             "duration_seconds":  0.345,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  "SUCCESS"
+                         },
+                         {
+                             "id":  20,
+                             "tool":  "wa_analyze_cpp_classes",
+                             "mode":  "pe64_rtti",
+                             "duration_seconds":  0.24,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  "SUCCESS"
+                         },
+                         {
+                             "id":  21,
+                             "tool":  "wa_rizin_analyze",
+                             "mode":  "core_operational_rizin",
+                             "duration_seconds":  1.414,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  "SUCCESS"
+                         },
+                         {
+                             "id":  22,
+                             "tool":  "wa_capa_analyze",
+                             "mode":  "core_operational_capa",
+                             "duration_seconds":  64.383,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  23,
+                             "tool":  "wa_ghidra_query",
+                             "mode":  "core_operational_ghidra_query",
+                             "duration_seconds":  106.962,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  24,
+                             "tool":  "wa_ghidra_export_c",
+                             "mode":  "ghidra_headless_full_decompilation",
+                             "duration_seconds":  119.951,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  "SUCCESS"
+                         },
+                         {
+                             "id":  25,
+                             "tool":  "wa_pcode_z3_simplify",
+                             "mode":  "core_operational_pcode_z3",
+                             "duration_seconds":  58.197,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  26,
+                             "tool":  "wa_emulate_slice",
+                             "mode":  "unicorn_worker_owned_fixture",
+                             "duration_seconds":  2.073,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  27,
+                             "tool":  "wa_auto_analyze",
+                             "mode":  "fast_unicode",
+                             "duration_seconds":  5.533,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  "SUCCESS"
+                         },
+                         {
+                             "id":  28,
+                             "tool":  "wa_auto_analyze",
+                             "mode":  "standard",
+                             "duration_seconds":  76.796,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  "SUCCESS"
+                         },
+                         {
+                             "id":  29,
+                             "tool":  "wa_auto_analyze",
+                             "mode":  "deep_ghidra_pe64",
+                             "duration_seconds":  182.19,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  "SUCCESS"
+                         },
+                         {
+                             "id":  30,
+                             "tool":  "wa_query_evidence",
+                             "mode":  "sqlite_evidence_query_runs",
+                             "duration_seconds":  0.038,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  31,
+                             "tool":  "wa_query_evidence",
+                             "mode":  "sqlite_evidence_query_classes",
+                             "duration_seconds":  0.037,
+                             "mcp_is_error":  false,
+                             "ok":  true,
+                             "error_code":  null,
+                             "status_field":  null
+                         },
+                         {
+                             "id":  32,
+                             "tool":  "wa_inspect_pe",
+                             "mode":  "structured_error_invalid_target",
+                             "duration_seconds":  0.033,
+                             "mcp_is_error":  false,
+                             "ok":  false,
+                             "error_code":  "invalid_target",
+                             "status_field":  null
+                         },
+                         {
+                             "id":  33,
+                             "tool":  "wa_retdec_decompile",
+                             "mode":  "missing_optional_provider",
+                             "duration_seconds":  0.036,
+                             "mcp_is_error":  false,
+                             "ok":  false,
+                             "error_code":  "tool_missing",
+                             "status_field":  "UNAVAILABLE"
+                         },
+                         {
+                             "id":  34,
+                             "tool":  "wa_symbolic_analyze",
+                             "mode":  "source_mode_only_provider",
+                             "duration_seconds":  0.041,
+                             "mcp_is_error":  false,
+                             "ok":  false,
+                             "error_code":  "dependency_missing",
+                             "status_field":  null
+                         }
+                     ]
+}

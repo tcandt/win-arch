@@ -1,0 +1,140 @@
+{
+  "generated_at": "2026-12-02T11:26:07.322759+00:00",
+  "package_name": "WinArch-3.1.0-Windows-x64-Portable",
+  "zip_path": "C:\\Users\\TINH-NGUYEN\\Music\\mcp\\dist-v3.1\\WinArch-3.1.0-Windows-x64-Portable.zip",
+  "zip_size_bytes": 145555629,
+  "zip_sha256": "6cfe2a07abd7b60f0d6739136e810270b6a03e04754d14d3468701f5f9884145",
+  "package_type": "core_executable_plus_pinned_external_installers",
+  "fully_standalone_without_external_tools": false,
+  "standalone_bundled_capabilities": [
+    "wa_get_server_info",
+    "wa_engine_registry",
+    "wa_inspect_pe (pefile)",
+    "wa_inspect_binary (LIEF)",
+    "wa_yara_scan (YARA-X)",
+    "wa_extract_resources (pefile)",
+    "wa_disassemble (Capstone)",
+    "wa_analyze_cpp_classes (PE32/PE64 RTTI)",
+    "wa_emulate_slice (Unicorn worker)",
+    "wa_query_evidence (SQLite)"
+  ],
+  "external_engines_install_command": "powershell -ExecutionPolicy Bypass -File .\\scripts\\install_all_engines.ps1 -Suite All -UseLockfile",
+  "files_count": 24,
+  "files": [
+    {
+      "path": "config.yaml",
+      "size_bytes": 3397,
+      "sha256": "2fb0974ad89fe82a3c8c1154d6c8a84074c574788cef4afcd1a0e79538a70c59"
+    },
+    {
+      "path": "ENGINE_MANIFEST.json",
+      "size_bytes": 11631,
+      "sha256": "d4cb5ba02562379a9fbf6627148163b2a997ca53f679f0da67884f42197a3148"
+    },
+    {
+      "path": "engines.lock.json",
+      "size_bytes": 11997,
+      "sha256": "4b8649a5cb8b7588344d0db2e44963166e56f6fbbb73971ba8c74ee5639ed500"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1063,
+      "sha256": "9993b6e80ddd5296395e2e6ffc6b06e9e25a633ad859c58470940625e21c4730"
+    },
+    {
+      "path": "QUICKSTART.md",
+      "size_bytes": 2710,
+      "sha256": "3976238ce3217f683a149e22c19237f83a8456d41dfe3d9c861417b241760a76"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 7339,
+      "sha256": "4774ae69793eb5d3a80bdafa68aedc6926ca1bf21a31301041fca62a45572ace"
+    },
+    {
+      "path": "requirements.lock",
+      "size_bytes": 2043,
+      "sha256": "a7d76092de91b85792a506ddb92ed2490b784f2b5ff8dd101501494ebbeb7f78"
+    },
+    {
+      "path": "rules/winarch_default.yar",
+      "size_bytes": 4406,
+      "sha256": "8ad58c83a82283dc5657e6418decc577ab373d334b0c4f383cc86707d233e67a"
+    },
+    {
+      "path": "scripts/install_all_engines.ps1",
+      "size_bytes": 8261,
+      "sha256": "57d96cfbc558b287742ebc846d48983f274f7bcd6d1a4b9490a2ff06923e2173"
+    },
+    {
+      "path": "scripts/install_analysis_tools.ps1",
+      "size_bytes": 6337,
+      "sha256": "d3a9333b622c24e90c8f5c15c4e91934a90f58f51d30c2b385cedf909ffce6a0"
+    },
+    {
+      "path": "skills/01_binary_triage.md",
+      "size_bytes": 696,
+      "sha256": "74b52746e4bcb05b6ce700c91e856debc892606cc5c624d0509db8818f3d916c"
+    },
+    {
+      "path": "skills/02_architecture_blueprint.md",
+      "size_bytes": 647,
+      "sha256": "ce36160d68078bcaa55d91cd848be2a2e53c437ca8d8577106c545a0c60752bf"
+    },
+    {
+      "path": "skills/03_runtime_diagnostics.md",
+      "size_bytes": 657,
+      "sha256": "a063346ab76d79ee417e4354f5fd8f16941a3e230bcd419be87ed2dd54e46816"
+    },
+    {
+      "path": "skills/04_evidence_re_workflow.md",
+      "size_bytes": 1763,
+      "sha256": "50361b13bf05c44ba79824aa7c1db0c7f96f705e2ba9b52d177d995ea77f8072"
+    },
+    {
+      "path": "skills/04_full_reconstruction.md",
+      "size_bytes": 6740,
+      "sha256": "ec80348e86bf0d0b6420fb7db9d2c3a306f981bae871cbeb62a8dbc9d9e4a19c"
+    },
+    {
+      "path": "skills/05_vmp_pcode_z3.md",
+      "size_bytes": 3438,
+      "sha256": "dc7f22607de721728d621f1937e3d45804dd4f1f7fa1b34f003511f6fe2da722"
+    },
+    {
+      "path": "skills/06_autonomous_multi_engine.md",
+      "size_bytes": 2842,
+      "sha256": "ccec64eeb44201f62344c8d1818c8f29ff47b770b7393fe9cca9bb993a1f09fc"
+    },
+    {
+      "path": "skills/07_cross_validation_and_evidence.md",
+      "size_bytes": 2539,
+      "sha256": "c4ec8a9df1835470b5f28b5b5684cae431ac1cb8c32a45da123d4123d1ff85c2"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size_bytes": 2642,
+      "sha256": "66fccce6a9d173894f771bcc8ded4490a8795ef6c23ddf53c563eb57ef44d7ab"
+    },
+    {
+      "path": "tools/frida_scripts/360auto_boundary.js",
+      "size_bytes": 17752,
+      "sha256": "5489d01a394f342448c806bac75973f4764a4fc566f48c6d1248e1f43b8861dc"
+    },
+    {
+      "path": "tools/pyinstxtractor.py",
+      "size_bytes": 18415,
+      "sha256": "94e0b6c9d5151bbeefc7e7452e96e24b396c2dbfcb0348e5f12c4c0865fefe58"
+    },
+    {
+      "path": "tools/winarch-emulator.exe",
+      "size_bytes": 29972705,
+      "sha256": "9c32ed8a1f115087f90a1b13f48d29abb9e855f871af3453b830b0e6009ff1ed"
+    },
+    {
+      "path": "winarch-mcp.exe",
+      "size_bytes": 116913711,
+      "sha256": "e3ce67d8525b610c8387659bf8b115436e8df71374eed54eb5fd32c3262e46cf"
+    }
+  ]
+}
