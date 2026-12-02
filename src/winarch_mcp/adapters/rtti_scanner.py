@@ -197,9 +197,16 @@ def scan_rtti(image):
                         missing.append(hex(bcd))
                         continue
                     parent_td = image.word(bcd)
+                    _p_td, num_contained, mdisp, pdisp, vdisp, bcd_attrs = struct.unpack("<IIiiiI", image.read(bcd, 24))
                     bases.append({"type_descriptor_va": hex(parent_td),
+                                  "bcd_va": hex(bcd),
                                   "name": types.get(parent_td, {}).get("name"),
-                                  "contained_bases": image.word(bcd+4)})
+                                  "contained_bases": num_contained,
+                                  "mdisp": mdisp,
+                                  "pdisp": pdisp,
+                                  "vdisp": vdisp,
+                                  "is_virtual_base": pdisp >= 0,
+                                  "attributes": hex(bcd_attrs)})
                 locator = {"va": hex(col), "object_offset": displacement, "constructor_offset": ctor,
                            "hierarchy_va": hex(chd), "hierarchy_attributes": attrs,
                            "base_descriptors": bases, "unresolved_base_descriptors": missing}

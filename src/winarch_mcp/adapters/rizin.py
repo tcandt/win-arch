@@ -21,7 +21,7 @@ OPERATIONS = {
     "disasm": "aa;pdfj @ {address}",
     "disasm_n": "pdj 40 @ {address}",
     "xrefs": "aa;axtj @ {address}",
-    "cfg": "aa;agj @ {address}",
+    "cfg": "aa;afbj @ {address}",
 }
 
 
@@ -65,6 +65,12 @@ def rizin_analyze(
         return failure("invalid_argument", "address contains disallowed command characters.")
 
     cmd_expr = OPERATIONS[operation].format(address=safe_addr)
+    if (
+        operation in {"functions", "disasm", "xrefs", "cfg"}
+        and cmd_expr.startswith("aa;")
+        and path.stat().st_size <= 16 * 1024 * 1024
+    ):
+        cmd_expr = "aaa;" + cmd_expr[3:]
     run_dir = workspace.new_run(path, f"rizin_{operation}")
     cmd = [str(rizin_bin), "-q", "-e", "scr.color=0", "-c", cmd_expr, str(path)]
     proc = run_command(cmd, timeout=config.process_timeout, logs_dir=run_dir)

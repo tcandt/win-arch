@@ -239,6 +239,7 @@ def _headless_export_c(
     analysis_timeout_seconds: int | None = None, import_apis: list[str] | None = None,
     allowed_sections: list[str] | None = None, skip_high_entropy_sections: bool = False,
     seed_addresses: list[dict[str, Any] | str] | None = None,
+    resume_dir: str | Path | None = None,
 ) -> dict[str, Any]:
     """Export bounded pseudocode from an unprotected module into a fresh workspace."""
     try:
@@ -292,10 +293,48 @@ def _headless_export_c(
                                                  "confidence": match["confidence"]})
             if len(pointer_bindings) > 50000:
                 raise ValueError("API pointer selection budget exceeded.")
+        resume_completed: dict[str, str] = {}
+        if resume_dir is not None:
+            import shutil as _shutil
+
+            rpath = Path(resume_dir).resolve()
+            rsource = rpath / "source"
+            cp_file = rpath / "DECOMPILATION_CHECKPOINT.jsonl"
+            sm_file = rpath / "FUNCTION_STATUS_MATRIX.json"
+            cp_rows: list[dict[str, Any]] = []
+            if cp_file.is_file():
+                for ln in cp_file.read_text(encoding="utf-8", errors="replace").splitlines():
+                    ln = ln.strip()
+                    if not ln:
+                        continue
+                    try:
+                        cp_rows.append(json.loads(ln))
+                    except ValueError:
+                        continue
+            elif sm_file.is_file():
+                try:
+                    cp_rows = json.loads(sm_file.read_text(encoding="utf-8"))
+                except ValueError:
+                    cp_rows = []
+            for row in cp_rows:
+                st = str(row.get("status", ""))
+                rel = row.get("file")
+                if st in {"DECOMPILED", "THUNK"} and rel and rsource.is_dir():
+                    src_c = rsource / rel
+                    if src_c.is_file() and src_c.stat().st_size > 0:
+                        dst_c = source / rel
+                        dst_c.parent.mkdir(parents=True, exist_ok=True)
+                        _shutil.copy2(src_c, dst_c)
+                        if row.get("address"):
+                            resume_completed[str(row["address"]).lower()] = str(rel)
+                        if row.get("rva"):
+                            resume_completed[str(row["rva"]).lower()] = str(rel)
+
         export_options = {
             "functions": functions or [], "extra_entries": extra_entries or [],
             "import_apis": import_apis or [], "pointer_bindings": pointer_bindings,
             **scope,
+            "resume_completed": resume_completed,
             "analysis_receipt": str(output / "analysis-options.json") if uses_prescript else None,
             "prioritize_api_groups": path.stat().st_size > 16 * 1024 * 1024 and not functions,
             "budget_seconds": max(1, min(120, int(config.headless_timeout - 60)))
@@ -375,16 +414,41 @@ def _headless_export_c(
                 result["index"] = str(source / "index.json")
                 full_inv_path = output / "FULL_FUNCTION_INVENTORY.json"
                 if full_inv_path.is_file():
+                    inv_parsed = json.loads(full_inv_path.read_text(encoding="utf-8"))
+                    try:
+                        from ..address_space import AddressMappingError, BinaryAddressSpace
+                        addr_space = BinaryAddressSpace.from_file(path)
+                        for fn_row in inv_parsed.get("functions", []):
+                            if fn_row.get("is_external"):
+                                fn_row["address_provenance"] = {"kind": "external", "section": fn_row.get("section")}
+                            elif fn_row.get("rva"):
+                                try:
+                                    rva_int = int(str(fn_row["rva"]), 16)
+                                    prov = addr_space.resolve_rva(rva_int)
+                                    fn_row["address_provenance"] = {
+                                        "va": prov["va"],
+                                        "rva": prov["rva"],
+                                        "file_offset": prov["file_offset"],
+                                        "section": prov["section"],
+                                        "executable": prov["executable"],
+                                    }
+                                except (ValueError, AddressMappingError):
+                                    fn_row["address_provenance"] = {"kind": "unmapped", "rva": fn_row.get("rva")}
+                        full_inv_path.write_text(json.dumps(inv_parsed, indent=2), encoding="utf-8")
+                    except Exception:
+                        pass
                     inv_art = validate_artifact(
                         full_inv_path, artifact_type="full_function_inventory",
                         engine_producer="ghidra", engine_version=ghidra_ver,
                         run_id=output.name, base_dir=output, require_json=True,
                     )
                     artifacts.append(inv_art)
-                    inv_parsed = json.loads(full_inv_path.read_text(encoding="utf-8"))
                     result["full_inventory_path"] = str(full_inv_path)
                     result["total_discovered_functions"] = inv_parsed.get("total_discovered", len(inv_parsed.get("functions", [])))
                     result["full_inventory_truncated"] = False
+                cp_path = output / "DECOMPILATION_CHECKPOINT.jsonl"
+                if cp_path.is_file():
+                    result["checkpoint_path"] = str(cp_path)
                 for extra_name, art_type in (
                     ("FUNCTION_STATUS_MATRIX.json", "function_status_matrix"),
                     ("DECOMPILATION_COVERAGE.json", "decompilation_coverage"),
@@ -422,6 +486,9 @@ def _headless_export_c(
                                            "message": "Export completed without export.json."})
         else:
             result["status"] = "TIMEOUT" if result.get("timed_out") else "FAILED"
+            cp_path = output / "DECOMPILATION_CHECKPOINT.jsonl"
+            if cp_path.is_file():
+                result["checkpoint_path"] = str(cp_path)
         for log_name in ("stdout.log", "stderr.log"):
             lp = output / log_name
             if lp.is_file():
@@ -443,10 +510,11 @@ async def ghidra_export_c(
     analysis_timeout_seconds: int | None = None, import_apis: list[str] | None = None,
     allowed_sections: list[str] | None = None, skip_high_entropy_sections: bool = False,
     seed_addresses: list[dict[str, Any] | str] | None = None,
+    resume_dir: str | None = None,
 ) -> dict[str, Any]:
     """Export C-like pseudocode for one bounded or full (max_functions=0) non-protected module."""
     if not 0 <= max_functions <= 50000 or not 1 <= timeout_seconds <= 600:
         return failure("invalid_argument", "max_functions must be 0..50000 (0=unlimited) and timeout_seconds 1..600.")
     return await anyio.to_thread.run_sync(
         _headless_export_c, target, config, max_functions, timeout_seconds, output_dir, functions, extra_entries,
-        analysis_timeout_seconds, import_apis, allowed_sections, skip_high_entropy_sections, seed_addresses)
+        analysis_timeout_seconds, import_apis, allowed_sections, skip_high_entropy_sections, seed_addresses, resume_dir)

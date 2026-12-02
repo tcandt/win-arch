@@ -259,11 +259,13 @@ def create_server(config: AppConfig | None = None) -> Any:
         analysis_timeout_seconds: int | None = None, import_apis: list[str] | None = None,
         allowed_sections: list[str] | None = None, skip_high_entropy_sections: bool = False,
         seed_addresses: list[dict[str, Any] | str] | None = None,
+        resume_dir: str | None = None,
     ) -> dict[str, Any]:
         """Export full (max_functions=0) or bounded Ghidra pseudocode and uncapped function inventory."""
         return await ghidra_export_c(
             target, app_config, max_functions, timeout_seconds, output_dir, functions, extra_entries,
-            analysis_timeout_seconds, import_apis, allowed_sections, skip_high_entropy_sections, seed_addresses)
+            analysis_timeout_seconds, import_apis, allowed_sections, skip_high_entropy_sections, seed_addresses,
+            resume_dir)
 
     @mcp.tool(name="wa_retdec_decompile",
               annotations={"readOnlyHint": False, "destructiveHint": False})

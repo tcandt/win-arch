@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import struct
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +65,174 @@ def _extract_version_info(pe: pefile.PE) -> dict[str, Any]:
     return info
 
 
+DIALOG_CONTROL_ATOMS = {
+    0x0080: "Button",
+    0x0081: "Edit",
+    0x0082: "Static",
+    0x0083: "ListBox",
+    0x0084: "ScrollBar",
+    0x0085: "ComboBox",
+}
+
+
+def _read_utf16z(blob: bytes, off: int) -> tuple[str, int]:
+    pos = off
+    while pos + 2 <= len(blob):
+        if blob[pos : pos + 2] == b"\x00\x00":
+            return blob[off:pos].decode("utf-16-le", "replace"), pos + 2
+        pos += 2
+    return blob[off:].decode("utf-16-le", "replace"), len(blob)
+
+
+def _read_sz_or_ord(blob: bytes, off: int) -> tuple[str | int, int]:
+    if off + 2 > len(blob):
+        return "", len(blob)
+    first = struct.unpack_from("<H", blob, off)[0]
+    if first == 0x0000:
+        return "", off + 2
+    if first == 0xFFFF:
+        if off + 4 > len(blob):
+            return 0, len(blob)
+        ord_val = struct.unpack_from("<H", blob, off + 2)[0]
+        return ord_val, off + 4
+    return _read_utf16z(blob, off)
+
+
+def _decode_rt_string(res_id: str, blob: bytes) -> list[dict[str, Any]]:
+    """Decode Win32 RT_STRING 16-slot UTF-16LE string table block."""
+    try:
+        block_id = int(res_id)
+    except ValueError:
+        return []
+    base_id = (block_id - 1) * 16
+    pos = 0
+    out: list[dict[str, Any]] = []
+    for idx in range(16):
+        if pos + 2 > len(blob):
+            break
+        slen = struct.unpack_from("<H", blob, pos)[0]
+        pos += 2
+        byte_len = slen * 2
+        if pos + byte_len > len(blob):
+            break
+        if slen > 0:
+            text = blob[pos : pos + byte_len].decode("utf-16-le", "replace")
+            out.append({"string_id": base_id + idx, "text": text})
+        pos += byte_len
+    return out
+
+
+def _decode_rt_menu(res_id: str, blob: bytes) -> dict[str, Any]:
+    """Decode Win32 RT_MENU / MENUEX header and item IDs."""
+    if len(blob) < 4:
+        return {"id": res_id, "items": []}
+    version, offset = struct.unpack_from("<HH", blob, 0)
+    pos = 4 + offset
+    items: list[dict[str, Any]] = []
+    if version == 0:
+        # Standard MENUITEMTEMPLATEHEADER
+        while pos + 2 <= len(blob) and len(items) < 256:
+            flags = struct.unpack_from("<H", blob, pos)[0]
+            pos += 2
+            is_popup = bool(flags & 0x0010)
+            menu_id: int | None = None
+            if not is_popup:
+                if pos + 2 > len(blob):
+                    break
+                menu_id = struct.unpack_from("<H", blob, pos)[0]
+                pos += 2
+            text, pos = _read_utf16z(blob, pos)
+            items.append({"id": menu_id, "text": text, "is_popup": is_popup, "flags": hex(flags)})
+    elif version == 1:
+        # MENUEX_TEMPLATE_HEADER (helpId u32 precedes items)
+        if pos + 4 <= len(blob):
+            pos += 4
+        while pos + 14 <= len(blob) and len(items) < 256:
+            pos = (pos + 3) & ~3
+            if pos + 14 > len(blob):
+                break
+            _mtype, _mstate, menu_id, b_res_info = struct.unpack_from("<IIIH", blob, pos)
+            pos += 14
+            text, pos = _read_utf16z(blob, pos)
+            is_popup = bool(b_res_info & 0x01)
+            if is_popup:
+                pos = (pos + 3) & ~3
+                if pos + 4 <= len(blob):
+                    pos += 4
+            items.append({"id": menu_id if menu_id else None, "text": text, "is_popup": is_popup})
+    return {"id": res_id, "version": version, "items": items}
+
+
+def _decode_rt_dialog(res_id: str, blob: bytes) -> dict[str, Any]:
+    """Decode Win32 RT_DIALOG (DLGTEMPLATE or DLGTEMPLATEEX) caption and controls."""
+    if len(blob) < 18:
+        return {"id": res_id, "controls": []}
+    w0, w1 = struct.unpack_from("<HH", blob, 0)
+    controls: list[dict[str, Any]] = []
+    if w0 == 1 and w1 == 0xFFFF and len(blob) >= 26:
+        # DLGTEMPLATEEX
+        _ver, _sig, _help_id, _ex_style, style, count, x, y, cx, cy = struct.unpack_from("<HHIIIHhhhh", blob, 0)
+        pos = 26
+        _menu, pos = _read_sz_or_ord(blob, pos)
+        _wclass, pos = _read_sz_or_ord(blob, pos)
+        caption, pos = _read_utf16z(blob, pos)
+        if style & 0x40:  # DS_SETFONT
+            if pos + 6 <= len(blob):
+                pos += 6  # pointsize(2), weight(2), italic(1), charset(1)
+                _font, pos = _read_utf16z(blob, pos)
+        for _ in range(min(count, 256)):
+            pos = (pos + 3) & ~3
+            if pos + 24 > len(blob):
+                break
+            _ch, _cex, cstyle, cx0, cy0, ccx, ccy, cid = struct.unpack_from("<IIIhhhhI", blob, pos)
+            pos += 24
+            cclass, pos = _read_sz_or_ord(blob, pos)
+            ctitle, pos = _read_sz_or_ord(blob, pos)
+            if pos + 2 <= len(blob):
+                extra = struct.unpack_from("<H", blob, pos)[0]
+                pos += 2 + extra
+            class_name = DIALOG_CONTROL_ATOMS.get(cclass, cclass) if isinstance(cclass, int) else cclass
+            controls.append({
+                "id": cid if cid != 0xFFFFFFFF else -1,
+                "class": class_name,
+                "title": ctitle,
+                "style": hex(cstyle),
+                "rect": [cx0, cy0, ccx, ccy],
+            })
+        return {"id": res_id, "extended": True, "caption": caption, "style": hex(style), "rect": [x, y, cx, cy], "controls": controls}
+
+    # Standard DLGTEMPLATE
+    style, _ex_style, count, x, y, cx, cy = struct.unpack_from("<IIHhhhh", blob, 0)
+    pos = 18
+    _menu, pos = _read_sz_or_ord(blob, pos)
+    _wclass, pos = _read_sz_or_ord(blob, pos)
+    caption, pos = _read_utf16z(blob, pos)
+    if style & 0x40:
+        if pos + 2 <= len(blob):
+            pos += 2
+            _font, pos = _read_utf16z(blob, pos)
+    for _ in range(min(count, 256)):
+        pos = (pos + 3) & ~3
+        if pos + 18 > len(blob):
+            break
+        cstyle, _cex, cx0, cy0, ccx, ccy, cid = struct.unpack_from("<IIhhhhH", blob, pos)
+        pos += 18
+        cclass, pos = _read_sz_or_ord(blob, pos)
+        ctitle, pos = _read_sz_or_ord(blob, pos)
+        if pos + 2 <= len(blob):
+            extra = struct.unpack_from("<H", blob, pos)[0]
+            pos += 2 + extra
+        class_name = DIALOG_CONTROL_ATOMS.get(cclass, cclass) if isinstance(cclass, int) else cclass
+        controls.append({
+            "id": cid,
+            "class": class_name,
+            "title": ctitle,
+            "style": hex(cstyle),
+            "rect": [cx0, cy0, ccx, ccy],
+        })
+    return {"id": res_id, "extended": False, "caption": caption, "style": hex(style), "rect": [x, y, cx, cy], "controls": controls}
+
+
 def extract_resources(
     target: str | Path,
     config: AppConfig,
@@ -120,6 +289,9 @@ def extract_resources(
             )
             version_info = _extract_version_info(pe)
             manifests: list[str] = []
+            parsed_strings: list[dict[str, Any]] = []
+            parsed_menus: list[dict[str, Any]] = []
+            parsed_dialogs: list[dict[str, Any]] = []
             entries: list[dict[str, Any]] = []
             type_counts: dict[str, int] = {}
 
@@ -150,6 +322,12 @@ def extract_resources(
 
                             if type_name == "RT_MANIFEST" and len(manifests) < 4:
                                 manifests.append(blob.decode("utf-8", "replace"))
+                            elif type_name == "RT_STRING" and len(parsed_strings) < 512:
+                                parsed_strings.extend(_decode_rt_string(res_id, blob))
+                            elif type_name == "RT_MENU" and len(parsed_menus) < 64:
+                                parsed_menus.append(_decode_rt_menu(res_id, blob))
+                            elif type_name == "RT_DIALOG" and len(parsed_dialogs) < 64:
+                                parsed_dialogs.append(_decode_rt_dialog(res_id, blob))
 
                             saved_path: str | None = None
                             if dump_root is not None and len(entries) < max_entries:
@@ -179,6 +357,9 @@ def extract_resources(
             "sha256": file_sha256(path),
             "version_info": version_info,
             "manifests": manifests,
+            "parsed_strings": parsed_strings,
+            "parsed_menus": parsed_menus,
+            "parsed_dialogs": parsed_dialogs,
             "type_counts": type_counts,
             "resource_count": sum(type_counts.values()),
             "entries_truncated": sum(type_counts.values()) > len(entries),

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .adapters.android import decompile_apk_jadx, unpack_apk_resources
+from .adapters.callbacks import discover_validated_function_seeds
 from .adapters.capa_analyzer import capa_analyze
 from .adapters.common import failure, target_file
 from .adapters.cpp_classes import analyze_cpp_classes
@@ -356,6 +357,10 @@ def auto_analyze(
                 "cpp_classes", "cpp_rtti_analyzer", False,
                 lambda: analyze_cpp_classes(path, config, workspace, max_seeds=50, max_classes=100),
             )
+            _execute_phase(
+                "callbacks", "callback_initializer_scanner", False,
+                lambda: discover_validated_function_seeds(path),
+            )
 
         if kind in {"pe", "elf", "macho"}:
             if config.tool_path("rizin").is_file():
@@ -398,6 +403,17 @@ def auto_analyze(
         ghidra_bin = config.tool_path("ghidra_headless")
         if ghidra_bin.is_file():
             ghidra_rel_out = str((run_dir / "decompiled" / "ghidra").relative_to(config.workspace_dir.resolve()))
+            cb_phase = phases.get("callbacks", {})
+            validated_extra: list[str] = []
+            if cb_phase.get("ok"):
+                seen_va: set[str] = set()
+                for item in cb_phase.get("callbacks", []) + cb_phase.get("initializers", []):
+                    va_s = item.get("va")
+                    if va_s and va_s not in seen_va:
+                        seen_va.add(va_s)
+                        validated_extra.append(va_s)
+                    if len(validated_extra) >= 200:
+                        break
             _execute_phase(
                 "ghidra_decompile", "ghidra", True,
                 lambda: _headless_export_c(
@@ -405,6 +421,7 @@ def auto_analyze(
                     max_functions=max_ghidra_functions,
                     timeout_seconds=ghidra_decompile_timeout,
                     output_dir=ghidra_rel_out,
+                    extra_entries=validated_extra or None,
                 ),
             )
         else:

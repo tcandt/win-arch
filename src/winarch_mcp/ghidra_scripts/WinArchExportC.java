@@ -6,6 +6,7 @@ import ghidra.program.model.address.*;
 import ghidra.program.model.mem.MemoryBlock;
 import ghidra.app.cmd.disassemble.DisassembleCommand;
 import ghidra.program.model.symbol.*;
+import java.io.BufferedWriter;
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
@@ -191,14 +192,26 @@ public class WinArchExportC extends GhidraScript {
         JsonArray failureRows = new JsonArray();
         JsonArray rows = new JsonArray();
 
-        int eligible = 0, attempted = 0, emitted = 0, failed = 0, timedOut = 0, external = 0, thunks = 0, skippedPolicy = 0;
+        Map<String, String> resumeCompleted = new HashMap<>();
+        if (options.has("resume_completed") && options.get("resume_completed").isJsonObject()) {
+            for (Map.Entry<String, JsonElement> entry : options.getAsJsonObject("resume_completed").entrySet()) {
+                if (entry.getValue().isJsonPrimitive()) {
+                    resumeCompleted.put(entry.getKey().toLowerCase(), entry.getValue().getAsString());
+                }
+            }
+        }
+        Path runParent = Paths.get(args[3]).getParent();
+        Path checkpointPath = runParent.resolve("DECOMPILATION_CHECKPOINT.jsonl");
+
+        int eligible = 0, attempted = 0, emitted = 0, resumed = 0, failed = 0, timedOut = 0, external = 0, thunks = 0, skippedPolicy = 0;
         String stop = "inventory_exhausted";
         StringBuilder header = new StringBuilder(
             "/* Ghidra approximate declarations, unresolved types; not an SDK or buildable source. */\n");
         Address imageBase = currentProgram.getImageBase();
 
         DecompInterface decompiler = new DecompInterface();
-        try {
+        try (BufferedWriter cpWriter = Files.newBufferedWriter(
+                checkpointPath, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
             if (!decompiler.openProgram(currentProgram)) throw new IllegalStateException("Decompiler unavailable");
             for (Function fn : ordered) {
                 monitor.checkCancelled();
@@ -210,11 +223,14 @@ public class WinArchExportC extends GhidraScript {
                     ? fn.getBody().getMaxAddress().toString() : address;
                 String fnCat = categories.getOrDefault(fn, "user_candidate");
                 String fnGroup = groups.getOrDefault(fn, "external");
+                MemoryBlock memBlk = currentProgram.getMemory().getBlock(fn.getEntryPoint());
+                String secName = memBlk != null ? memBlk.getName() : null;
 
                 // Build COMPLETE uncapped inventory entry for EVERY discovered function
                 JsonObject inv = new JsonObject();
                 inv.addProperty("address", address);
                 inv.addProperty("rva", rvaHex);
+                if (secName != null) inv.addProperty("section", secName);
                 inv.addProperty("end_address", endAddr);
                 inv.addProperty("size", bodySize);
                 inv.addProperty("name", fn.getName());
@@ -295,6 +311,28 @@ public class WinArchExportC extends GhidraScript {
                         stop = "time_budget";
                         funcStatus = "NOT_ATTEMPTED";
                         statusReason = "time_budget";
+                    } else if (resumeCompleted.containsKey(address.toLowerCase()) || resumeCompleted.containsKey(rvaHex.toLowerCase())) {
+                        String prevFile = resumeCompleted.containsKey(address.toLowerCase())
+                            ? resumeCompleted.get(address.toLowerCase())
+                            : resumeCompleted.get(rvaHex.toLowerCase());
+                        attempted++;
+                        resumed++;
+                        emitted++;
+                        funcStatus = fn.isThunk() ? "THUNK" : "DECOMPILED";
+                        outRelFile = prevFile;
+                        inv.addProperty("resumed_from_checkpoint", true);
+                        JsonObject row = new JsonObject();
+                        row.addProperty("address", address);
+                        row.addProperty("rva", rvaHex);
+                        row.addProperty("size", bodySize);
+                        row.addProperty("name", fn.getName());
+                        row.addProperty("category", fnCat);
+                        row.addProperty("group", fnGroup);
+                        row.addProperty("status", "exported");
+                        row.addProperty("decompile_status", funcStatus);
+                        row.addProperty("resumed_from_checkpoint", true);
+                        row.addProperty("file", outRelFile);
+                        rows.add(row);
                     } else {
                         attempted++;
                         JsonObject row = new JsonObject();
@@ -368,6 +406,16 @@ public class WinArchExportC extends GhidraScript {
                                 .append(result.getDecompiledFunction().getSignature()).append(";\n");
                             emitted++;
                         }
+                        JsonObject cpEntry = new JsonObject();
+                        cpEntry.addProperty("address", address);
+                        cpEntry.addProperty("rva", rvaHex);
+                        cpEntry.addProperty("name", fn.getName());
+                        cpEntry.addProperty("status", funcStatus);
+                        if (outRelFile != null) cpEntry.addProperty("file", outRelFile);
+                        if (statusReason != null) cpEntry.addProperty("reason", statusReason);
+                        cpWriter.write(cpEntry.toString());
+                        cpWriter.newLine();
+                        cpWriter.flush();
                         rows.add(row);
                     }
                 }
@@ -397,6 +445,7 @@ public class WinArchExportC extends GhidraScript {
         coverage.addProperty("total_eligible", eligible);
         coverage.addProperty("total_attempted", attempted);
         coverage.addProperty("total_decompiled", emitted);
+        coverage.addProperty("total_resumed_from_checkpoint", resumed);
         coverage.addProperty("total_failed", failed);
         coverage.addProperty("total_timeout", timedOut);
         coverage.addProperty("total_skipped_by_policy", skippedPolicy);
@@ -461,7 +510,6 @@ public class WinArchExportC extends GhidraScript {
         report.add("functions", rows);
 
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        Path runParent = Paths.get(args[3]).getParent();
 
         // Write full uncapped inventory & RC.03 decompilation artifacts
         JsonObject invDoc = new JsonObject();

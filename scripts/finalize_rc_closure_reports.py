@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -14,14 +15,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 RC_OUT = ROOT / "artifacts" / "v3.1" / "rc-closure"
 RC_OUT.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(ROOT / "src"))
 
-
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+from winarch_mcp.reporting import (
+    audit_report_consistency,
+    parse_unittest_execution,
+    sha256_file,
+    summarize_unique_tools,
+)
 
 
 def git_out(args: list[str]) -> str:
@@ -30,43 +31,10 @@ def git_out(args: list[str]) -> str:
     ).stdout.strip()
 
 
-def parse_unittest_log(log_path: Path) -> dict[str, Any]:
-    if not log_path.is_file():
-        return {"ran": 0, "ok": False, "skipped": 0, "failures": 0, "errors": 0}
-    raw_bytes = log_path.read_bytes()
-    if raw_bytes.startswith((b"\xff\xfe", b"\xfe\xff")):
-        txt = raw_bytes.decode("utf-16", errors="replace")
-        # Normalize to clean UTF-8 on disk for cross-platform tooling
-        log_path.write_text(txt, encoding="utf-8")
-    else:
-        txt = raw_bytes.decode("utf-8", errors="replace")
-    m_ran = re.search(r"Ran\s+(\d+)\s+tests?\s+in\s+([\d.]+)s", txt)
-    ran = int(m_ran.group(1)) if m_ran else 0
-    dur = float(m_ran.group(2)) if m_ran else 0.0
-    m_ok = re.search(r"^OK(?:\s*\(([^)]+)\))?$", txt, re.M)
-    m_fail = re.search(r"^FAILED\s*\(([^)]+)\)$", txt, re.M)
-    skipped = failures = errors = 0
-    if m_ok and m_ok.group(1):
-        ms = re.search(r"skipped=(\d+)", m_ok.group(1))
-        if ms:
-            skipped = int(ms.group(1))
-    if m_fail:
-        mf = re.search(r"failures=(\d+)", m_fail.group(1))
-        me = re.search(r"errors=(\d+)", m_fail.group(1))
-        ms = re.search(r"skipped=(\d+)", m_fail.group(1))
-        failures = int(mf.group(1)) if mf else 0
-        errors = int(me.group(1)) if me else 0
-        skipped = int(ms.group(1)) if ms else 0
-    return {
-        "log_file": str(log_path),
-        "ran": ran,
-        "duration_seconds": dur,
-        "passed": ran - skipped - failures - errors,
-        "skipped": skipped,
-        "failures": failures,
-        "errors": errors,
-        "ok": bool(m_ok) and failures == 0 and errors == 0 and skipped == 0,
-    }
+def parse_unittest_log(log_path: Path, *, exit_code: int | None = None) -> dict[str, Any]:
+    return parse_unittest_execution(
+        log_path, exit_code=exit_code, allow_missing_exit_code=(exit_code is None)
+    )
 
 
 def main() -> None:
@@ -180,12 +148,18 @@ def main() -> None:
     # 4. Parse fresh unittest log
     test_summary = parse_unittest_log(RC_OUT / "RC_TEST_RAW.log")
 
-    # 5. Evaluate Portable 30-tool operational matrix
+    # 5. Evaluate Portable 30-tool operational matrix (deduplicated by unique tool ID)
     p_results = portable_rep.get("results", [])
-    p_failed = [r for r in p_results if str(r.get("status", "")).startswith(("FAILED", "UNEXPECTED"))]
-    p_verified_op = [r for r in p_results if r.get("status") == "VERIFIED_OPERATIONAL"]
-    p_contract = [r for r in p_results if r.get("status") == "CONTRACT_VERIFIED"]
-    p_unavail = [r for r in p_results if r.get("status") in {"UNAVAILABLE_VERIFIED", "SOURCE_MODE_ONLY_VERIFIED"}]
+    tool_summary = summarize_unique_tools(p_results)
+    p_failed = tool_summary["tiers"]["failed"]
+    p_verified_op = tool_summary["tiers"]["operational_verified"]
+    p_contract_only = [
+        t for t in tool_summary["tiers"]["contract_verified"]
+        if t not in p_verified_op
+        and t not in tool_summary["tiers"]["unavailable"]
+        and t not in tool_summary["tiers"]["source_mode_only"]
+    ]
+    p_unavail = tool_summary["tiers"]["unavailable"] + tool_summary["tiers"]["source_mode_only"]
 
     # 6. Evaluate Gates A-F strictly and honestly
     gate_a_pass = (
@@ -322,11 +296,12 @@ def main() -> None:
                 "evidence": ["artifacts/v3.1/rc-closure/PORTABLE_30_TOOL_MATRIX.json"],
                 "summary": {
                     "registered_tools": portable_rep.get("total_mcp_tools_registered"),
-                    "unique_tools_exercised": portable_rep.get("unique_tools_exercised"),
-                    "verified_operational_calls": len(p_verified_op),
-                    "contract_verified_calls": len(p_contract),
-                    "unavailable_or_source_only_verified_calls": len(p_unavail),
-                    "failed_calls": len(p_failed),
+                    "unique_tools_exercised": tool_summary["unique_tools_invoked"],
+                    "unique_operational_tools": len(p_verified_op),
+                    "total_operational_calls": len([r for r in p_results if r.get("status") == "VERIFIED_OPERATIONAL"]),
+                    "contract_only_tools": len(p_contract_only),
+                    "unavailable_or_source_only_tools": len(p_unavail),
+                    "failed_tools": len(p_failed),
                 },
             },
             "Gate_E_Live_Format_Coverage": {
@@ -366,19 +341,19 @@ def main() -> None:
         f"- **Version**: `3.1.0` (`RELEASE_CANDIDATE` — host verification closed; clean VM + remote CI pending promotion to `RELEASED`)",
         f"- **Branch**: `{closure_json['branch']}`",
         f"- **Generated (UTC)**: `{closure_json['generated_at']}`",
-        f"- **Unit Test Suite**: **`{test_summary['passed']}/{test_summary['ran']} PASS`** (`{test_summary['skipped']}` skipped, `{test_summary['failures']}` failed, `{test_summary['errors']}` errors, `{test_summary['duration_seconds']}s`)",
+        f"- **Unit Test Suite**: **`{test_summary['passed']}/{test_summary['ran']} {test_summary['verdict']}`** (`ok={test_summary['ok']}`, `{test_summary['skipped']}` skipped, `{test_summary['failures']}` failed, `{test_summary['errors']}` errors, `{test_summary['duration_seconds']}s`)",
         f"- **Portable EXE**: `dist-v3.1/winarch-mcp.exe` (`{closure_json['binaries']['portable_mcp_exe']['size_bytes']}` bytes, SHA-256 `{closure_json['binaries']['portable_mcp_exe']['sha256']}`)",
         "",
         "## Release Gate Verdict Matrix (Gates A–F)",
         "",
         "| Gate | Objective | Status | Key Raw Evidence |",
         "| --- | --- | --- | --- |",
-        f"| **Gate A** | Full Decompilation & Zero Truncation (>1,000 funcs) | **{closure_json['gates']['Gate_A_Full_Decompilation_No_Truncation']['status']}** | 4/4 core benchmarks `100.0%` decompiled (`590/590`, `550/550`, `428/428`, `95/95`); `many_functions_1024`: Ghidra `1533` funcs (`truncated=False`), Rizin `1030` funcs |",
-        f"| **Gate B** | PE64 C++ Class Graph & RTTI (ON vs OFF) | **{closure_json['gates']['Gate_B_PE64_Cpp_Class_Graph']['status']}** | `native_core_x64`: `1/4 -> 4/4`; `pe64_class_hierarchy`: `5/5` (virtual + multiple inheritance, 8 edges, 8 VTables); RTTI OFF: `0/5` false positives |",
-        f"| **Gate C** | Independent Cross-Validation & Semantic Check | **{closure_json['gates']['Gate_C_Independent_Cross_Validation']['status']}** | Capstone↔Rizin `CROSS_VALIDATED` (`0` mismatches on all 4 benchmarks); Unicorn `wa_bench_arithmetic(10,16)=3536884594` (`0xd2d09372`, `DIRECTLY_VERIFIED`) |",
-        f"| **Gate D** | Portable Frozen EXE 30/30 Tool Matrix | **{closure_json['gates']['Gate_D_Portable_30_Tool_Runtime']['status']}** | `30/30` tools exercised in `dist-v3.1/winarch-mcp.exe`: `{len(p_verified_op)}` operational calls + `{len(p_contract)}` contract + `{len(p_unavail)}` honest unavailable/source-only, `{len(p_failed)}` failures |",
-        f"| **Gate E** | Live Multi-Format Benchmarks | **{closure_json['gates']['Gate_E_Live_Format_Coverage']['status']}** | PE32/PE64 (`VERIFIED`), `.NET` ILSpy `5/5` (`VERIFIED`), `ELF64` LIEF+Capstone+Rizin+Ghidra (`VERIFIED`); Android APK & Mach-O/ARM64 honestly `NOT_TESTED` |",
-        f"| **Gate F** | Reproducibility, Process-Tree Perf & Clean Env | **{closure_json['gates']['Gate_F_Reproducibility_And_Clean_Env']['status']}** | Full `psutil` process-tree RSS (`1038–1144 MB` peak incl. JVM/Ghidra/capa/FLOSS); `{test_summary['passed']}/{test_summary['ran']}` tests PASS; clean VM & remote CI `NOT_TESTED` |",
+        f"| **Gate A** | Full Decompilation & Zero Truncation (>1,000 funcs) | **{closure_json['gates']['Gate_A_Full_Decompilation_No_Truncation']['status']}** | 4/4 core benchmarks `100.0%` decompiled; `many_functions_1024`: Ghidra `{enum_rep['ghidra_full_inventory_discovered']}` funcs (`truncated={enum_rep['ghidra_full_inventory_truncated']}`), Rizin `{enum_rep['rizin_raw_total']}` funcs |",
+        f"| **Gate B** | PE64 C++ Class Graph & RTTI (ON vs OFF) | **{closure_json['gates']['Gate_B_PE64_Cpp_Class_Graph']['status']}** | `native_core_x64`: `{rtti_x64['before_3_1_rc_matched']}/4 -> {rtti_x64['after_rc_closure_matched']}/4`; `pe64_class_hierarchy`: `{len(rtti_on['matched_user_classes'])}/5` (edges={rtti_on['hierarchy_edge_count']}, vftables={rtti_on['vftable_count']}); RTTI OFF: `{len(rtti_off['false_positive_user_classes'])}/5` false positives |",
+        f"| **Gate C** | Independent Cross-Validation & Semantic Check | **{closure_json['gates']['Gate_C_Independent_Cross_Validation']['status']}** | Capstone↔Rizin `CROSS_VALIDATED` (`0` mismatches on all 4 benchmarks); Unicorn `wa_bench_arithmetic(10,16)={sem['emulated_uint32']}` (`{sem['status']}`) |",
+        f"| **Gate D** | Portable Frozen EXE 30/30 Tool Matrix | **{closure_json['gates']['Gate_D_Portable_30_Tool_Runtime']['status']}** | `{tool_summary['unique_tools_invoked']}/30` unique tools exercised (`{len(p_verified_op)}` unique operational + `{len(p_contract_only)}` contract-only + `{len(p_unavail)}` unavailable/source-only, `{len(p_failed)}` failures) |",
+        f"| **Gate E** | Live Multi-Format Benchmarks | **{closure_json['gates']['Gate_E_Live_Format_Coverage']['status']}** | PE32/PE64 (`VERIFIED`), `.NET` ILSpy (`{live_rep['dotnet']['status']}`), `ELF64` (`{live_rep['elf64']['status']}`); Android APK & Mach-O/ARM64 `{live_rep['android_apk']['live_apk_benchmark_status']}` |",
+        f"| **Gate F** | Reproducibility, Process-Tree Perf & Clean Env | **{closure_json['gates']['Gate_F_Reproducibility_And_Clean_Env']['status']}** | Full `psutil` process-tree RSS; `{test_summary['passed']}/{test_summary['ran']}` tests `{test_summary['verdict']}`; clean VM & remote CI `NOT_TESTED` |",
         "",
         "## Process-Tree Performance Summary (RC.10 — `psutil` Full Tree vs `tracemalloc`)",
         "",

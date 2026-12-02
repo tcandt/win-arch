@@ -106,6 +106,14 @@ def _emulate_in_process(
             if name.lower() not in regs or value < 0 or value >= 1 << (64 if is_64 else 32):
                 raise ValueError(f"Unsupported register/value: {name}")
             mu.reg_write(regs[name.lower()], value)
+        sentinel_va: int | None = None
+        if execution_scope == "module" and end_rva is None:
+            sentinel_va = 0x7FFF00000000 if is_64 else 0x7FFF0000
+            map_bytes(sentinel_va, 0x1000, b"\xCC" * 0x1000)
+            mu.mem_write(
+                stack + 0xFF00,
+                struct.pack("<Q" if is_64 else "<I", sentinel_va),
+            )
         if len(memory or []) > 16 or len(read_back or []) > 16:
             raise ValueError("At most 16 data mappings and 16 read-back ranges.")
         total = 0
@@ -180,8 +188,10 @@ def _emulate_in_process(
             mu.hook_add(u.UC_HOOK_MEM_WRITE, write)
         error = None
         try:
-            mu.emu_start(base + start, base + (end if execution_scope == "slice" else size),
-                         count=max_steps, timeout=2_000_000)
+            until_addr = sentinel_va if sentinel_va is not None else (base + (end if execution_scope == "slice" else size))
+            mu.emu_start(base + start, until_addr, count=max_steps, timeout=2_000_000)
+            if sentinel_va is not None and mu.reg_read(x.UC_X86_REG_RIP if is_64 else x.UC_X86_REG_EIP) == sentinel_va:
+                state["stop_reason"] = "returned_to_sentinel"
         except u.UcError as exc:
             state["stop_reason"] = "unmapped_or_invalid_instruction"
             error = str(exc)
